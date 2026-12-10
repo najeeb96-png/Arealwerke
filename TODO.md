@@ -3,6 +3,12 @@
 Diese Liste wurde automatisch aus allen `TODO`-Markierungen im Code erzeugt (Datei:Zeile).
 Tipp: Im Code nach `TODO` suchen findet jede Stelle. Nach dem Ausfüllen die Markierung löschen.
 
+## ⚠️ Vor dem Livegang klären (Inhaber prüft noch)
+
+- [ ] **Betriebshaftpflicht:** Besteht sie? Wenn nein → alle „versichert“-Aussagen entfernen (Trust-Abschnitt „Sicherheit & Verlässlichkeit“ auf `servicepakete/`, Kompaktblock auf `gewerbe/` + `ueber-uns/`, FAQ „Sind Sie versichert?“ auf Startseite + `kontakt/`, Impressum, AGB § 8).
+- [ ] **Polizeiliches Führungszeugnis der Mitarbeiter:** Liegt es vor? Wenn nein → Karte „Feste, geprüfte Mitarbeiter“ umformulieren oder entfernen (`servicepakete/`, Kompaktblock auf `gewerbe/` + `ueber-uns/`).
+- [ ] Erst nach Klärung beider Punkte `"indexierung": true` setzen.
+
 ## 1. Wichtigste Punkte vor dem Start
 
 Fast alles davon wird in **`js/config.js`** gepflegt (eine Datei für Firmierung, i. G., Adresse, Telefon, E-Mail, WhatsApp, Öffnungszeiten, Web3Forms-Schlüssel, Google-/Calendly-Link, Flyer, Indexierung).
