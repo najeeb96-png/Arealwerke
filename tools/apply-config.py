@@ -100,7 +100,7 @@ for dp, dn, fn in os.walk(ROOT):
             open(path, "w", encoding="utf-8").write(s); changed += 1
 
 # robots.txt + sitemap.xml
-pages = ["", "reinigung/", "garten/", "handwerk/", "servicepakete/", "gewerbe/", "referenzen/", "ueber-uns/", "kontakt/", "impressum/", "datenschutz/", "agb/", "sitemap/"]
+pages = ["", "reinigung/", "garten/", "handwerk/", "entruempelung/", "servicepakete/", "gewerbe/", "referenzen/", "ueber-uns/", "kontakt/", "impressum/", "datenschutz/", "agb/", "sitemap/"]
 open(os.path.join(ROOT, "robots.txt"), "w").write(
     f"# robots.txt – {CFG['firma']}\n# Erzeugt von tools/apply-config.py aus js/config.js (indexierung = {str(index).lower()}).\n"
     + ("User-agent: *\nDisallow: /\n\n" if not index else "User-agent: *\nAllow: /\nDisallow: /danke/\n\n") + f"Sitemap: {base}sitemap.xml\n")
