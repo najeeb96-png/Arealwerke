@@ -62,6 +62,18 @@ for dp, dn, fn in os.walk(ROOT):
         # 3c) Öffnungszeiten-Kasten nur zeigen, wenn alle Zeiten eingetragen sind
         hours_set = all(is_set(t) for _, t in CFG["oeffnungszeiten"])
         s = re.sub(r'<div class="card" data-cfg-hours-wrap(?: hidden)?>', '<div class="card" data-cfg-hours-wrap' + ('' if hours_set else ' hidden') + '>', s)
+        # 3d) Preise je Leistung: leer = „Preis auf Anfrage“, sonst „ab X € Einheit, inkl. MwSt.“
+        def preis(m):
+            p = CFG.get("preise", {}).get(m.group(2), {})
+            ab = str(p.get("ab", "")).strip()
+            txt = f'ab {ab} € {p.get("einheit", "")}, inkl. MwSt.' if is_set(ab) else "Preis auf Anfrage"
+            return m.group(1) + txt + m.group(3)
+        s = re.sub(r'(<p class="price-line" data-preis="([a-z-]+)">)[^<]*(</p>)', preis, s)
+        # 3e) Orte als Satz („Rodgau, …, Langen und Frankfurt am Main“)
+        orte = CFG.get("einzugsgebiet", [])
+        if orte:
+            satz = ", ".join(orte[:-1]) + " und " + orte[-1] if len(orte) > 1 else orte[0]
+            s = re.sub(r'(<span data-cfg-places-text>)[^<]*(</span>)', lambda m: m.group(1) + satz + m.group(2), s)
         # 4) Fallback-Texte
         text = {"firmaKurz": CFG["firma"], "telefonAnzeige": CFG["telefonAnzeige"], "email": CFG["email"], "strasse": CFG["strasse"].replace("TODO ", ""),
                 "plzOrt": f'{CFG["plz"]} {CFG["ort"]}', "bundesland": CFG["bundesland"], "region": CFG["region"], "instagramHandle": CFG["instagramHandle"],

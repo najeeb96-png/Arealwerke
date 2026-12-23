@@ -1,6 +1,6 @@
 # TODO – offene Punkte
 
-Stand nach dem Redesign. Oben die Punkte für den Inhaber, unten alle `TODO`-Stellen im Code (Datei:Zeile, automatisch erzeugt).
+Stand nach Startseite V2 (Anfrage „Wobei können wir helfen?“). Oben die Punkte für den Inhaber, unten alle `TODO`-Stellen im Code (Datei:Zeile, automatisch erzeugt).
 
 ## ⚠️ Vor dem Livegang klären (Inhaber prüft noch)
 
@@ -8,6 +8,8 @@ Aussagen dazu sind **aus der Seite entfernt**, bis sie bestätigt sind:
 
 - [ ] **Betriebshaftpflicht:** Besteht sie? Erst dann wieder einfügen: Karte in „Sicherheit & Verlässlichkeit“ (`servicepakete/`), FAQ „Sind Sie versichert?“ samt FAQ-Schema (`kontakt/`), Abschnitt im Impressum, AGB § 8 (1).
 - [ ] **Polizeiliches Führungszeugnis** und **feste Anstellung** der Mitarbeiter: Liegt beides vor? Erst dann wieder „Feste, geprüfte Mitarbeiter“ und „Kein wechselndes Personal“ zeigen.
+- [ ] **Drei Versprechen auf der Startseite – vom Inhaber zu bestätigen:** „Antwort in 24 Stunden“, „Festpreis vor Beginn“, „Nicht zufrieden? Wir bessern nach.“ Passt eines nicht, in `index.html` (Abschnitt „Drei Versprechen“) ändern oder entfernen.
+- [ ] **Datenschutz-Entwurf zur neuen Anfrage prüfen lassen:** Abschnitt „Anfrage ‚Wobei können wir helfen?‘“ (unter 4.) und der Absatz zu „Per WhatsApp senden“ (unter 6.) in `datenschutz/` sind Entwürfe.
 - [ ] Erst danach `"indexierung": true` in `js/config.js` setzen und `python3 tools/apply-config.py` ausführen.
 
 ## 📷 Fotos, die noch fehlen
@@ -25,7 +27,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ## Ausgeblendet, bis echte Daten vorliegen
 
-- [ ] **Preise:** überall „Preis auf Anfrage“. Richtpreise je Leistung und Paketpreise eintragen, sobald festgelegt (danach kann der Umschalter Privat/Gewerbe zurückkommen – siehe Git-Verlauf).
+- [ ] **Preise:** überall „Preis auf Anfrage“. Ab-Preise je Leistung in `js/config.js` unter `preise` eintragen (z. B. `"ab": "35"`), dann `python3 tools/apply-config.py` – die Leistungsseiten zeigen dann „ab 35 € pro Stunde, inkl. MwSt.“. Paketpreise folgen separat.
 - [ ] **Kündigungsfrist** der Verträge (zurzeit: „die Frist steht im Vertrag“) und **Umfang der Kleinreparaturen** im Premium-Paket.
 - [ ] **Rezensionen**, **Kundenlogos** („Vertrauen uns“), **Google-Bewertungsbutton** (`googleBewertungLink`).
 - [ ] **Öffnungszeiten** (`oeffnungszeiten` in `js/config.js`) – der Kasten erscheint automatisch, sobald alle Zeiten eingetragen sind.
@@ -39,7 +41,8 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer (`hrb`), USt-IdNr. (`ustId`).
 - [ ] **Datenschutz & AGB rechtlich prüfen lassen**; im Impressum fehlende Pflichtangaben ergänzen.
 - [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
-- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären.
+- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären. Winterdienst erscheint im Winter unter „Was gerade ansteht“ erst mit `"winterdienst": true` in `js/config.js` (bis dahin steht dort „Fenster“).
+- [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
 - [ ] **Karte:** Marker auf die Firmenadresse setzen.
 
@@ -69,33 +72,33 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] Zeile 91: TODO: Anbieterangaben (Firmenname, Anschrift, Sitz) von Web3Forms prüfen und eintragen
 - [ ] Zeile 91: TODO: Angaben zu Web3Forms (Sitz, Speicherdauer, AVV) prüfen
 - [ ] Zeile 92: TODO: Auftragsverarbeitungsvertrag (AVV) mit Web3Forms prüfen
-- [ ] Zeile 96: TODO: bei anderem E-Mail-Anbieter anpassen
-- [ ] Zeile 108: TODO: Abschnitt entfernen, falls Calendly nicht genutzt wird (Link ist ausgeblendet, solange calendlyLink in js/config.js "TODO" ist)
-- [ ] Zeile 127: TODO: Angaben prüfen
+- [ ] Zeile 96: TODO: Entwurf – Abschnitt zur Anfrage auf der Startseite rechtlich prüfen lassen
+- [ ] Zeile 100: TODO: bei anderem E-Mail-Anbieter anpassen
+- [ ] Zeile 104: TODO: Entwurf – WhatsApp-Weg der Anfrage rechtlich prüfen lassen
+- [ ] Zeile 113: TODO: Abschnitt entfernen, falls Calendly nicht genutzt wird (Link ist ausgeblendet, solange calendlyLink in js/config.js "TODO" ist)
+- [ ] Zeile 132: TODO: Angaben prüfen
 
 ### `favicon.svg`
 - [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
 
 ### `garten/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 305: TODO: Richtpreise je Leistung ergänzen, sobald festgelegt (früher: <p class="price-line">)
-- [ ] Zeile 307: TODO: Winterdienst-Kapazität und Einsatzgebiet bestätigen
+- [ ] Zeile 305: TODO: Winterdienst-Kapazität und Einsatzgebiet bestätigen
 
 ### `gewerbe/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 311: TODO: Winterdienst-Kapazität bestätigen
-- [ ] Zeile 313: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 338: TODO: Laufzeit bestätigen
-- [ ] Zeile 349: TODO: Laufzeit bestätigen
-- [ ] Zeile 361: TODO: Laufzeit bestätigen
+- [ ] Zeile 307: TODO: Winterdienst-Kapazität bestätigen
+- [ ] Zeile 307: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 323: TODO: Laufzeit bestätigen
+- [ ] Zeile 334: TODO: Laufzeit bestätigen
+- [ ] Zeile 346: TODO: Laufzeit bestätigen
 
 ### `handwerk/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 305: TODO: Richtpreise je Leistung ergänzen, sobald festgelegt (früher: <p class="price-line">)
-- [ ] Zeile 307: TODO: Partnerbetriebe benennen und Formulierung rechtlich prüfen
-- [ ] Zeile 307: TODO: Partnerbetriebe benennen
-- [ ] Zeile 307: TODO: Partnerbetriebe benennen
-- [ ] Zeile 308: TODO: Partnerbetriebe benennen; Abgrenzung zu zulassungspflichtigem Handwerk rechtlich prüfen (Handwerkskammer Frankfurt-Rhein-Main)
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen und Formulierung rechtlich prüfen
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen
+- [ ] Zeile 307: TODO: Partnerbetriebe benennen; Abgrenzung zu zulassungspflichtigem Handwerk rechtlich prüfen (Handwerkskammer Frankfurt-Rhein-Main)
 
 ### `images/logo-mark.svg`
 - [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
@@ -112,7 +115,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ### `index.html`
 - [ ] Zeile 49: "TODO"
-- [ ] Zeile 396: "TODO_WEB3FORMS_ACCESS_KEY"
+- [ ] Zeile 309: "TODO_WEB3FORMS_ACCESS_KEY"
 
 ### `js/config.js`
 - [ ] Zeile 11: "TODO"
@@ -129,11 +132,11 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] Zeile 56: "TODO"
 
 ### `js/main.js`
-- [ ] Zeile 21: "TODO"
-- [ ] Zeile 33: "TODO [Text]"
-- [ ] Zeile 33: "TODO"
+- [ ] Zeile 22: "TODO"
+- [ ] Zeile 34: "TODO [Text]"
 - [ ] Zeile 34: "TODO"
-- [ ] Zeile 265: "TODO…"
+- [ ] Zeile 35: "TODO"
+- [ ] Zeile 280: "TODO…"
 
 ### `kontakt/index.html`
 - [ ] Zeile 52: "TODO"
@@ -151,20 +154,18 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ### `reinigung/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 305: TODO: Richtpreise je Leistung ergänzen, sobald festgelegt (früher: <p class="price-line">)
 
 ### `servicepakete/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 330: TODO: Vertragskonditionen (Intervalle, Laufzeiten, Kündigungsfristen) festlegen und eintragen
-- [ ] Zeile 336: TODO: Kündigungsfrist festlegen; Verlängerungsregel rechtlich prüfen lassen
-- [ ] Zeile 355: TODO: Laufzeit bestätigen
-- [ ] Zeile 366: TODO: Laufzeit bestätigen
-- [ ] Zeile 378: TODO: Laufzeit bestätigen
-- [ ] Zeile 384: TODO: Preise und Kündigungsfrist eintragen, sobald festgelegt
-- [ ] Zeile 397: TODO: SEPA-Lastschriftverfahren bestätigen
-- [ ] Zeile 400: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 415: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 439: "TODO_WEB3FORMS_ACCESS_KEY"
+- [ ] Zeile 309: TODO: Vertragskonditionen (Intervalle, Laufzeiten, Kündigungsfristen) festlegen und eintragen
+- [ ] Zeile 311: TODO: Kündigungsfrist festlegen; Verlängerungsregel rechtlich prüfen lassen
+- [ ] Zeile 328: TODO: Laufzeit bestätigen
+- [ ] Zeile 337: TODO: Laufzeit bestätigen
+- [ ] Zeile 347: TODO: Laufzeit bestätigen
+- [ ] Zeile 354: TODO: SEPA-Lastschriftverfahren bestätigen
+- [ ] Zeile 357: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 367: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 385: "TODO_WEB3FORMS_ACCESS_KEY"
 
 ### `ueber-uns/index.html`
 - [ ] Zeile 50: "TODO"

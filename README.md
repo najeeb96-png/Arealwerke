@@ -19,6 +19,9 @@ Alle Firmendaten stehen an **einer** Stelle: `js/config.js`. Jede Seite liest di
 | `oeffnungszeiten` | Tabelle „Erreichbarkeit“ |
 | `web3formsKey` | Formular-Schlüssel; solange `TODO…`, öffnet sich beim Absenden das E-Mail-Programm |
 | `googleBewertungLink`, `calendlyLink`, `flyerPfad` | Buttons/Links erscheinen **erst**, wenn ein echter Wert eingetragen ist |
+| `winterdienst` | `false` = Winterdienst erscheint im Winter nicht unter „Was gerade ansteht“ (stattdessen „Fenster“). Erst auf `true`, wenn die Kapazität geklärt ist |
+| `saison` | „Was gerade ansteht“ auf der Startseite: je Jahreszeit drei Vorschläge (`titel`, `bereich`, `leistung` oder `anderes`). Winter = Dez–Feb, Frühling = März–Mai, Sommer = Juni–Aug, Herbst = Sep–Nov |
+| `preise` | Ab-Preis je Leistung (`ab`, `einheit`). Leer = „Preis auf Anfrage“, sonst z. B. „ab 35 € pro Stunde, inkl. MwSt.“ auf den Leistungsseiten |
 | `indexierung` | `false` = Testphase (noindex, nofollow); `true` = Suchmaschinen erlaubt |
 | `baseUrl` | Adresse der Webseite (für Canonical, Open Graph, Sitemap) |
 
@@ -99,12 +102,18 @@ So kommen Fotos auf die Seite (das übernimmt Claude, sobald die Dateien im Ordn
 Bilder als **WebP** (z. B. mit [squoosh.app](https://squoosh.app)), immer mit `width`, `height`, `alt` und – außer im Hero – `loading="lazy"`.
 
 ### Preise, Pakete, Laufzeiten
-- Bis Preise feststehen, steht überall „Preis auf Anfrage“. Pakete (Basis / Komfort / Premium) in `servicepakete/` und `gewerbe/`, Vergleichstabelle in `servicepakete/`.
+- Bis Preise feststehen, steht überall „Preis auf Anfrage“. Ab-Preise je Leistung in `js/config.js` unter `preise` eintragen und `python3 tools/apply-config.py` ausführen – keine Beispielpreise eintragen. Pakete (Basis / Komfort / Premium) in `servicepakete/` und `gewerbe/`.
 - Kündigung: „zum Ende der Laufzeit, die Frist steht im Vertrag“ – die konkrete Frist ergänzen, sobald festgelegt (auch in `agb/` § 6).
 - Der frühere Umschalter Privat/Gewerbe und die Galerie mit Lightbox sind im Git-Verlauf (vor dem Redesign) und kommen mit echten Preisen bzw. Fotos zurück.
 
+### Anfrage „Wobei können wir helfen?“ (Startseite, `#hilfe`)
+Vier Schritte zum Antippen: Bereich → Was genau? → Wo und wann? → Kontakt. Senden per WhatsApp (fertiger Text, Fotos dort anhängbar; nur wenn `whatsappNummer` gesetzt ist) oder „Rückruf anfordern“ (Web3Forms, ohne Schlüssel E-Mail-Programm). Nichts wird gespeichert oder in die Adresszeile geschrieben. Ohne JavaScript erscheint stattdessen ein einfaches Rückruf-Formular.
+- Hero-Button, „Anfrage“ im Menü und in der unteren Leiste führen dorthin. Von den Leistungsseiten mit Vorauswahl: `?bereich=reinigung#hilfe` (auch `garten`, `handwerk`).
+- Die Punkte je Bereich stehen in `index.html` (Abschnitt „Anfrage zum Antippen“), die Logik in `js/main.js` (Abschnitt 9).
+- Orte für den Hinweis „Hier sind wir im Einsatz.“ kommen aus `einzugsgebiet`; andere Orte bekommen „Fragen Sie gern an, wir prüfen das.“
+
 ### Kontakt
-Startseite: Anrufen, WhatsApp, Rückruf. Kontaktseite: Auswahl „Sofort anrufen/WhatsApp“, „Rückruf“, „Anfrage mit Details“ (nur eine Karte gleichzeitig offen). Links wie `kontakt/?bereich=garten#anfrage` öffnen direkt die Detail-Anfrage mit vorgewähltem Bereich; `kontakt/?besichtigung=1#anfrage` öffnet zusätzlich „Besichtigungstermin wünschen“.
+Startseite (Seitenende): Anrufen und WhatsApp. Kontaktseite: Auswahl „Sofort anrufen/WhatsApp“, „Rückruf“, „Anfrage mit Details“ (nur eine Karte gleichzeitig offen). Links wie `kontakt/?bereich=garten#anfrage` öffnen direkt die Detail-Anfrage mit vorgewähltem Bereich; `kontakt/?besichtigung=1#anfrage` öffnet zusätzlich „Besichtigungstermin wünschen“.
 
 ### Kundenstimmen, Kundenlogos, Öffnungszeiten
 Ausgeblendet, bis echte Inhalte vorliegen. Öffnungszeiten in `js/config.js` (`oeffnungszeiten`) eintragen – der Kasten erscheint dann automatisch. Google-Bewertungslink: `googleBewertungLink`.
@@ -149,7 +158,9 @@ Hinweis: `robots.txt` wirkt nur im Hauptverzeichnis einer Domain – also erst m
 
 - **Datenschutz:** keine Cookies, keine Tracker, kein Consent-Banner nötig. Schriften lokal, Karte erst nach Klick.
 - **SEO:** eigener Titel + Beschreibung je Seite, Open-Graph-Tags, `LocalBusiness`-Schema (JSON-LD) mit allen Leistungsbereichen, FAQ-Schema (Kontaktseite), Breadcrumb-Schema, `sitemap.xml`, `robots.txt`, 404-Seite. Testphase: `noindex`, bis `indexierung` in `js/config.js` auf `true` steht.
-- **Barrierefreiheit:** Sprunglink „Zum Inhalt“, Alt-Texte, sichtbare Fokus-Rahmen, Tastaturbedienung (Menü, Vorher/Nachher-Regler), hohe Kontraste.
+- **Barrierefreiheit:** Sprunglink „Zum Inhalt“, Alt-Texte, sichtbare Fokus-Rahmen, Tastaturbedienung (Menü, Anfrage, Vorher/Nachher-Regler), Fokus springt in der Anfrage auf die Überschrift des neuen Schritts, Tap-Flächen mind. 48 px, hohe Kontraste.
+- **Überschriften:** keine automatische Silbentrennung (`hyphens: manual`); lange Wörter haben gezielte Trennstellen mit `&shy;`.
+- **Seitenlängen (Handy, 390 px):** Startseite ≤ 8, Servicepakete ≤ 9, Gewerbe ≤ 7, Leistungsseiten ≤ 6 Bildschirmhöhen.
 - **Animationen:** GSAP + ScrollTrigger aus `js/vendor/`, ruhig (sanftes Einblenden, Vorher/Nachher beim Scrollen). Ohne JavaScript und bei „Bewegung reduzieren“ ist jeder Inhalt sofort sichtbar.
 - **Versionsnummer:** Nach Änderungen an CSS oder JS die Zahl `?v=` in allen HTML-Dateien erhöhen, damit Browser die neue Fassung laden.
 - **Mobil:** Mobile-first, Burger-Menü, feste Leiste unten (Anrufen / WhatsApp / Anfrage), Back-to-top.

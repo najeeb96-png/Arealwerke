@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798051200">
+<link rel="stylesheet" href="css/style.css?v=1798056966">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -275,7 +275,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen"><span class="nav-toggle-bars"></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
       <ul class="nav-list"><li><a href="./" aria-current="page">Start</a></li><li><button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-leistungen">Leistungen <svg class="nav-chevron" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret-down"><path d="M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z"/></svg></button><ul class="nav-sub" id="nav-sub-leistungen"><li><a href="reinigung/"><span class="dot" style="background:var(--c-blue)"></span>Reinigung</a></li><li><a href="garten/"><span class="dot" style="background:var(--c-green)"></span>Garten & Grünflächen</a></li><li><a href="handwerk/"><span class="dot" style="background:var(--c-gold)"></span>Handwerkerservice</a></li></ul></li><li><a href="servicepakete/">Servicepakete</a></li><li><a href="gewerbe/">Gewerbe</a></li><li><a href="referenzen/">Referenzen</a></li><li><a href="ueber-uns/">Über uns</a></li><li><a href="kontakt/">Kontakt</a></li></ul>
-      <div class="nav-cta"><a class="btn btn--gold btn--small" href="kontakt/#anfrage">Anfrage</a></div>
+      <div class="nav-cta"><a class="btn btn--gold btn--small" href="#hilfe">Anfrage</a></div>
     </nav>
   </div>
 </header>
@@ -291,14 +291,174 @@
     <g class="hh-green"><path pathLength="1" d="M456 350V262M456 304L476 284M456 262C424 262 416 232 430 214C424 184 446 166 458 168C482 168 494 192 484 214C498 238 484 262 456 262Z"/><path pathLength="1" d="M24 350V322C24 306 44 306 48 316C54 302 76 304 78 318C86 310 104 314 104 328V350"/><path pathLength="1" d="M314 350V330C318 318 334 318 338 328C344 316 362 318 364 330V350"/></g>
   </svg>
   <div class="container hero-full-inner">
-    <p class="kicker hero-anim">Rodgau · Kreis Offenbach · Rhein-Main</p>
     <h1 id="hero-title" class="hero-anim"><span>Alles rund ums Haus.</span> <span>Ein Ansprechpartner.</span></h1>
-    <p class="hero-full-lead hero-anim">Reinigung, Garten und Handwerk für Privathaushalte, Vermieter und Gewerbe – aus Rodgau, für die Region.</p>
-    <div class="hero-anim"><a class="btn btn--gold btn--large" href="#kontakt">Unverbindlich anfragen</a></div>
+    <p class="hero-full-lead hero-anim">Reinigung, Garten und Handwerk für Rodgau, den Kreis Offenbach und das Rhein-Main-Gebiet.</p>
+    <div class="hero-anim"><a class="btn btn--gold btn--large hero-cta" href="#hilfe">Unverbindlich anfragen</a></div>
   </div>
 </section>
 
-<!-- 2. Drei Leistungen -->
+<!-- 2. Anfrage zum Antippen. Ohne JavaScript erscheint stattdessen das Rückruf-Formular. -->
+<section class="section section--hilfe" id="hilfe" aria-labelledby="hilfe-title">
+  <div class="container">
+    <h2 id="hilfe-title" class="statement">Wobei können wir helfen?</h2>
+    <div class="hilfe-fallback" data-hilfe-fallback>
+      <p class="lead">Hinterlassen Sie Ihre Nummer – wir rufen Sie zurück.</p>
+      <form class="form form--callback js-form" id="rueckruf-form" action="https://api.web3forms.com/submit" method="POST" data-success="danke/?typ=rueckruf" data-mailto="arealwerkplus@icloud.com" aria-labelledby="hilfe-title">
+  <p class="muted">Nummer hinterlassen – wir rufen Sie zur Wunschzeit zurück.</p>
+  <div class="form-grid">
+    <input type="hidden" name="access_key" value="TODO_WEB3FORMS_ACCESS_KEY">
+    <input type="hidden" name="subject" value="Rückrufwunsch über die Webseite">
+    <input type="hidden" name="from_name" value="Webseite Arealwerk Plus">
+    <input type="hidden" name="redirect" value="https://najeeb96-png.github.io/Arealwerke/danke/">
+    <!-- Honeypot gegen Spam: bleibt für Menschen unsichtbar und leer -->
+    <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field full">
+      <label for="rf-tel">Ihre Telefonnummer <span class="req" aria-hidden="true">*</span></label>
+      <input type="tel" id="rf-tel" name="telefon" autocomplete="tel" required aria-describedby="rf-tel-error" data-error="Bitte geben Sie Ihre Telefonnummer an." data-label="Telefon">
+      <span class="field-error" id="rf-tel-error"></span>
+    </div>
+    <fieldset class="field full">
+      <legend>Wunschzeit <span class="req" aria-hidden="true">*</span></legend>
+      <div class="options">
+        <label class="option"><input type="radio" name="wunschzeit" value="vormittags" required checked><span>vormittags</span></label>
+        <label class="option"><input type="radio" name="wunschzeit" value="nachmittags"><span>nachmittags</span></label>
+        <label class="option"><input type="radio" name="wunschzeit" value="abends"><span>abends</span></label>
+      </div>
+    </fieldset>
+    <div class="field full">
+      <label class="consent" for="rf-dsgvo">
+        <input type="checkbox" id="rf-dsgvo" name="datenschutz" value="akzeptiert" required aria-describedby="rf-dsgvo-error" data-error="Bitte stimmen Sie der Datenverarbeitung zu.">
+        <span>Ich habe die <a href="datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. <span class="req" aria-hidden="true">*</span></span>
+      </label>
+      <span class="field-error" id="rf-dsgvo-error"></span>
+    </div>
+  </div>
+  <div class="form-foot"><p class="no-ads"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="check-circle"><path d="M172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></svg> Keine Werbung – wir melden uns ausschließlich zu Ihrer Anfrage.</p><button class="btn btn--gold" type="submit"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="phone"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg> Rückruf anfordern</button></div>
+  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+    </div>
+
+    <form class="wizard" id="anfrage-assistent" novalidate hidden data-wizard aria-labelledby="hilfe-title">
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="wizard-head">
+        <p class="wizard-count" data-wizard-count>Schritt 1 von 4</p>
+        <ol class="wizard-progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+
+      <div class="wizard-step" data-step="1" role="group" aria-labelledby="ws1">
+        <h3 id="ws1" tabindex="-1">Welcher Bereich?</h3>
+        <div class="area-picks">
+          <button type="button" class="area-pick theme-blue" data-bereich="reinigung" aria-pressed="false">
+            <svg class="area-pick-drawing draw-reinigung" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M22 16H96V104H22Z"/><path pathLength="1" d="M59 16V104M22 60H96"/><path pathLength="1" d="M14 104H104"/><path pathLength="1" d="M32 30C38 25 44 24 48 26M32 38C36 35 40 34 42 35"/><path pathLength="1" d="M88 76L126 54"/><path pathLength="1" d="M107 65L134 101"/><path pathLength="1" d="M130 95L140 109"/><path pathLength="1" d="M74 86C80 84 84 84 86 82M120 44V48M118 46H122"/></svg>
+            <span class="area-pick-name">Reinigung</span>
+            <span class="area-pick-text">Büro, Treppenhaus, Fenster, Böden</span>
+          </button>
+          <button type="button" class="area-pick theme-green" data-bereich="garten" aria-pressed="false">
+            <svg class="area-pick-drawing draw-garten" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 104H152"/><path pathLength="1" d="M12 104V70C10 58 22 50 30 56C34 44 50 42 56 52C62 44 76 46 78 58C86 56 92 64 88 74V104"/><path pathLength="1" d="M28 80C32 76 36 76 38 80M54 70C58 66 62 66 64 70M42 92C46 88 50 88 52 92"/><path pathLength="1" d="M126 36L152 8"/><path pathLength="1" d="M126 36L156 22"/><path pathLength="1" d="M126 36L104 50L92 56"/><path pathLength="1" d="M126 36L112 58L106 68"/><path pathLength="1" d="M123 33a4 4 0 1 0 6 6a4 4 0 1 0 -6 -6"/><path pathLength="1" d="M112 106V92M118 106V96M124 106V90"/></svg>
+            <span class="area-pick-name">Garten</span>
+            <span class="area-pick-text">Hecke, Rasen, Wege, Laub</span>
+          </button>
+          <button type="button" class="area-pick theme-gold" data-bereich="handwerk" aria-pressed="false">
+            <svg class="area-pick-drawing draw-handwerk" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 104H152"/><path pathLength="1" d="M26 62H134V104H26Z"/><path pathLength="1" d="M26 76H134"/><path pathLength="1" d="M66 62V52H94V62"/><path pathLength="1" d="M74 72H86V82H74Z"/><path pathLength="1" d="M108 62L124 26"/><path pathLength="1" d="M114 14L138 25L134 34L110 23Z"/><path pathLength="1" d="M46 62L40 40"/><path pathLength="1" d="M36 40H46L44 22H38Z"/></svg>
+            <span class="area-pick-name">Handwerk</span>
+            <span class="area-pick-text">Reparatur, Montage, Hausmeister</span>
+          </button>
+        </div>
+        <button type="button" class="text-button" data-bereich="unsicher">Ich bin nicht sicher</button>
+      </div>
+
+      <div class="wizard-step" data-step="2" role="group" aria-labelledby="ws2" hidden>
+        <h3 id="ws2" tabindex="-1">Was genau?</h3>
+        <p class="wizard-hint">Tippen Sie alles an, was passt.</p>
+          <fieldset class="pick-group" data-gruppe="reinigung">
+            <legend>Reinigung</legend>
+            <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Büro" data-key="reinigung-buero"><span>Büro</span></label><label class="pick"><input type="checkbox" name="leistung" value="Unterhaltsreinigung" data-key="reinigung-unterhalt"><span>Unterhaltsreinigung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Fenster" data-key="reinigung-fenster"><span>Fenster</span></label><label class="pick"><input type="checkbox" name="leistung" value="Treppenhaus" data-key="reinigung-treppenhaus"><span>Treppenhaus</span></label><label class="pick"><input type="checkbox" name="leistung" value="Böden" data-key="reinigung-boeden"><span>Böden</span></label><label class="pick"><input type="checkbox" name="leistung" value="Sanitär" data-key="reinigung-sanitaer"><span>Sanitär</span></label></div>
+          </fieldset>
+          <fieldset class="pick-group" data-gruppe="garten">
+            <legend>Garten</legend>
+            <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Hecke schneiden" data-key="garten-hecke"><span>Hecke schneiden</span></label><label class="pick"><input type="checkbox" name="leistung" value="Rasen" data-key="garten-rasen"><span>Rasen</span></label><label class="pick"><input type="checkbox" name="leistung" value="Unkraut" data-key="garten-unkraut"><span>Unkraut</span></label><label class="pick"><input type="checkbox" name="leistung" value="Einfahrt &amp; Wege" data-key="garten-wege"><span>Einfahrt &amp; Wege</span></label><label class="pick"><input type="checkbox" name="leistung" value="Laub" data-key="garten-laub"><span>Laub</span></label><label class="pick"><input type="checkbox" name="leistung" value="Außenreinigung" data-key="garten-aussen"><span>Außenreinigung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Winterdienst" data-key="garten-winterdienst"><span>Winterdienst</span></label></div>
+          </fieldset>
+          <fieldset class="pick-group" data-gruppe="handwerk">
+            <legend>Handwerk</legend>
+            <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Kleinreparatur" data-key="handwerk-reparatur"><span>Kleinreparatur</span></label><label class="pick"><input type="checkbox" name="leistung" value="Montage" data-key="handwerk-montage"><span>Montage</span></label><label class="pick"><input type="checkbox" name="leistung" value="Instandhaltung" data-key="handwerk-instandhaltung"><span>Instandhaltung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Hausmeisterservice" data-key="handwerk-hausmeister"><span>Hausmeisterservice</span></label></div>
+          </fieldset>
+        <div class="picks picks--other">
+          <label class="pick"><input type="checkbox" name="anderes" value="ja" data-other><span>Etwas anderes</span></label>
+        </div>
+        <div class="field" data-other-field hidden>
+          <label for="wz-anderes">Was dürfen wir für Sie erledigen?</label>
+          <input type="text" id="wz-anderes" name="anderes_text" maxlength="140" autocomplete="off">
+        </div>
+        <p class="field-error" id="ws2-error" aria-live="polite"></p>
+        <div class="wizard-nav"><button type="button" class="wizard-back" data-back><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret-left"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></svg> Zurück</button><button type="button" class="btn btn--gold" data-next>Weiter</button></div>
+      </div>
+
+      <div class="wizard-step" data-step="3" role="group" aria-labelledby="ws3" hidden>
+        <h3 id="ws3" tabindex="-1">Wo und wann?</h3>
+        <div class="field">
+          <label for="wz-ort">Ort oder PLZ</label>
+          <input type="text" id="wz-ort" name="ort" list="wz-orte" autocomplete="address-level2" aria-describedby="wz-ort-hinweis wz-ort-error">
+          <datalist id="wz-orte"></datalist>
+          <p class="ort-hint" id="wz-ort-hinweis" data-ort-hint aria-live="polite"></p>
+          <span class="field-error" id="wz-ort-error"></span>
+        </div>
+        <fieldset class="field">
+          <legend>Wann soll es losgehen?</legend>
+          <div class="picks picks--stack"><label class="pick"><input type="radio" name="wann" value="So bald wie möglich"><span>So bald wie möglich</span></label><label class="pick"><input type="radio" name="wann" value="In den nächsten Wochen"><span>In den nächsten Wochen</span></label><label class="pick"><input type="radio" name="wann" value="Regelmäßig"><span>Regelmäßig</span></label></div>
+          <span class="field-error" id="wz-wann-error" aria-live="polite"></span>
+        </fieldset>
+        <div class="wizard-nav"><button type="button" class="wizard-back" data-back><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret-left"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></svg> Zurück</button><button type="button" class="btn btn--gold" data-next>Weiter</button></div>
+      </div>
+
+      <div class="wizard-step" data-step="4" role="group" aria-labelledby="ws4" hidden>
+        <h3 id="ws4" tabindex="-1">Wie erreichen wir Sie?</h3>
+        <div class="field">
+          <label for="wz-name">Name</label>
+          <input type="text" id="wz-name" name="name" autocomplete="name" aria-describedby="wz-name-error">
+          <span class="field-error" id="wz-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="wz-tel">Telefonnummer</label>
+          <input type="tel" id="wz-tel" name="telefon" autocomplete="tel" aria-describedby="wz-tel-error">
+          <span class="field-error" id="wz-tel-error"></span>
+        </div>
+        <div class="field">
+          <label class="consent" for="wz-dsgvo">
+            <input type="checkbox" id="wz-dsgvo" name="datenschutz" value="akzeptiert" aria-describedby="wz-dsgvo-error">
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden (<a href="datenschutz/">Datenschutzerklärung</a>).</span>
+          </label>
+          <span class="field-error" id="wz-dsgvo-error"></span>
+        </div>
+        <div class="wizard-send">
+          <button type="button" class="btn btn--gold btn--large" data-send="rueckruf"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="phone"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg> Rückruf anfordern</button>
+          <div class="wizard-wa" data-wa hidden>
+            <button type="button" class="btn btn--ghost btn--large" data-send="whatsapp"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="whatsapp-logo"><path d="M186.68,146.63l-32-16a6,6,0,0,0-6,.38L133,141.46A42.49,42.49,0,0,1,114.54,123L125,107.33a6,6,0,0,0,.38-6l-16-32A6,6,0,0,0,104,66a38,38,0,0,0-38,38,86.1,86.1,0,0,0,86,86,38,38,0,0,0,38-38A6,6,0,0,0,186.68,146.63ZM152,178a74.09,74.09,0,0,1-74-74,26,26,0,0,1,22.42-25.75l12.66,25.32-10.39,15.58a6,6,0,0,0-.54,5.63,54.43,54.43,0,0,0,29.07,29.07,6,6,0,0,0,5.63-.54l15.58-10.39,25.32,12.66A26,26,0,0,1,152,178ZM128,26A102,102,0,0,0,38.35,176.69L26.73,211.56a14,14,0,0,0,17.71,17.71l34.87-11.62A102,102,0,1,0,128,26Zm0,192a90,90,0,0,1-45.06-12.08,6.09,6.09,0,0,0-3-.81,6.2,6.2,0,0,0-1.9.31L40.65,217.88a2,2,0,0,1-2.53-2.53L50.58,178a6,6,0,0,0-.5-4.91A90,90,0,1,1,128,218Z"/></svg> Per WhatsApp senden</button>
+            <p class="wizard-hint">Fotos können Sie dort direkt anhängen.</p>
+          </div>
+        </div>
+        <p class="form-status" data-wizard-status role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="wizard-nav"><button type="button" class="wizard-back" data-back><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="caret-left"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></svg> Zurück</button></div>
+      </div>
+
+      <div class="wizard-step wizard-done" data-step="fertig" role="group" aria-labelledby="wsd" hidden>
+        <h3 id="wsd" tabindex="-1">Danke! Ihre Anfrage ist da.</h3>
+        <p class="wizard-done-note" data-done-note></p>
+        <dl class="summary" data-summary></dl>
+        <p class="lead">Wir melden uns innerhalb von 24 Stunden an Werktagen.</p>
+        <button type="button" class="text-button" data-reset>Neue Anfrage starten</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 3. Drei Versprechen (vom Inhaber zu bestätigen, siehe TODO.md) -->
+<section class="section section--tight promises-section" aria-label="Unsere Zusagen">
+  <div class="container">
+    <ul class="promises" role="list"><li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="clock"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></svg><span>Antwort in 24 Stunden</span></li><li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="tag"><path d="M241.91,137.42,142.59,38.1a13.94,13.94,0,0,0-9.9-4.1H40a6,6,0,0,0-6,6v92.69a13.94,13.94,0,0,0,4.1,9.9l99.32,99.32a14,14,0,0,0,19.8,0l84.69-84.69A14,14,0,0,0,241.91,137.42Zm-8.49,11.31-84.69,84.69a2,2,0,0,1-2.83,0L46.59,134.1a2,2,0,0,1-.59-1.41V46h86.69a2,2,0,0,1,1.41.59l99.32,99.31A2,2,0,0,1,233.42,148.73ZM94,84A10,10,0,1,1,84,74,10,10,0,0,1,94,84Z"/></svg><span>Festpreis vor Beginn</span></li><li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-counter-clockwise"><path d="M222,128a94,94,0,0,1-92.74,94H128a93.43,93.43,0,0,1-64.5-25.65,6,6,0,1,1,8.24-8.72A82,82,0,1,0,70,70l-.19.19L39.44,98H72a6,6,0,0,1,0,12H24a6,6,0,0,1-6-6V56a6,6,0,0,1,12,0V90.34L61.63,61.4A94,94,0,0,1,222,128Z"/></svg><span>Nicht zufrieden? Wir bessern nach.</span></li></ul>
+  </div>
+</section>
+
+<!-- 4. Leistungen + „Was gerade ansteht“ -->
 <section class="section" id="leistungen" aria-labelledby="leistungen-title">
   <div class="container">
     <h2 id="leistungen-title" class="statement reveal"><span>Drei Bereiche.</span> <span>Ein Team, das sich kümmert.</span></h2>
@@ -334,10 +494,15 @@
         </a>
       </li>
     </ul>
+    <!-- „Was gerade ansteht“: drei Vorschläge je Jahreszeit aus js/config.js (saison). Ohne JavaScript ausgeblendet. -->
+    <div class="season" data-season hidden>
+      <h3 class="season-title">Was gerade ansteht</h3>
+      <ul class="season-list" role="list" data-season-list></ul>
+    </div>
   </div>
 </section>
 
-<!-- 3. Vorher/Nachher: ausgeblendet, bis echte Fotos vorliegen.
+<!-- 5. Vorher/Nachher: ausgeblendet, bis echte Fotos vorliegen.
      Dateien: images/referenzen/vorher.webp und nachher.webp (1600 × 1200). Dann „hidden“ entfernen. -->
 <section class="section section--dark" id="vorher-nachher" aria-labelledby="ba-title" hidden>
   <div class="container">
@@ -357,7 +522,7 @@
   </div>
 </section>
 
-<!-- 4. Ablauf -->
+<!-- 6. Ablauf -->
 <section class="section section--alt" id="ablauf" aria-labelledby="ablauf-title">
   <div class="container">
     <h2 id="ablauf-title" class="statement reveal">In vier Schritten erledigt.</h2>
@@ -374,7 +539,7 @@
   </div>
 </section>
 
-<!-- 5. Ansprechpartner: ausgeblendet, bis Name (js/config.js) und Foto (images/team/geschaeftsfuehrer.webp) vorliegen. -->
+<!-- 7. Ansprechpartner: ausgeblendet, bis Name (js/config.js) und Foto (images/team/geschaeftsfuehrer.webp) vorliegen. -->
 <section class="section" id="ansprechpartner" aria-labelledby="person-title" hidden>
   <div class="container person">
     <img class="person-img" src="images/team/geschaeftsfuehrer.webp" alt="Ihr Ansprechpartner" width="900" height="1100" loading="lazy" decoding="async">
@@ -385,52 +550,23 @@
   </div>
 </section>
 
-<!-- 6. Kontakt: Anrufen, WhatsApp, Rückruf. Das ausführliche Formular steht auf kontakt/. -->
+<!-- 8. Einzugsgebiet als ruhige Textzeile (Orte aus js/config.js) -->
+<section class="section section--tight" id="einzugsgebiet" aria-labelledby="orte-title">
+  <div class="container">
+    <h2 id="orte-title" class="h-medium">Kommen Sie auch zu mir?</h2>
+    <p class="orte-line">Wir sind in <span data-cfg-places-text>Rodgau, Rödermark, Dietzenbach, Heusenstamm, Obertshausen, Seligenstadt, Hainburg, Mühlheim am Main, Offenbach am Main, Hanau, Dreieich, Langen und Frankfurt am Main</span> im Einsatz. Ihr Ort fehlt? Fragen Sie trotzdem gern an.</p>
+  </div>
+</section>
+
+<!-- 9. Kontakt: Anrufen und WhatsApp -->
 <section class="section section--dark" id="kontakt" aria-labelledby="kontakt-title">
   <div class="container">
-    <h2 id="kontakt-title" class="statement reveal">Sprechen wir über Ihr Objekt.</h2>
-    <p class="lead reveal">Rufen Sie an, schreiben Sie per WhatsApp oder lassen Sie sich zurückrufen.</p>
-    <div class="contact-quick reveal">
+    <h2 id="kontakt-title" class="statement">Lieber direkt sprechen?</h2>
+    <div class="contact-quick">
       <a class="btn btn--gold btn--large" href="tel:+4915114964367" data-cfg-href="tel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="phone"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg> Anrufen</a>
       <a class="btn btn--ghost btn--large" href="https://wa.me/4915114964367" data-cfg-href="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="whatsapp-logo"><path d="M186.68,146.63l-32-16a6,6,0,0,0-6,.38L133,141.46A42.49,42.49,0,0,1,114.54,123L125,107.33a6,6,0,0,0,.38-6l-16-32A6,6,0,0,0,104,66a38,38,0,0,0-38,38,86.1,86.1,0,0,0,86,86,38,38,0,0,0,38-38A6,6,0,0,0,186.68,146.63ZM152,178a74.09,74.09,0,0,1-74-74,26,26,0,0,1,22.42-25.75l12.66,25.32-10.39,15.58a6,6,0,0,0-.54,5.63,54.43,54.43,0,0,0,29.07,29.07,6,6,0,0,0,5.63-.54l15.58-10.39,25.32,12.66A26,26,0,0,1,152,178ZM128,26A102,102,0,0,0,38.35,176.69L26.73,211.56a14,14,0,0,0,17.71,17.71l34.87-11.62A102,102,0,1,0,128,26Zm0,192a90,90,0,0,1-45.06-12.08,6.09,6.09,0,0,0-3-.81,6.2,6.2,0,0,0-1.9.31L40.65,217.88a2,2,0,0,1-2.53-2.53L50.58,178a6,6,0,0,0-.5-4.91A90,90,0,1,1,128,218Z"/></svg> WhatsApp</a>
     </div>
-    <div class="contact-callback reveal">
-      <h3 id="rf-title">Rückruf anfordern</h3>
-      <form class="form form--callback js-form" id="rueckruf-form" action="https://api.web3forms.com/submit" method="POST" data-success="danke/?typ=rueckruf" data-mailto="arealwerkplus@icloud.com" aria-labelledby="rf-title">
-  <p class="muted">Nummer hinterlassen – wir rufen Sie zur Wunschzeit zurück.</p>
-  <div class="form-grid">
-    <input type="hidden" name="access_key" value="TODO_WEB3FORMS_ACCESS_KEY">
-    <input type="hidden" name="subject" value="Rückrufwunsch über die Webseite">
-    <input type="hidden" name="from_name" value="Webseite Arealwerk Plus">
-    <input type="hidden" name="redirect" value="https://najeeb96-png.github.io/Arealwerke/danke/">
-    <!-- Honeypot gegen Spam: bleibt für Menschen unsichtbar und leer -->
-    <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="field full">
-      <label for="rf-tel">Ihre Telefonnummer <span class="req" aria-hidden="true">*</span></label>
-      <input type="tel" id="rf-tel" name="telefon" autocomplete="tel" required aria-describedby="rf-tel-error" data-error="Bitte geben Sie Ihre Telefonnummer an." data-label="Telefon">
-      <span class="field-error" id="rf-tel-error"></span>
-    </div>
-    <fieldset class="field full">
-      <legend>Wunschzeit <span class="req" aria-hidden="true">*</span></legend>
-      <div class="options">
-        <label class="option"><input type="radio" name="wunschzeit" value="vormittags" required checked><span>vormittags</span></label>
-        <label class="option"><input type="radio" name="wunschzeit" value="nachmittags"><span>nachmittags</span></label>
-        <label class="option"><input type="radio" name="wunschzeit" value="abends"><span>abends</span></label>
-      </div>
-    </fieldset>
-    <div class="field full">
-      <label class="consent" for="rf-dsgvo">
-        <input type="checkbox" id="rf-dsgvo" name="datenschutz" value="akzeptiert" required aria-describedby="rf-dsgvo-error" data-error="Bitte stimmen Sie der Datenverarbeitung zu.">
-        <span>Ich habe die <a href="datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. <span class="req" aria-hidden="true">*</span></span>
-      </label>
-      <span class="field-error" id="rf-dsgvo-error"></span>
-    </div>
-  </div>
-  <div class="form-foot"><p class="no-ads"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="check-circle"><path d="M172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></svg> Keine Werbung – wir melden uns ausschließlich zu Ihrer Anfrage.</p><button class="btn btn--gold" type="submit"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="phone"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg> Rückruf anfordern</button></div>
-  <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
-</form>
-    </div>
-    <p class="more-links reveal"><a class="link-arrow" href="kontakt/#anfrage">Ausführliche Anfrage oder Besichtigungstermin</a></p>
+    <p class="more-links"><a class="link-arrow" href="kontakt/#anfrage">Ausführliche Anfrage oder Besichtigungstermin</a></p>
   </div>
 </section>
 
@@ -500,13 +636,13 @@
 <nav class="mobile-bar" aria-label="Schnellkontakt">
   <a href="tel:+4915114964367" data-cfg-href="tel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="phone"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg><span>Anrufen</span></a>
   <a href="https://wa.me/4915114964367" data-cfg-href="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="whatsapp-logo"><path d="M186.68,146.63l-32-16a6,6,0,0,0-6,.38L133,141.46A42.49,42.49,0,0,1,114.54,123L125,107.33a6,6,0,0,0,.38-6l-16-32A6,6,0,0,0,104,66a38,38,0,0,0-38,38,86.1,86.1,0,0,0,86,86,38,38,0,0,0,38-38A6,6,0,0,0,186.68,146.63ZM152,178a74.09,74.09,0,0,1-74-74,26,26,0,0,1,22.42-25.75l12.66,25.32-10.39,15.58a6,6,0,0,0-.54,5.63,54.43,54.43,0,0,0,29.07,29.07,6,6,0,0,0,5.63-.54l15.58-10.39,25.32,12.66A26,26,0,0,1,152,178ZM128,26A102,102,0,0,0,38.35,176.69L26.73,211.56a14,14,0,0,0,17.71,17.71l34.87-11.62A102,102,0,1,0,128,26Zm0,192a90,90,0,0,1-45.06-12.08,6.09,6.09,0,0,0-3-.81,6.2,6.2,0,0,0-1.9.31L40.65,217.88a2,2,0,0,1-2.53-2.53L50.58,178a6,6,0,0,0-.5-4.91A90,90,0,1,1,128,218Z"/></svg><span>WhatsApp</span></a>
-  <a class="is-primary" href="kontakt/#anfrage"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="paper-plane-tilt"><path d="M225.88,30.12a13.83,13.83,0,0,0-13.7-3.58l-.11,0L20.14,84.77A14,14,0,0,0,18,110.85l85.56,41.64L145.12,238a13.87,13.87,0,0,0,12.61,8c.4,0,.81,0,1.21-.05a13.9,13.9,0,0,0,12.29-10.09l58.2-191.93,0-.11A13.83,13.83,0,0,0,225.88,30.12Zm-8,10.4L159.73,232.43l0,.11a2,2,0,0,1-3.76.26l-40.68-83.58,49-49a6,6,0,1,0-8.49-8.49l-49,49L23.15,100a2,2,0,0,1,.31-3.74l.11,0L215.48,38.08a1.94,1.94,0,0,1,1.92.52A2,2,0,0,1,217.92,40.52Z"/></svg><span>Anfrage</span></a>
+  <a class="is-primary" href="#hilfe"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="paper-plane-tilt"><path d="M225.88,30.12a13.83,13.83,0,0,0-13.7-3.58l-.11,0L20.14,84.77A14,14,0,0,0,18,110.85l85.56,41.64L145.12,238a13.87,13.87,0,0,0,12.61,8c.4,0,.81,0,1.21-.05a13.9,13.9,0,0,0,12.29-10.09l58.2-191.93,0-.11A13.83,13.83,0,0,0,225.88,30.12Zm-8,10.4L159.73,232.43l0,.11a2,2,0,0,1-3.76.26l-40.68-83.58,49-49a6,6,0,1,0-8.49-8.49l-49,49L23.15,100a2,2,0,0,1,.31-3.74l.11,0L215.48,38.08a1.94,1.94,0,0,1,1.92.52A2,2,0,0,1,217.92,40.52Z"/></svg><span>Anfrage</span></a>
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798051200"></script>
-<script src="js/vendor/gsap.min.js?v=1798051200" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798051200" defer></script>
-<script src="js/main.js?v=1798051200" defer></script>
+<script src="js/config.js?v=1798056966"></script>
+<script src="js/vendor/gsap.min.js?v=1798056966" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798056966" defer></script>
+<script src="js/main.js?v=1798056966" defer></script>
 </body>
 </html>
