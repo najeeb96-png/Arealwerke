@@ -7,12 +7,12 @@
    1. Grundlagen (JS-Klasse, Jahr im Footer)
    2. Header & Navigation (Burger-Menü, Untermenü, Escape)
    3. Back-to-top
-   4. Einblend-Animationen
-   5. Referenzen: Filter + Lightbox
-   6. Vorher/Nachher-Slider
-   7. Karte mit Klick-zum-Laden, Preis-Umschalter, Danke-Seite
-   8. Kontakt-Auswahl (Akkordeon)
-   9. Formulare (Web3Forms + mailto-Fallback)
+   4. Animationen (GSAP + ScrollTrigger, ruhig; aus bei „Bewegung reduzieren“)
+   5. Vorher/Nachher-Slider (Regler + Scrollen)
+   6. Karte mit Klick-zum-Laden, Danke-Seite
+   7. Kontakt-Auswahl (Akkordeon)
+   8. Formulare (Web3Forms + mailto-Fallback)
+   9. Anfrage „Wobei können wir helfen?“ + „Was gerade ansteht“
    ========================================================================== */
 (function () {
   "use strict";
@@ -37,6 +37,10 @@
     var v = TEXT[el.getAttribute("data-cfg")];
     if (v !== undefined && v !== null) el.textContent = shown(v);
   });
+  // Optionale Zeilen (z. B. Straße im Footer): nur zeigen, wenn der Wert eingetragen ist
+  document.querySelectorAll("[data-cfg-optional]").forEach(function (el) {
+    el.hidden = !isSet(CFG[el.getAttribute("data-cfg-optional")]);
+  });
   // Links: <a data-cfg-href="tel|mail|whatsapp|instagram|google|calendly|flyer">
   var HREF = {
     tel: "tel:" + (CFG.telefonLink || ""), mail: "mailto:" + (CFG.email || ""), whatsapp: WA_LINK,
@@ -55,7 +59,9 @@
   document.querySelectorAll("[data-ig]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
   document.querySelectorAll("[data-ig-show]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
   document.querySelectorAll("[data-ig-hide]").forEach(function (el) { el.hidden = !!CFG.inGruendung; });
-  // Öffnungszeiten
+  // Öffnungszeiten: Kasten erst zeigen, wenn alle Zeiten eingetragen sind
+  var hoursSet = Array.isArray(CFG.oeffnungszeiten) && CFG.oeffnungszeiten.every(function (r) { return isSet(r[1]); });
+  document.querySelectorAll("[data-cfg-hours-wrap]").forEach(function (el) { el.hidden = !hoursSet; });
   document.querySelectorAll("[data-cfg-hours]").forEach(function (tbl) {
     if (!Array.isArray(CFG.oeffnungszeiten)) return;
     tbl.innerHTML = CFG.oeffnungszeiten.map(function (r) {
@@ -67,6 +73,18 @@
     if (!Array.isArray(CFG.einzugsgebiet)) return;
     ul.innerHTML = CFG.einzugsgebiet.map(function (o) { return "<li>" + o + "</li>"; }).join("");
   });
+  // Einzugsgebiet als Satz: „Rodgau, Rödermark … und Frankfurt am Main“
+  function listText(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " und " + a[a.length - 1] : (a[0] || ""); }
+  document.querySelectorAll("[data-cfg-places-text]").forEach(function (el) {
+    if (Array.isArray(CFG.einzugsgebiet)) el.textContent = listText(CFG.einzugsgebiet);
+  });
+  // Preise je Leistung: leer = „Preis auf Anfrage“, sonst „ab X € Einheit, inkl. MwSt.“
+  function priceText(key) {
+    var p = (CFG.preise || {})[key];
+    if (!p || !isSet(String(p.ab || ""))) return "Preis auf Anfrage";
+    return "ab " + p.ab + " € " + (p.einheit || "") + ", inkl. MwSt.";
+  }
+  document.querySelectorAll("[data-preis]").forEach(function (el) { el.textContent = priceText(el.getAttribute("data-preis")); });
   // Formular-Schlüssel
   document.querySelectorAll("input[name='access_key']").forEach(function (i) { if (CFG.web3formsKey) i.value = CFG.web3formsKey; });
   // Indexierung (Testphase): noindex sicherstellen, wenn ausgeschaltet
@@ -135,91 +153,26 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* 4. Einblend-Animationen ---------------------------------------------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  /* 5. Referenzen: Filter + Lightbox ------------------------------------- */
-  document.querySelectorAll("[data-gallery]").forEach(function (wrap) {
-    var buttons = wrap.querySelectorAll(".filter-btn");
-    var items = wrap.querySelectorAll(".gallery > li");
-    var status = wrap.querySelector("[data-filter-status]");
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var f = btn.getAttribute("data-filter");
-        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-        var count = 0;
-        items.forEach(function (li) {
-          var show = f === "alle" || li.getAttribute("data-category") === f;
-          li.hidden = !show;
-          if (show) count++;
-        });
-        if (status) status.textContent = count + " Projekte angezeigt";
-      });
-    });
-  });
-
-  var lightbox = document.getElementById("lightbox");
-  if (lightbox) {
-    var lbImg = lightbox.querySelector("img");
-    var lbCap = lightbox.querySelector("figcaption");
-    var current = [], index = 0, lastFocus = null;
-    lightbox.hidden = true; // Steuerelemente nur im geöffneten Zustand im Dokumentfluss
-
-    function show(i) {
-      index = (i + current.length) % current.length;
-      var btn = current[index];
-      var im = btn.querySelector("img");
-      lbImg.src = btn.getAttribute("data-full") || im.src;
-      lbImg.alt = im.alt;
-      lbCap.textContent = btn.getAttribute("data-caption") || im.alt;
-    }
-    function openLb(btn) {
-      var gallery = btn.closest(".gallery");
-      current = Array.prototype.filter.call(gallery.querySelectorAll(".gallery-item"), function (b) { return !b.closest("li").hidden; });
-      lastFocus = btn;
-      show(current.indexOf(btn));
-      lightbox.hidden = false;
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      lightbox.querySelector(".lb-close").focus();
-    }
-    function closeLb() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightbox.hidden = true;
-      document.body.style.overflow = "";
-      if (lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll(".gallery-item").forEach(function (btn) { btn.addEventListener("click", function () { openLb(btn); }); });
-    lightbox.querySelector(".lb-close").addEventListener("click", closeLb);
-    lightbox.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
-    lightbox.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
-    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLb(); });
-    document.addEventListener("keydown", function (e) {
-      if (lightbox.hidden) return;
-      if (e.key === "Escape") closeLb();
-      if (e.key === "ArrowLeft") show(index - 1);
-      if (e.key === "ArrowRight") show(index + 1);
-      if (e.key === "Tab") {
-        var f = lightbox.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+  /* 4. Animationen ------------------------------------------------------ */
+  // Inhalte sind ohne JavaScript immer sichtbar: GSAP setzt den Startzustand
+  // erst hier. Bei „Bewegung reduzieren“ oder ohne GSAP gibt es keine Animation.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  var animate = !!(gsap && ScrollTrigger) && !reduceMotion;
+  if (animate) {
+    gsap.registerPlugin(ScrollTrigger);
+    var heroParts = document.querySelectorAll(".hero-anim");
+    if (heroParts.length) gsap.from(heroParts, { y: 24, opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.12, clearProps: "transform,opacity" });
+    var houseLines = document.querySelectorAll(".hero-house path");
+    if (houseLines.length) gsap.from(houseLines, { strokeDashoffset: 1, duration: 1.8, ease: "power1.inOut", stagger: 0.08 });
+    gsap.utils.toArray(".reveal").forEach(function (el) {
+      if (el.closest("[hidden]")) return;
+      gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power2.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
   }
 
-  /* 6. Vorher/Nachher-Slider --------------------------------------------- */
+  /* 5. Vorher/Nachher-Slider --------------------------------------------- */
   document.querySelectorAll(".ba-frame").forEach(function (frame) {
     var range = frame.querySelector("input[type='range']");
     if (!range) return;
@@ -229,9 +182,20 @@
     }
     range.addEventListener("input", update);
     update();
+
+    // Großer Vergleich auf der Startseite: folgt beim Scrollen, bis der Regler bedient wird
+    if (animate && frame.closest("[data-ba-scroll]") && !frame.closest("[hidden]")) {
+      var st = ScrollTrigger.create({
+        trigger: frame, start: "top 80%", end: "bottom 30%", scrub: 0.6,
+        onUpdate: function (self) { range.value = Math.round(90 - self.progress * 80); update(); }
+      });
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        range.addEventListener(ev, function () { st.kill(); }, { once: true });
+      });
+    }
   });
 
-  /* 7. Karte, Preis-Umschalter, Danke-Seite ------------------------------ */
+  /* 6. Karte, Danke-Seite ----------------------------------------------- */
   // Karte (OpenStreetMap) erst nach Klick laden – vorher keine Daten an Dritte.
   document.querySelectorAll("[data-map-src]").forEach(function (box) {
     var btn = box.querySelector("button");
@@ -247,26 +211,6 @@
     });
   });
 
-  // Preise: data-brutto (Privat, inkl. MwSt.) / data-netto (Gewerbe, zzgl. MwSt.)
-  function setPriceMode(scope, mode) {
-    scope.querySelectorAll("[data-price], [data-price-note]").forEach(function (el) {
-      var v = el.getAttribute(mode === "gewerbe" ? "data-netto" : "data-brutto");
-      if (v === null) return;
-      var small = el.querySelector("small");
-      el.textContent = v + (small ? " " : "");
-      if (small) el.appendChild(small);
-    });
-    scope.querySelectorAll(".price-toggle-btn").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-price-mode") === mode));
-    });
-  }
-  document.querySelectorAll("[data-price-scope]").forEach(function (scope) {
-    scope.querySelectorAll(".price-toggle-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () { setPriceMode(scope, btn.getAttribute("data-price-mode")); });
-    });
-    setPriceMode(scope, scope.getAttribute("data-price-scope") || "privat");
-  });
-
   // Danke-Seite: Hinweistext je nach Formular (?typ=rueckruf|besichtigung|vertrag)
   var params = new URLSearchParams(window.location.search);
   var typ = params.get("typ");
@@ -275,7 +219,7 @@
     if (typ === "rueckruf") document.querySelectorAll("[data-typ='default']").forEach(function (el) { el.hidden = true; });
   }
 
-  /* 8. Kontakt-Auswahl (Akkordeon) --------------------------------------- */
+  /* 7. Kontakt-Auswahl (Akkordeon) --------------------------------------- */
   var BEREICHE = { reinigung: "Reinigung", garten: "Garten- & Grünflächenpflege", handwerk: "Handwerkerservice", vertrag: "Servicepaket / Wartungsvertrag" };
   var bereich = params.get("bereich");
 
@@ -332,7 +276,7 @@
     cb.addEventListener("change", upd); upd();
   });
 
-  /* 9. Formulare --------------------------------------------------------- */
+  /* 8. Formulare --------------------------------------------------------- */
   // Versand über Web3Forms. Ist der Zugangsschlüssel noch "TODO…", öffnet sich
   // stattdessen das E-Mail-Programm des Besuchers mit allen Angaben (mailto).
   var MAX_FILE_MB = 5;
@@ -442,4 +386,256 @@
       }
     });
   });
+
+  // Vertragsanfrage: Feld „Firma“ nur zeigen, wenn Firma oder Hausverwaltung gewählt ist
+  document.querySelectorAll("[data-firma-field]").forEach(function (f) {
+    var form = f.closest("form");
+    function upd() { var c = form.querySelector("input[name='kundentyp']:checked"); f.hidden = !c || c.value === "Privat"; }
+    form.querySelectorAll("input[name='kundentyp']").forEach(function (r) { r.addEventListener("change", upd); });
+    upd();
+  });
+
+  /* 9. Anfrage „Wobei können wir helfen?“ -------------------------------- */
+  // Ein Schritt pro Ansicht, Zurück jederzeit, Auswahl bleibt erhalten.
+  // Nichts wird gespeichert oder in die Adresszeile geschrieben.
+  var wizard = document.querySelector("[data-wizard]");
+  if (wizard) {
+    var fallback = document.querySelector("[data-hilfe-fallback]");
+    if (fallback) fallback.hidden = true;
+    wizard.hidden = false;
+
+    var AREA_NAMES = { reinigung: "Reinigung", garten: "Garten", handwerk: "Handwerk", unsicher: "Noch offen" };
+    var steps = { 1: wizard.querySelector('[data-step="1"]'), 2: wizard.querySelector('[data-step="2"]'), 3: wizard.querySelector('[data-step="3"]'), 4: wizard.querySelector('[data-step="4"]'), fertig: wizard.querySelector('[data-step="fertig"]') };
+    var count = wizard.querySelector("[data-wizard-count]");
+    var bars = wizard.querySelectorAll(".wizard-progress li");
+    var state = { step: 1, bereich: "" };
+    var waNumber = isSet(CFG.whatsappNummer) ? String(CFG.whatsappNummer).replace(/\D/g, "") : "";
+    var orte = Array.isArray(CFG.einzugsgebiet) ? CFG.einzugsgebiet : [];
+    var $ = function (sel) { return wizard.querySelector(sel); };
+
+    // Orte vorschlagen
+    var dl = $("#wz-orte");
+    orte.forEach(function (o) { var opt = document.createElement("option"); opt.value = o; dl.appendChild(opt); });
+    if (waNumber) $("[data-wa]").hidden = false;
+    // Solange kein Web3Forms-Schlüssel eingetragen ist, ist WhatsApp der sichere Weg und steht oben
+    if (!isSet(CFG.web3formsKey)) {
+      var cbBtn = $('[data-send="rueckruf"]'), waBtn = $('[data-send="whatsapp"]');
+      cbBtn.lastChild.textContent = " Per E-Mail senden";
+      var mailIcon = document.querySelector('svg[data-icon="envelope-simple"], svg[data-icon="envelope"]');
+      if (mailIcon) cbBtn.replaceChild(mailIcon.cloneNode(true), cbBtn.querySelector("svg"));
+      if (waNumber) {
+        cbBtn.classList.replace("btn--gold", "btn--ghost"); waBtn.classList.replace("btn--ghost", "btn--gold");
+        $(".wizard-send").insertBefore($("[data-wa]"), cbBtn);
+      }
+    }
+
+    function show(step, focus) {
+      Object.keys(steps).forEach(function (k) { steps[k].hidden = String(k) !== String(step); });
+      state.step = step;
+      var n = step === "fertig" ? 4 : step;
+      count.textContent = step === "fertig" ? "Ihre Anfrage" : "Schritt " + n + " von 4";
+      bars.forEach(function (b, i) { b.classList.toggle("is-done", i < n); });
+      var panel = steps[step];
+      if (animate) gsap.fromTo(panel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", clearProps: "transform,opacity" });
+      if (focus !== false) {
+        var h = panel.querySelector("h3");
+        h.focus({ preventScroll: true });
+        var top = wizard.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.5) wizard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    }
+
+    function setArea(key) {
+      state.bereich = key;
+      wizard.querySelectorAll("[data-bereich]").forEach(function (b) { if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(b.getAttribute("data-bereich") === key)); });
+      wizard.querySelectorAll("[data-gruppe]").forEach(function (g) { g.hidden = key !== "unsicher" && g.getAttribute("data-gruppe") !== key; });
+      wizard.classList.toggle("is-unsicher", key === "unsicher");
+    }
+
+    function preselect(bereich, leistung, anderes) {
+      if (!AREA_NAMES[bereich]) return;
+      setArea(bereich);
+      if (leistung) { var cb = wizard.querySelector('input[data-key="' + leistung + '"]'); if (cb) cb.checked = true; }
+      if (anderes) { $("[data-other]").checked = true; $("#wz-anderes").value = anderes; }
+      updateOther();
+      show(2, false);
+    }
+
+    function updateOther() { $("[data-other-field]").hidden = !$("[data-other]").checked; }
+    $("[data-other]").addEventListener("change", function () { updateOther(); if (this.checked) $("#wz-anderes").focus(); });
+
+    function err(id, msg) { var e = document.getElementById(id); if (e) e.textContent = msg || ""; return !msg; }
+    function visibleChecked() {
+      return Array.prototype.filter.call(wizard.querySelectorAll('[data-gruppe] input[name="leistung"]:checked'), function (cb) { return !cb.closest("[data-gruppe]").hidden; });
+    }
+
+    // Ort: im Einsatzgebiet? Nie abweisen.
+    var ortInput = $("#wz-ort"), ortHint = $("[data-ort-hint]");
+    function norm(t) { return t.toLowerCase().replace(/ß/g, "ss").replace(/[^a-zäöü0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+    function ortStatus() {
+      var v = norm(ortInput.value);
+      if (!v) { ortHint.textContent = ""; ortHint.className = "ort-hint"; return; }
+      // Postleitzahl zählt zuerst; sonst ganzer Ortsname (nicht „Langen“ in „Langenselbold“) oder dessen Anfang
+      var plz = (v.match(/\b\d{5}\b/) || [])[0], name = v.replace(/\d+/g, " ").replace(/\s+/g, " ").trim();
+      if (!plz && /^\d+$/.test(v)) { ortHint.textContent = ""; ortHint.className = "ort-hint"; return; } // PLZ noch nicht vollständig
+      var inside = plz
+        ? (CFG.einzugsgebietPlz || []).some(function (p) { return plz.indexOf(p) === 0; })
+        : orte.concat(CFG.ortsteile || []).some(function (o) { o = norm(o); return (" " + name + " ").indexOf(" " + o + " ") > -1 || (name.length >= 4 && (o + " ").indexOf(name) === 0); });
+      ortHint.textContent = inside ? "Hier sind wir im Einsatz." : "Fragen Sie gern an, wir prüfen das.";
+      ortHint.className = "ort-hint " + (inside ? "is-inside" : "is-outside");
+    }
+    ortInput.addEventListener("input", ortStatus);
+    ortInput.addEventListener("change", ortStatus);
+
+    function check(step) {
+      if (step === 2) {
+        var other = $("[data-other]").checked, otherText = $("#wz-anderes").value.trim();
+        if (!visibleChecked().length && !other) return err("ws2-error", "Bitte tippen Sie mindestens einen Punkt an.");
+        if (other && !otherText) { $("#wz-anderes").focus(); return err("ws2-error", "Bitte beschreiben Sie kurz, was wir erledigen dürfen."); }
+        return err("ws2-error", "");
+      }
+      if (step === 3) {
+        var ok1 = err("wz-ort-error", ortInput.value.trim() ? "" : "Bitte geben Sie Ort oder PLZ an.");
+        var ok2 = err("wz-wann-error", wizard.querySelector('input[name="wann"]:checked') ? "" : "Bitte wählen Sie, wann es losgehen soll.");
+        ortInput.setAttribute("aria-invalid", String(!ok1));
+        if (!ok1) ortInput.focus(); else if (!ok2) wizard.querySelector('input[name="wann"]').focus();
+        return ok1 && ok2;
+      }
+      return true;
+    }
+    function checkContact(withPhone) {
+      var name = $("#wz-name"), tel = $("#wz-tel"), ok = $("#wz-dsgvo");
+      var a = err("wz-name-error", name.value.trim() ? "" : "Bitte geben Sie Ihren Namen an.");
+      var b = !withPhone || err("wz-tel-error", /\d{5,}/.test(tel.value.replace(/\D/g, "")) ? "" : "Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.");
+      if (!withPhone) err("wz-tel-error", "");
+      var c = err("wz-dsgvo-error", ok.checked ? "" : "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.");
+      name.setAttribute("aria-invalid", String(!a)); tel.setAttribute("aria-invalid", String(!b));
+      var first = !a ? name : !b ? tel : !c ? ok : null;
+      if (first) first.focus();
+      return a && b && c;
+    }
+
+    // Zusammenfassung (für WhatsApp, E-Mail und die Abschlussansicht)
+    function summary() {
+      var leist = visibleChecked().map(function (cb) { return cb.value; });
+      if ($("[data-other]").checked && $("#wz-anderes").value.trim()) leist.push("Etwas anderes: " + $("#wz-anderes").value.trim());
+      var wann = wizard.querySelector('input[name="wann"]:checked');
+      return [
+        ["Bereich", AREA_NAMES[state.bereich] || ""], ["Was", leist.join(", ")], ["Ort", ortInput.value.trim()],
+        ["Wann", wann ? wann.value : ""], ["Name", $("#wz-name").value.trim()], ["Telefon", $("#wz-tel").value.trim()]
+      ].filter(function (r) { return r[1]; });
+    }
+    function summaryText() { return summary().map(function (r) { return r[0] + ": " + r[1]; }).join("\n"); }
+    function finish(note) {
+      var dlist = $("[data-summary]"); dlist.innerHTML = "";
+      summary().forEach(function (r) {
+        var dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = r[0]; dd.textContent = r[1]; dlist.appendChild(dt); dlist.appendChild(dd);
+      });
+      // note = der Kunde muss die Nachricht noch selbst absenden
+      $("#wsd").textContent = note ? "Fast geschafft!" : "Danke! Ihre Anfrage ist da.";
+      $("[data-done-lead]").textContent = note ? "Sobald Ihre Nachricht da ist, melden wir uns innerhalb von 24 Stunden an Werktagen." : "Wir melden uns innerhalb von 24 Stunden an Werktagen.";
+      $("[data-done-note]").textContent = note || "";
+      show("fertig");
+    }
+    var status = $("[data-wizard-status]");
+    function showStatus(html, type) { status.className = "form-status is-visible is-" + type; status.innerHTML = html; status.focus(); }
+
+    // Navigation
+    wizard.querySelectorAll("[data-bereich]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setArea(btn.getAttribute("data-bereich")); show(2); });
+    });
+    wizard.querySelectorAll("[data-next]").forEach(function (btn) {
+      btn.addEventListener("click", function () { if (check(state.step)) show(state.step + 1); });
+    });
+    wizard.querySelectorAll("[data-back]").forEach(function (btn) {
+      btn.addEventListener("click", function () { show(Math.max(1, state.step - 1)); });
+    });
+    wizard.addEventListener("submit", function (e) { e.preventDefault(); });
+    // Fehlermeldung verschwindet, sobald etwas ausgewählt oder geändert wurde
+    steps[2].addEventListener("input", function () { err("ws2-error", ""); });
+    steps[3].addEventListener("input", function (e) { err(e.target === ortInput ? "wz-ort-error" : "wz-wann-error", ""); });
+    wizard.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.matches("input[type=text], input[type=tel]")) {
+        e.preventDefault();
+        if (state.step < 4) { if (check(state.step)) show(state.step + 1); }
+      }
+    });
+    $("[data-reset]").addEventListener("click", function () {
+      wizard.reset(); setArea(""); updateOther(); ortStatus(); status.className = "form-status"; status.textContent = "";
+      wizard.querySelectorAll(".field-error").forEach(function (e) { e.textContent = ""; });
+      show(1);
+    });
+
+    // Senden per WhatsApp: fertiger Text, Fotos kann man dort anhängen
+    wizard.querySelector('[data-send="whatsapp"]').addEventListener("click", function () {
+      if (!checkContact(false)) return;
+      var text = "Hallo Arealwerk Plus, ich habe eine Anfrage über die Webseite:\n" + summaryText();
+      var url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
+      // Ohne "noopener"-Parameter: damit liefert window.open immer null und die Seite würde zusätzlich weggeleitet
+      var win = window.open(url, "_blank");
+      if (win) win.opener = null; else window.location.href = url;
+      finish("Bitte senden Sie die vorbereitete Nachricht in WhatsApp ab. Fotos können Sie dort direkt anhängen.");
+    });
+
+    // Rückruf: Web3Forms; ohne Schlüssel öffnet sich das E-Mail-Programm
+    wizard.querySelector('[data-send="rueckruf"]').addEventListener("click", function () {
+      if (!checkContact(true)) return;
+      if (wizard.querySelector('[name="botcheck"]').checked) return; // Spam
+      var subject = "Rückruf-Anfrage: " + (AREA_NAMES[state.bereich] || "Anfrage");
+      var key = CFG.web3formsKey;
+      var mailto = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summaryText());
+      if (!isSet(key)) {
+        window.location.href = mailto;
+        finish("Ihr E-Mail-Programm wurde geöffnet. Bitte senden Sie die vorbereitete Nachricht ab.");
+        return;
+      }
+      var fd = new FormData();
+      fd.append("access_key", key); fd.append("subject", subject); fd.append("from_name", "Webseite Arealwerk Plus");
+      summary().forEach(function (r) { fd.append(r[0], r[1]); });
+      fd.append("Datenschutz", "akzeptiert");
+      var btn = this, label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Wird gesendet …";
+      fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.success) throw new Error(); finish(""); })
+        .catch(function () { showStatus("Die Anfrage konnte gerade nicht gesendet werden. Bitte <a href=\"" + mailto + "\">senden Sie sie per E-Mail</a> oder rufen Sie uns an.", "error"); })
+        .then(function () { btn.disabled = false; btn.innerHTML = label; });
+    });
+
+    // Nach-oben-Knopf ausblenden, solange die Anfrage im Blick ist (er würde „Weiter“ verdecken)
+    if (toTop && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { toTop.classList.toggle("is-covering", en[0].isIntersecting); }).observe(wizard);
+    }
+
+    // Vorauswahl von Unterseiten: /?bereich=reinigung#hilfe
+    if (params.get("bereich")) preselect(params.get("bereich"), params.get("leistung"));
+    window.arealwerkAnfrage = preselect;
+  }
+
+  // „Was gerade ansteht“: drei Vorschläge passend zur Jahreszeit
+  var seasonBox = document.querySelector("[data-season]");
+  if (seasonBox && CFG.saison) {
+    var m = new Date().getMonth();
+    var key = m <= 1 || m === 11 ? "winter" : m <= 4 ? "fruehling" : m <= 7 ? "sommer" : "herbst";
+    var THEME = { reinigung: "theme-blue", garten: "theme-green", handwerk: "theme-gold" };
+    var list = seasonBox.querySelector("[data-season-list]");
+    (CFG.saison[key] || []).forEach(function (item) {
+      if (item.leistung === "garten-winterdienst" && !CFG.winterdienst) item = item.ersatz;
+      if (!item) return;
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "season-item " + (THEME[item.bereich] || "");
+      b.innerHTML = '<span class="season-dot" aria-hidden="true"></span><span class="season-name"></span><span class="season-go">Anfragen</span>';
+      b.querySelector(".season-name").textContent = item.titel;
+      b.addEventListener("click", function () {
+        if (window.arealwerkAnfrage) window.arealwerkAnfrage(item.bereich, item.leistung, item.anderes);
+        var w = document.querySelector("[data-wizard]");
+        w.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        w.querySelector('[data-step="2"] h3').focus({ preventScroll: true });
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
+    seasonBox.setAttribute("data-season-key", key);
+    seasonBox.hidden = !list.children.length;
+  }
 })();

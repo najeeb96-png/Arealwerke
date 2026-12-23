@@ -17,18 +17,18 @@
    ========================================================================== */
 window.SITE_CONFIG = {
   "firma": "Arealwerk Plus UG (haftungsbeschränkt)",
-  "marke": "AREALWERK PLUS Dienstleistungen",
+  "marke": "AREALWERK PLUS Haus- & Objektservice",
   "slogan": "Qualität, die überzeugt.",
 
   "inGruendung": true,
   "_inGruendung": "true = Zusatz „i. G.“ anzeigen, Impressum: „Eintragung beantragt“ + Haftungshinweis. Nach HR-Eintragung auf false setzen.",
 
-  "geschaeftsfuehrer": "TODO [Vorname Nachname]",
+  "geschaeftsfuehrer": "David Holzknecht, Yeimes Terziqi",
   "registergericht": "Amtsgericht Offenbach am Main",
   "hrb": "TODO",
   "ustId": "TODO",
 
-  "strasse": "TODO [Straße Hausnummer]",
+  "strasse": "Philipp-Reis-Straße 17",
   "plz": "63110",
   "ort": "Rodgau",
   "bundesland": "Hessen",
@@ -45,9 +45,9 @@ window.SITE_CONFIG = {
   "instagramHandle": "@arealwerke_plus",
 
   "oeffnungszeiten": [
-    ["Mo – Fr", "TODO [Zeiten folgen]"],
-    ["Sa", "TODO [Zeiten folgen]"],
-    ["So & Feiertage", "TODO [Zeiten folgen]"]
+    ["Mo – Fr", "10:00 – 17:00 Uhr"],
+    ["Sa", "12:00 – 16:00 Uhr"],
+    ["So & Feiertage", "geschlossen"]
   ],
 
   "web3formsKey": "TODO_WEB3FORMS_ACCESS_KEY",
@@ -56,6 +56,55 @@ window.SITE_CONFIG = {
   "calendlyLink": "TODO",
   "flyerPfad": "",
   "_flyerPfad": "z. B. \"downloads/flyer.pdf\" – solange leer, sind alle Flyer-Buttons ausgeblendet.",
+
+  "einzugsgebietPlz": ["63110", "63322", "63128", "63150", "63179", "63500", "63512", "63165", "6306", "6307", "6345", "63303", "63225",
+                       "603", "604", "605", "6592", "6593"],
+  "_einzugsgebietPlz": "Postleitzahlen (oder deren Anfang) passend zu einzugsgebiet, für die Anfrage „Wo und wann?“. Bei neuen Orten hier mit ergänzen.",
+  "ortsteile": ["Jügesheim", "Nieder-Roden", "Dudenhofen", "Hainhausen", "Weiskirchen"],
+
+  "winterdienst": false,
+  "_winterdienst": "true = Winterdienst erscheint im Winter unter „Was gerade ansteht“ (sonst stattdessen Fenster). Erst einschalten, wenn die Kapazität geklärt ist (TODO.md).",
+
+  "saison": {
+    "_hinweis": "„Was gerade ansteht“ auf der Startseite: je Jahreszeit drei Vorschläge. bereich = reinigung | garten | handwerk, leistung = Schlüssel wie bei „preise“, anderes = Text für „Etwas anderes“. Winter = Dez–Feb, Frühling = März–Mai, Sommer = Juni–Aug, Herbst = Sep–Nov.",
+    "winter":   [{ "titel": "Winterdienst", "bereich": "garten", "leistung": "garten-winterdienst", "ersatz": { "titel": "Fenster", "bereich": "reinigung", "leistung": "reinigung-fenster" } },
+                 { "titel": "Treppenhaus", "bereich": "reinigung", "leistung": "reinigung-treppenhaus" },
+                 { "titel": "Kleinreparaturen im Haus", "bereich": "handwerk", "leistung": "handwerk-reparatur" }],
+    "fruehling": [{ "titel": "Fenster", "bereich": "reinigung", "leistung": "reinigung-fenster" },
+                 { "titel": "Hecke & Beete", "bereich": "garten", "leistung": "garten-hecke" },
+                 { "titel": "Einfahrt reinigen", "bereich": "garten", "leistung": "garten-wege" }],
+    "sommer":   [{ "titel": "Rasen", "bereich": "garten", "leistung": "garten-rasen" },
+                 { "titel": "Hecke schneiden", "bereich": "garten", "leistung": "garten-hecke" },
+                 { "titel": "Fenster", "bereich": "reinigung", "leistung": "reinigung-fenster" }],
+    "herbst":   [{ "titel": "Laub", "bereich": "garten", "leistung": "garten-laub" },
+                 { "titel": "Garten winterfest machen", "bereich": "garten", "anderes": "Garten winterfest machen" },
+                 { "titel": "Außenreinigung", "bereich": "garten", "leistung": "garten-aussen" }]
+  },
+
+  "preise": {
+    "_hinweis": "Ab-Preise je Leistung (brutto, inkl. MwSt.). Leer lassen = „Preis auf Anfrage“. Beispiel: \"ab\": \"35\", \"einheit\": \"pro Stunde\". Danach python3 tools/apply-config.py ausführen.",
+    "reinigung-buero":        { "ab": "", "einheit": "pro Stunde" },
+    "reinigung-unterhalt":    { "ab": "", "einheit": "pro Einsatz" },
+    "reinigung-fenster":      { "ab": "", "einheit": "pro Fenster" },
+    "reinigung-treppenhaus":  { "ab": "", "einheit": "pro Einsatz" },
+    "reinigung-boeden":       { "ab": "", "einheit": "pro m²" },
+    "reinigung-sanitaer":     { "ab": "", "einheit": "pro Einsatz" },
+    "garten-hecke":           { "ab": "", "einheit": "pro lfd. Meter" },
+    "garten-rasen":           { "ab": "", "einheit": "pro Einsatz" },
+    "garten-unkraut":         { "ab": "", "einheit": "pro Stunde" },
+    "garten-wege":            { "ab": "", "einheit": "pro m²" },
+    "garten-aussen":          { "ab": "", "einheit": "pro Einsatz" },
+    "garten-laub":            { "ab": "", "einheit": "pro Einsatz" },
+    "garten-winterdienst":    { "ab": "", "einheit": "pro Monat" },
+    "handwerk-reparatur":     { "ab": "", "einheit": "pro Stunde" },
+    "handwerk-montage":       { "ab": "", "einheit": "pro Einsatz" },
+    "handwerk-instandhaltung":{ "ab": "", "einheit": "pro Monat" },
+    "handwerk-entruempelung": { "ab": "", "einheit": "pro m³" },
+    "handwerk-hausmeister":   { "ab": "", "einheit": "pro Monat" },
+    "handwerk-sanitaer":      { "ab": "", "einheit": "pro Einsatz" },
+    "handwerk-heizung":       { "ab": "", "einheit": "pro Einsatz" },
+    "handwerk-leuchten":      { "ab": "", "einheit": "pro Einsatz" }
+  },
 
   "indexierung": false,
   "_indexierung": "false = Testphase (noindex, nofollow). Für den Start auf true setzen und tools/apply-config.py ausführen.",

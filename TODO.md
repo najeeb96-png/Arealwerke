@@ -1,236 +1,56 @@
-# TODO – offene Platzhalter
+# TODO – offene Punkte
 
-Diese Liste wurde automatisch aus allen `TODO`-Markierungen im Code erzeugt (Datei:Zeile).
-Tipp: Im Code nach `TODO` suchen findet jede Stelle. Nach dem Ausfüllen die Markierung löschen.
+Stand nach Startseite V2 (Anfrage „Wobei können wir helfen?“). Oben die Punkte für den Inhaber, unten alle `TODO`-Stellen im Code (Datei:Zeile, automatisch erzeugt).
 
 ## ⚠️ Vor dem Livegang klären (Inhaber prüft noch)
 
-- [ ] **Betriebshaftpflicht:** Besteht sie? Wenn nein → alle „versichert“-Aussagen entfernen (Trust-Abschnitt „Sicherheit & Verlässlichkeit“ auf `servicepakete/`, Kompaktblock auf `gewerbe/` + `ueber-uns/`, FAQ „Sind Sie versichert?“ auf Startseite + `kontakt/`, Impressum, AGB § 8).
-- [ ] **Polizeiliches Führungszeugnis der Mitarbeiter:** Liegt es vor? Wenn nein → Karte „Feste, geprüfte Mitarbeiter“ umformulieren oder entfernen (`servicepakete/`, Kompaktblock auf `gewerbe/` + `ueber-uns/`).
-- [ ] Erst nach Klärung beider Punkte `"indexierung": true` setzen.
+Aussagen dazu sind **aus der Seite entfernt**, bis sie bestätigt sind:
 
-## 1. Wichtigste Punkte vor dem Start
+- [ ] **Betriebshaftpflicht:** Besteht sie? Erst dann wieder einfügen: Karte in „Sicherheit & Verlässlichkeit“ (`servicepakete/`), FAQ „Sind Sie versichert?“ samt FAQ-Schema (`kontakt/`), Abschnitt im Impressum, AGB § 8 (1).
+- [ ] **Polizeiliches Führungszeugnis** und **feste Anstellung** der Mitarbeiter: Liegt beides vor? Erst dann wieder „Feste, geprüfte Mitarbeiter“ und „Kein wechselndes Personal“ zeigen.
+- [ ] **Drei Versprechen auf der Startseite – vom Inhaber zu bestätigen:** „Antwort in 24 Stunden“, „Festpreis vor Beginn“, „Nicht zufrieden? Wir bessern nach.“ Passt eines nicht, in `index.html` (Abschnitt „Drei Versprechen“) ändern oder entfernen.
+- [ ] **Datenschutz-Entwurf zur neuen Anfrage prüfen lassen:** Abschnitt „Anfrage ‚Wobei können wir helfen?‘“ (unter 4.) und der Absatz zu „Per WhatsApp senden“ (unter 6.) in `datenschutz/` sind Entwürfe.
+- [ ] Erst danach `"indexierung": true` in `js/config.js` setzen und `python3 tools/apply-config.py` ausführen.
 
-Fast alles davon wird in **`js/config.js`** gepflegt (eine Datei für Firmierung, i. G., Adresse, Telefon, E-Mail, WhatsApp, Öffnungszeiten, Web3Forms-Schlüssel, Google-/Calendly-Link, Flyer, Indexierung).
-Nach jeder Änderung an `js/config.js` einmal `python3 tools/apply-config.py` ausführen, damit auch die statischen Teile (meta robots, robots.txt, sitemap.xml, Schema.org) übernommen werden.
+## 📷 Fotos, die noch fehlen
 
-- [ ] **Testphase beenden:** `"indexierung": true` in `js/config.js`, dann `tools/apply-config.py` ausführen
-- [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer eintragen (`hrb`)
-- [ ] **Firmendaten:** `strasse`, `geschaeftsfuehrer`, `ustId`, `oeffnungszeiten` in `js/config.js`
-- [ ] **Web3Forms-Schlüssel** (`web3formsKey`) – bis dahin öffnet jedes Formular das E-Mail-Programm
-- [ ] **Google-Bewertungslink** (`googleBewertungLink`), **Calendly** (`calendlyLink`), **Flyer** (`flyerPfad`, z. B. `downloads/flyer.pdf` hochladen) – Buttons erscheinen erst, wenn der Wert gesetzt ist
-- [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`)
-- [ ] **Impressum:** Handwerkskammer (nur bei Eintragung), Betriebshaftpflicht-Versicherer, Bildnachweise → `impressum/index.html`
-- [ ] **Datenschutz & AGB rechtlich prüfen lassen** → `datenschutz/index.html`, `agb/index.html`
-- [ ] **Richtpreise** bei jeder Leistung (`ab TODO €/…`), **Paketpreise** (`data-brutto`/`data-netto`), **Kündigungsfrist** (`TODO Monaten Frist`), **Kleinreparaturen-Kontingent** (`TODO Std./Monat`)
-- [ ] **Geschäftsführer-Block:** Foto (`images/team/geschaeftsfuehrer.svg`), 2–3 persönliche Sätze → `index.html`, `ueber-uns/index.html`
-- [ ] **Rezension A–E** und **Kunde A–E** durch echte Inhalte ersetzen (nur mit Einverständnis)
-- [ ] **Betriebshaftpflicht bestätigen** – alle „versichert“-Aussagen sind mit TODO markiert
-- [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit Handwerkskammer Frankfurt-Rhein-Main klären
-- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären
-- [ ] **Bilder:** Beispielbilder in `images/` durch echte Fotos ersetzen; Karten-Marker auf Firmenadresse setzen
+Ohne Fotos zeigt die Seite ruhige Flächen in den Markenfarben; Vorher/Nachher, Galerie und Ansprechpartner sind ausgeblendet.
+Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
 
-## 0. Konfiguration (js/config.js)
+| Datei | Wofür | Format |
+|---|---|---|
+| `images/hero.jpg` (+ `hero.webp`) | Startseite, bildschirmfüllend | quer, mind. 2400 × 1600 px |
+| `images/bereiche/reinigung.webp`, `garten.webp`, `handwerk.webp` | Die drei großen Leistungsflächen | hochkant, 1200 × 1500 px |
+| `images/referenzen/vorher.webp`, `nachher.webp` | Großer Vorher/Nachher-Vergleich (Startseite) | 1600 × 1200 px, gleicher Bildausschnitt |
+| `images/team/geschaeftsfuehrer.webp` | Block „Ansprechpartner“ (Startseite) | 900 × 1100 px |
+| `images/referenzen/<bereich>-<projekt>.webp` | Galerie auf `referenzen/` (wird mit den Fotos neu aufgebaut) | 1600 × 1200 px |
 
-### `js/config.js`
-- [ ] Zeile 26: Wert "TODO [Vorname Nachname]"
-- [ ] Zeile 28: Wert "TODO"
-- [ ] Zeile 29: Wert "TODO"
-- [ ] Zeile 31: Wert "TODO [Straße Hausnummer]"
-- [ ] Zeile 43: TODO: prüfen, ob die Mobilnummer für WhatsApp genutzt wird.",
-- [ ] Zeile 53: Wert "TODO_WEB3FORMS_ACCESS_KEY"
-- [ ] Zeile 55: Wert "TODO"
-- [ ] Zeile 56: Wert "TODO"
+## Ausgeblendet, bis echte Daten vorliegen
 
-## 2. Seiten, Kontakt & Technik
+- [ ] **Preise:** überall „Preis auf Anfrage“. Ab-Preise je Leistung in `js/config.js` unter `preise` eintragen (z. B. `"ab": "35"`), dann `python3 tools/apply-config.py` – die Leistungsseiten zeigen dann „ab 35 € pro Stunde, inkl. MwSt.“. Paketpreise folgen separat.
+- [ ] **Kündigungsfrist** der Verträge (zurzeit: „die Frist steht im Vertrag“) und **Umfang der Kleinreparaturen** im Premium-Paket.
+- [ ] **Rezensionen**, **Kundenlogos** („Vertrauen uns“), **Google-Bewertungsbutton** (`googleBewertungLink`).
+- [ ] **Ansprechpartner:** Namen sind eingetragen (David Holzknecht, Yeimes Terziqi). Es fehlen Foto und 2–3 persönliche Sätze; danach Abschnitt `#ansprechpartner` auf der Startseite einblenden.
+- [ ] **Gründungsgeschichte** auf `ueber-uns/` in eigenen Worten.
+
+## Weitere Punkte
+
+- [ ] **Web3Forms-Schlüssel** (`web3formsKey`) – bis dahin öffnet jedes Formular das E-Mail-Programm.
+- [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer (`hrb`), USt-IdNr. (`ustId`).
+- [ ] **Datenschutz & AGB rechtlich prüfen lassen**; im Impressum fehlende Pflichtangaben ergänzen.
+- [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
+- [ ] **Entrümpelungen:** klären, ob für den Abfalltransport eine Anzeige bzw. Erlaubnis nötig ist (§§ 53, 54 KrWG).
+- [ ] **Stand der UG-Gründung:** „i. G.“ und „Eintragung beantragt“ im Impressum stimmen nur nach dem Notartermin.
+- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären. Winterdienst erscheint im Winter unter „Was gerade ansteht“ erst mit `"winterdienst": true` in `js/config.js` (bis dahin steht dort „Fenster“).
+- [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
+- [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
+- [ ] **Karte:** Marker auf die Firmenadresse setzen.
+
+## Alle `TODO`-Stellen im Code
+
 
 ### `404.html`
 - [ ] Zeile 5: TODO: Bei eigener Domain base href auf "/" ändern
-
-### `favicon.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
-
-### `garten/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Winterdienst-Kapazität und Einsatzgebiet bestätigen
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 346: TODO: Beispielbilder durch echte Projektfotos ersetzen
-
-### `gewerbe/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 311: TODO: Winterdienst-Kapazität bestätigen
-- [ ] Zeile 313: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 337: TODO: Preise für Paket Basis eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 338: TODO €
-- [ ] Zeile 338: TODO €
-- [ ] Zeile 338: TODO €
-- [ ] Zeile 342: TODO: Laufzeit bestätigen
-- [ ] Zeile 350: TODO: Preise für Paket Komfort eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 351: TODO €
-- [ ] Zeile 351: TODO €
-- [ ] Zeile 351: TODO €
-- [ ] Zeile 355: TODO: Laufzeit bestätigen
-- [ ] Zeile 363: TODO: Preise für Paket Premium eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 364: TODO €
-- [ ] Zeile 364: TODO €
-- [ ] Zeile 364: TODO €
-- [ ] Zeile 368: TODO: Laufzeit bestätigen
-- [ ] Zeile 370: TODO Std.
-
-### `handwerk/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Partnerbetriebe benennen und Formulierung rechtlich prüfen
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Partnerbetriebe benennen
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Partnerbetriebe benennen
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 307: TODO: Partnerbetriebe benennen; Abgrenzung zu zulassungspflichtigem Handwerk rechtlich prüfen (Handwerkskammer Frankfurt-Rhein-Main)
-- [ ] Zeile 346: TODO: Beispielbilder durch echte Projektfotos ersetzen
-
-### `index.html`
-- [ ] Zeile 28: TODO Monaten
-- [ ] Zeile 52: Wert "TODO"
-- [ ] Zeile 408: TODO: Preise für Paket Basis eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 409: TODO €
-- [ ] Zeile 409: TODO €
-- [ ] Zeile 409: TODO €
-- [ ] Zeile 413: TODO: Laufzeit bestätigen
-- [ ] Zeile 421: TODO: Preise für Paket Komfort eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 422: TODO €
-- [ ] Zeile 422: TODO €
-- [ ] Zeile 422: TODO €
-- [ ] Zeile 426: TODO: Laufzeit bestätigen
-- [ ] Zeile 434: TODO: Preise für Paket Premium eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 435: TODO €
-- [ ] Zeile 435: TODO €
-- [ ] Zeile 435: TODO €
-- [ ] Zeile 439: TODO: Laufzeit bestätigen
-- [ ] Zeile 441: TODO Std.
-- [ ] Zeile 476: TODO: Beispielbilder durch echte Projektfotos ersetzen
-- [ ] Zeile 478: TODO: Vorher/Nachher-Beispielbilder durch echte Fotos ersetzen
-- [ ] Zeile 501: TODO: Rezension A–E durch echte Kundenstimmen ersetzen (Name, Ort, Sterne, Text) – nur mit Einverständnis
-- [ ] Zeile 528: TODO: Kunde A–E durch echte Kundenlogos ersetzen (images/kunden/) – nur mit schriftlicher Erlaubnis
-- [ ] Zeile 540: TODO: Gründungsgeschichte (Kurzfassung) einfügen
-- [ ] Zeile 549: TODO: Foto des Geschäftsführers einsetzen (images/team/geschaeftsfuehrer.svg ersetzen)
-- [ ] Zeile 556: TODO: 2–3 persönliche Sätze (Erfahrung, Motivation, was Kunden erwarten dürfen)
-- [ ] Zeile 572: TODO: Anfahrtsregelung bestätigen
-- [ ] Zeile 572: TODO Monaten
-- [ ] Zeile 572: TODO: Kündigungsfrist festlegen
-- [ ] Zeile 572: TODO: Versicherung bestätigen (Versicherer, Deckungssumme) – Antwort erst nach Vorliegen der Police veröffentlichen
-- [ ] Zeile 572: TODO: SEPA-Lastschrift und Zahlungsziel bestätigen
-- [ ] Zeile 572: TODO: Notdienst-Regelung festlegen
-- [ ] Zeile 612: TODO_WEB3FORMS_ACCESS_KEY
-- [ ] Zeile 655: TODO_WEB3FORMS_ACCESS_KEY
-- [ ] Zeile 699: TODO: Datei-Upload benötigt bei Web3Forms ggf. einen kostenpflichtigen Tarif – prüfen oder Feld entfernen
-- [ ] Zeile 754: TODO: Marker auf die genaue Firmenadresse setzen (data-map-src, Parameter marker=lat,lon)
-
-### `kontakt/index.html`
-- [ ] Zeile 28: TODO Monaten
-- [ ] Zeile 52: Wert "TODO"
-- [ ] Zeile 332: TODO_WEB3FORMS_ACCESS_KEY
-- [ ] Zeile 375: TODO_WEB3FORMS_ACCESS_KEY
-- [ ] Zeile 419: TODO: Datei-Upload benötigt bei Web3Forms ggf. einen kostenpflichtigen Tarif – prüfen oder Feld entfernen
-- [ ] Zeile 475: TODO: Marker auf die genaue Firmenadresse setzen (data-map-src, Parameter marker=lat,lon)
-- [ ] Zeile 488: TODO: Anfahrtsregelung bestätigen
-- [ ] Zeile 488: TODO Monaten
-- [ ] Zeile 488: TODO: Kündigungsfrist festlegen
-- [ ] Zeile 488: TODO: Versicherung bestätigen (Versicherer, Deckungssumme) – Antwort erst nach Vorliegen der Police veröffentlichen
-- [ ] Zeile 488: TODO: SEPA-Lastschrift und Zahlungsziel bestätigen
-- [ ] Zeile 488: TODO: Notdienst-Regelung festlegen
-
-### `referenzen/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 304: TODO: Beispielbilder durch echte Projektfotos ersetzen
-- [ ] Zeile 315: TODO: Vorher/Nachher-Beispielbilder durch echte Fotos ersetzen
-- [ ] Zeile 366: TODO: Rezension A–E durch echte Kundenstimmen ersetzen (Name, Ort, Sterne, Text) – nur mit Einverständnis
-- [ ] Zeile 393: TODO: Kunde A–E durch echte Kundenlogos ersetzen (images/kunden/) – nur mit schriftlicher Erlaubnis
-
-### `reinigung/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 306: TODO €
-- [ ] Zeile 306: TODO: Richtpreis eintragen
-- [ ] Zeile 346: TODO: Beispielbilder durch echte Projektfotos ersetzen
-
-### `servicepakete/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 330: TODO: Vertragskonditionen (Intervalle, Laufzeiten, Kündigungsfristen) festlegen und eintragen
-- [ ] Zeile 334: TODO Monaten
-- [ ] Zeile 336: TODO: Kündigungsfrist festlegen; Verlängerungsregel rechtlich prüfen lassen
-- [ ] Zeile 354: TODO: Preise für Paket Basis eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 355: TODO €
-- [ ] Zeile 355: TODO €
-- [ ] Zeile 355: TODO €
-- [ ] Zeile 359: TODO: Laufzeit bestätigen
-- [ ] Zeile 367: TODO: Preise für Paket Komfort eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 368: TODO €
-- [ ] Zeile 368: TODO €
-- [ ] Zeile 368: TODO €
-- [ ] Zeile 372: TODO: Laufzeit bestätigen
-- [ ] Zeile 380: TODO: Preise für Paket Premium eintragen: data-brutto (Privat, inkl. MwSt.) und data-netto (Gewerbe, zzgl. MwSt.)
-- [ ] Zeile 381: TODO €
-- [ ] Zeile 381: TODO €
-- [ ] Zeile 381: TODO €
-- [ ] Zeile 385: TODO: Laufzeit bestätigen
-- [ ] Zeile 387: TODO Std.
-- [ ] Zeile 391: TODO: Preise, Laufzeiten und Kündigungsfristen in der Vergleichstabelle eintragen
-- [ ] Zeile 396: TODO Monaten
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 396: TODO €
-- [ ] Zeile 404: TODO: SEPA-Lastschriftverfahren bestätigen
-- [ ] Zeile 407: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 431: TODO: Prüfen, ob Kleinunternehmerregelung gilt
-- [ ] Zeile 455: TODO: Betriebshaftpflicht bestätigen (Versicherer, Deckungssumme) – bis dahin Formulierung prüfen
-- [ ] Zeile 471: TODO_WEB3FORMS_ACCESS_KEY
-
-### `ueber-uns/index.html`
-- [ ] Zeile 50: Wert "TODO"
-- [ ] Zeile 303: TODO: Gründungsgeschichte – eigene Worte, Gründungsjahr, Motivation, Erfahrung des Geschäftsführers
-- [ ] Zeile 310: TODO: Foto des Geschäftsführers einsetzen (images/team/geschaeftsfuehrer.svg ersetzen)
-- [ ] Zeile 317: TODO: 2–3 persönliche Sätze (Erfahrung, Motivation, was Kunden erwarten dürfen)
-- [ ] Zeile 334: TODO: Teamfoto einsetzen (images/team/teamfoto.svg ersetzen)
-
-## 3. Rechtstexte
 
 ### `agb/index.html`
 - [ ] Zeile 61: TODO: AGB vollständig prüfen lassen und Datum eintragen
@@ -242,7 +62,7 @@ Nach jeder Änderung an `js/config.js` einmal `python3 tools/apply-config.py` au
 - [ ] Zeile 89: TODO: Laufzeiten festlegen
 - [ ] Zeile 90: TODO: Kündigungsfristen/Verlängerung rechtlich prüfen
 - [ ] Zeile 92: TODO: ggf. Preisanpassungsklausel ergänzen
-- [ ] Zeile 99: TODO: Versicherung bestätigen, Deckungssumme ergänzen
+- [ ] Zeile 99: TODO: Satz zur Betriebshaftpflicht erst einfügen, wenn die Police vorliegt
 - [ ] Zeile 104: TODO: Vollständige Widerrufsbelehrung + Muster-Widerrufsformular erstellen lassen
 
 ### `datenschutz/index.html`
@@ -252,116 +72,96 @@ Nach jeder Änderung an `js/config.js` einmal `python3 tools/apply-config.py` au
 - [ ] Zeile 91: TODO: Anbieterangaben (Firmenname, Anschrift, Sitz) von Web3Forms prüfen und eintragen
 - [ ] Zeile 91: TODO: Angaben zu Web3Forms (Sitz, Speicherdauer, AVV) prüfen
 - [ ] Zeile 92: TODO: Auftragsverarbeitungsvertrag (AVV) mit Web3Forms prüfen
-- [ ] Zeile 96: TODO: bei anderem E-Mail-Anbieter anpassen
-- [ ] Zeile 108: TODO: Abschnitt entfernen, falls Calendly nicht genutzt wird (Link ist ausgeblendet, solange calendlyLink in js/config.js "TODO" ist)
-- [ ] Zeile 127: TODO: Angaben prüfen
+- [ ] Zeile 96: TODO: Entwurf – Abschnitt zur Anfrage auf der Startseite rechtlich prüfen lassen
+- [ ] Zeile 100: TODO: bei anderem E-Mail-Anbieter anpassen
+- [ ] Zeile 104: TODO: Entwurf – WhatsApp-Weg der Anfrage rechtlich prüfen lassen
+- [ ] Zeile 113: TODO: Abschnitt entfernen, falls Calendly nicht genutzt wird (Link ist ausgeblendet, solange calendlyLink in js/config.js "TODO" ist)
+- [ ] Zeile 132: TODO: Angaben prüfen
+
+### `favicon.svg`
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
+
+### `garten/index.html`
+- [ ] Zeile 50: "TODO"
+- [ ] Zeile 305: TODO: Winterdienst-Kapazität und Einsatzgebiet bestätigen
+
+### `gewerbe/index.html`
+- [ ] Zeile 50: "TODO"
+- [ ] Zeile 307: TODO: Winterdienst-Kapazität bestätigen
+- [ ] Zeile 307: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 323: TODO: Laufzeit bestätigen
+- [ ] Zeile 334: TODO: Laufzeit bestätigen
+- [ ] Zeile 346: TODO: Laufzeit bestätigen
+
+### `handwerk/index.html`
+- [ ] Zeile 50: "TODO"
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen und Formulierung rechtlich prüfen
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen
+- [ ] Zeile 305: TODO: Partnerbetriebe benennen
+- [ ] Zeile 307: TODO: Partnerbetriebe benennen; Abgrenzung zu zulassungspflichtigem Handwerk rechtlich prüfen (Handwerkskammer Frankfurt-Rhein-Main)
+
+### `images/logo-mark.svg`
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
+
+### `images/logo.svg`
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
 
 ### `impressum/index.html`
 - [ ] Zeile 79: TODO: Formulierung rechtlich prüfen
 - [ ] Zeile 88: TODO: USt-IdNr. in js/config.js eintragen (oder Abschnitt entfernen, falls noch nicht vergeben)
 - [ ] Zeile 95: TODO: Nur ausfüllen, falls eine Eintragung bei der Handwerkskammer erfolgt; sonst Abschnitt entfernen
-- [ ] Zeile 100: TODO: Versicherungsangaben eintragen, sobald die Police vorliegt
-- [ ] Zeile 115: TODO: Bildnachweise ergänzen
+- [ ] Zeile 99: TODO: Abschnitt „Betriebshaftpflichtversicherung“ (Versicherer, Geltungsbereich) erst einfügen, wenn die Police vorliegt
+- [ ] Zeile 112: TODO: Bildnachweise ergänzen
 
-## 4. Bilder & Logo
+### `index.html`
+- [ ] Zeile 49: "TODO"
+- [ ] Zeile 309: "TODO_WEB3FORMS_ACCESS_KEY"
 
-### `images/bereiche/garten.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
+### `js/config.js`
+- [ ] Zeile 11: "TODO"
+- [ ] Zeile 28: "TODO"
+- [ ] Zeile 29: "TODO"
+- [ ] Zeile 43: TODO: prüfen, ob die Mobilnummer für WhatsApp genutzt wird."
+- [ ] Zeile 53: "TODO_WEB3FORMS_ACCESS_KEY"
+- [ ] Zeile 55: "TODO"
+- [ ] Zeile 56: "TODO"
 
-### `images/bereiche/handwerk.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
+### `js/main.js`
+- [ ] Zeile 22: "TODO"
+- [ ] Zeile 34: "TODO [Text]"
+- [ ] Zeile 34: "TODO"
+- [ ] Zeile 35: "TODO"
+- [ ] Zeile 280: "TODO…"
 
-### `images/bereiche/reinigung.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
+### `kontakt/index.html`
+- [ ] Zeile 52: "TODO"
+- [ ] Zeile 332: "TODO_WEB3FORMS_ACCESS_KEY"
+- [ ] Zeile 375: "TODO_WEB3FORMS_ACCESS_KEY"
+- [ ] Zeile 419: TODO: Datei-Upload benötigt bei Web3Forms ggf. einen kostenpflichtigen Tarif – prüfen oder Feld entfernen
+- [ ] Zeile 475: TODO: Marker auf die genaue Firmenadresse setzen (data-map-src, Parameter marker=lat,lon)
+- [ ] Zeile 488: TODO: Anfahrtsregelung bestätigen
+- [ ] Zeile 488: TODO: Kündigungsfrist festlegen
+- [ ] Zeile 488: TODO: SEPA-Lastschrift und Zahlungsziel bestätigen
+- [ ] Zeile 488: TODO: Notdienst-Regelung festlegen
 
-### `images/kunden/kunde-a.svg`
-- [ ] Zeile 2: TODO: Logo von Kunde A einsetzen – nur mit schriftlicher Erlaubnis des Kunden.
+### `referenzen/index.html`
+- [ ] Zeile 50: "TODO"
 
-### `images/kunden/kunde-b.svg`
-- [ ] Zeile 2: TODO: Logo von Kunde B einsetzen – nur mit schriftlicher Erlaubnis des Kunden.
+### `reinigung/index.html`
+- [ ] Zeile 50: "TODO"
 
-### `images/kunden/kunde-c.svg`
-- [ ] Zeile 2: TODO: Logo von Kunde C einsetzen – nur mit schriftlicher Erlaubnis des Kunden.
+### `servicepakete/index.html`
+- [ ] Zeile 50: "TODO"
+- [ ] Zeile 309: TODO: Vertragskonditionen (Intervalle, Laufzeiten, Kündigungsfristen) festlegen und eintragen
+- [ ] Zeile 311: TODO: Kündigungsfrist festlegen; Verlängerungsregel rechtlich prüfen lassen
+- [ ] Zeile 328: TODO: Laufzeit bestätigen
+- [ ] Zeile 337: TODO: Laufzeit bestätigen
+- [ ] Zeile 347: TODO: Laufzeit bestätigen
+- [ ] Zeile 354: TODO: SEPA-Lastschriftverfahren bestätigen
+- [ ] Zeile 357: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 367: TODO: Prüfen, ob Kleinunternehmerregelung gilt
+- [ ] Zeile 385: "TODO_WEB3FORMS_ACCESS_KEY"
 
-### `images/kunden/kunde-d.svg`
-- [ ] Zeile 2: TODO: Logo von Kunde D einsetzen – nur mit schriftlicher Erlaubnis des Kunden.
-
-### `images/kunden/kunde-e.svg`
-- [ ] Zeile 2: TODO: Logo von Kunde E einsetzen – nur mit schriftlicher Erlaubnis des Kunden.
-
-### `images/logo-mark.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
-
-### `images/logo.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm + Schriftzug). Durch das Original-Logo ersetzen (gleicher Dateiname).
-
-### `images/referenzen/garten-einfahrt-nachher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-einfahrt-reinigen.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-einfahrt-vorher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-hecke-nachher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-hecke-vorher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-heckenschnitt.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-laubentfernung.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/garten-rasenpflege.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-armatur-montage.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-badarmatur-nachher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-badarmatur-vorher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-heizkoerper-entlueften.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-leuchtmittel-wechseln.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/handwerk-moebelmontage.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-bueroreinigung.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-fliesenboden-nachher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-fliesenboden-vorher.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-glas-fensterreinigung.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-sanitaerreinigung.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/referenzen/reinigung-treppenhaus.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/team/geschaeftsfuehrer.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-### `images/team/teamfoto.svg`
-- [ ] Zeile 2: TODO: Beispielbild – durch echtes Foto ersetzen (z. B. gleicher Name als .webp oder .jpg, dann Endung im HTML anpassen).
-
-## 5. Sichtbare Platzhalter ohne TODO-Markierung
-
-- Texte in eckigen Klammern `[ … ]`: Impressum, Datenschutz, AGB, Über uns (Gründungsgeschichte), Geschäftsführer-Block, Erreichbarkeit.
-- „Rezension A–E“, „Kunde A–E“, „ab TODO €“ und die „Entwurf“-Hinweisboxen auf den Rechtstexten – nach dem Ausfüllen entfernen.
+### `ueber-uns/index.html`
+- [ ] Zeile 50: "TODO"
+- [ ] Zeile 303: TODO: Gründungsgeschichte in eigenen Worten ergänzen (Gründungsjahr, Motivation, Erfahrung)

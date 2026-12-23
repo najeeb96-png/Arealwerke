@@ -23,6 +23,15 @@ base = CFG["baseUrl"].rstrip("/") + "/"
 firma_txt = CFG["firma"] + (" i. G." if CFG.get("inGruendung") else "")
 changed = 0
 
+def opening_hours(rows):
+    """„Mo – Fr“ + „10:00 – 17:00 Uhr“ → „Mo-Fr 10:00-17:00“ (Schema.org); geschlossene Tage entfallen."""
+    out = []
+    for tage, zeit in rows:
+        z = re.findall(r"\d{1,2}:\d{2}", zeit); d = re.findall(r"\b(Mo|Di|Mi|Do|Fr|Sa|So)\b", tage)
+        en = {"Di": "Tu", "Mi": "We", "Do": "Th", "So": "Su"}
+        if len(z) == 2 and d: out.append("-".join(en.get(x, x) for x in d) + " " + "-".join(z))
+    return out
+
 for dp, dn, fn in os.walk(ROOT):
     dn[:] = [d for d in dn if not d.startswith(".") and d not in ("tools", "fonts", "images")]
     for f in fn:
@@ -43,7 +52,7 @@ for dp, dn, fn in os.walk(ROOT):
             data["address"] = {"@type": "PostalAddress", "streetAddress": CFG["strasse"] if is_set(CFG["strasse"]) else "TODO",
                                "postalCode": CFG["plz"], "addressLocality": CFG["ort"], "addressRegion": CFG["bundesland"], "addressCountry": "DE"}
             data["areaServed"] = [{"@type": "City", "name": o} for o in CFG["einzugsgebiet"]]
-            if all(is_set(t) for _, t in CFG["oeffnungszeiten"]): data["openingHours"] = [f"{d}: {t}" for d, t in CFG["oeffnungszeiten"]]
+            if all(is_set(t) for _, t in CFG["oeffnungszeiten"]): data["openingHours"] = opening_hours(CFG["oeffnungszeiten"])
             else: data.pop("openingHours", None)
             return '<script type="application/ld+json" data-ld="firma">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
         s = re.sub(r'<script type="application/ld\+json" data-ld="firma">\s*(\{.*?\})\s*</script>', ld, s, flags=re.S)
@@ -54,6 +63,26 @@ for dp, dn, fn in os.walk(ROOT):
         else:
             s = re.sub(r'<span data-ig>', '<span data-ig hidden>', s)
             s = re.sub(r'<div data-ig-show>', '<div data-ig-show hidden>', s); s = re.sub(r'<div data-ig-hide hidden>', '<div data-ig-hide>', s)
+        # 3b) Optionale Zeilen (z. B. Straße im Footer) nur zeigen, wenn eingetragen
+        def opt(m):
+            key = m.group(1)
+            return f'<span data-cfg-optional="{key}"' + ('' if is_set(CFG.get(key, "")) else ' hidden') + '>'
+        s = re.sub(r'<span data-cfg-optional="([a-zA-Z]+)"(?: hidden)?>', opt, s)
+        # 3c) Öffnungszeiten-Kasten nur zeigen, wenn alle Zeiten eingetragen sind
+        hours_set = all(is_set(t) for _, t in CFG["oeffnungszeiten"])
+        s = re.sub(r'<div class="card" data-cfg-hours-wrap(?: hidden)?>', '<div class="card" data-cfg-hours-wrap' + ('' if hours_set else ' hidden') + '>', s)
+        # 3d) Preise je Leistung: leer = „Preis auf Anfrage“, sonst „ab X € Einheit, inkl. MwSt.“
+        def preis(m):
+            p = CFG.get("preise", {}).get(m.group(2), {})
+            ab = str(p.get("ab", "")).strip()
+            txt = f'ab {ab} € {p.get("einheit", "")}, inkl. MwSt.' if is_set(ab) else "Preis auf Anfrage"
+            return m.group(1) + txt + m.group(3)
+        s = re.sub(r'(<p class="price-line" data-preis="([a-z-]+)">)[^<]*(</p>)', preis, s)
+        # 3e) Orte als Satz („Rodgau, …, Langen und Frankfurt am Main“)
+        orte = CFG.get("einzugsgebiet", [])
+        if orte:
+            satz = ", ".join(orte[:-1]) + " und " + orte[-1] if len(orte) > 1 else orte[0]
+            s = re.sub(r'(<span data-cfg-places-text>)[^<]*(</span>)', lambda m: m.group(1) + satz + m.group(2), s)
         # 4) Fallback-Texte
         text = {"firmaKurz": CFG["firma"], "telefonAnzeige": CFG["telefonAnzeige"], "email": CFG["email"], "strasse": CFG["strasse"].replace("TODO ", ""),
                 "plzOrt": f'{CFG["plz"]} {CFG["ort"]}', "bundesland": CFG["bundesland"], "region": CFG["region"], "instagramHandle": CFG["instagramHandle"],
