@@ -923,3 +923,8 @@ h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word
 
 /* Sehr schmale Handys: Logo kompakter, damit das Menü daneben passt */
 @media (max-width: 359px) { .brand { gap: 0.55rem; } .brand img { width: 46px; } .brand-name { font-size: 0.9rem; } .brand-sub { font-size: 0.52rem; } }
+
+/* „Nicht dabei, was Sie suchen?“ */
+.ask-any { margin-top: clamp(2rem, 5vw, 3rem); }
+.ask-any h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.ask-any p { color: var(--c-ink-soft); max-width: 46ch; margin: 0 0 1.1rem; }
