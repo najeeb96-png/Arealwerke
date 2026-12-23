@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798060800">
+<link rel="stylesheet" href="css/style.css?v=1798063000">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -304,7 +304,17 @@
   <div class="container hero-full-inner">
     <h1 id="hero-title" class="hero-anim"><span>Alles rund ums Haus.</span> <span>Ein Ansprechpartner.</span></h1>
     <p class="hero-full-lead hero-anim">Reinigung, Garten und Handwerk für Rodgau, den Kreis Offenbach und das Rhein-Main-Gebiet.</p>
-    <div class="hero-anim"><a class="btn btn--gold btn--large hero-cta" href="#hilfe">Unverbindlich anfragen</a></div>
+    <!-- Suchfeld (nur mit JavaScript): Stichwort öffnet die Anfrage mit passender Vorauswahl. Stichworte stehen in js/config.js. -->
+    <form class="finder hero-anim" data-finder role="search" novalidate hidden>
+      <label class="visually-hidden" for="finder-q">Was können wir für Sie erledigen? Stichwort eingeben</label>
+      <div class="finder-box">
+        <input type="text" id="finder-q" maxlength="140" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" placeholder="Was steht an? Z. B. Hecke" role="combobox" aria-expanded="false" aria-controls="finder-list" aria-autocomplete="list">
+        <button type="submit" class="finder-go" aria-label="Weiter zur Anfrage"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></button>
+      </div>
+      <ul class="finder-list" id="finder-list" role="listbox" aria-label="Vorschläge" hidden></ul>
+      <a class="finder-alt" href="#hilfe">Lieber Schritt für Schritt auswählen</a>
+    </form>
+    <div class="hero-anim" data-finder-fallback><a class="btn btn--gold btn--large hero-cta" href="#hilfe">Unverbindlich anfragen</a></div>
   </div>
 </section>
 
@@ -381,6 +391,7 @@
       <div class="wizard-step" data-step="2" role="group" aria-labelledby="ws2" hidden>
         <h3 id="ws2" tabindex="-1">Was genau?</h3>
         <p class="wizard-hint">Tippen Sie alles an, was passt.</p>
+        <p class="wizard-found" data-found role="status" hidden></p>
           <fieldset class="pick-group" data-gruppe="reinigung">
             <legend>Reinigung</legend>
             <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Büro" data-key="reinigung-buero"><span>Büro</span></label><label class="pick"><input type="checkbox" name="leistung" value="Unterhaltsreinigung" data-key="reinigung-unterhalt"><span>Unterhaltsreinigung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Fenster" data-key="reinigung-fenster"><span>Fenster</span></label><label class="pick"><input type="checkbox" name="leistung" value="Treppenhaus" data-key="reinigung-treppenhaus"><span>Treppenhaus</span></label><label class="pick"><input type="checkbox" name="leistung" value="Böden" data-key="reinigung-boeden"><span>Böden</span></label><label class="pick"><input type="checkbox" name="leistung" value="Sanitär" data-key="reinigung-sanitaer"><span>Sanitär</span></label></div>
@@ -656,9 +667,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798060800"></script>
-<script src="js/vendor/gsap.min.js?v=1798060800" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798060800" defer></script>
-<script src="js/main.js?v=1798060800" defer></script>
+<script src="js/config.js?v=1798063000"></script>
+<script src="js/vendor/gsap.min.js?v=1798063000" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798063000" defer></script>
+<script src="js/main.js?v=1798063000" defer></script>
 </body>
 </html>

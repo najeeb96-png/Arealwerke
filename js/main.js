@@ -461,6 +461,124 @@
       show(2, false);
     }
 
+    // Stichwortsuche im Startbild: Text → passende Leistung(en), Bereich oder Seite
+    var finder = document.querySelector("[data-finder]");
+    if (finder && CFG.stichworte) (function () {
+      var q = finder.querySelector("input"), list = finder.querySelector(".finder-list"), active = -1;
+      finder.hidden = false;
+      document.querySelector("[data-finder-fallback]").hidden = true;
+      var plain = function (t) { return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim(); };
+      var PAGES = { "kontakt/#faq": "Fragen zu Preis und Bezahlung", "servicepakete/": "Servicepakete & Verträge", "gewerbe/": "Gewerbe & Hausverwaltungen", "ueber-uns/": "Über uns", "kontakt/": "Kontakt & Öffnungszeiten" };
+      var words = [];
+      Object.keys(CFG.stichworte).forEach(function (key) {
+        if (key.charAt(0) === "_") return;
+        CFG.stichworte[key].forEach(function (w) { words.push({ key: key, w: plain(w) }); });
+      });
+      // Ein Tippfehler ist erlaubt (Buchstabe falsch, zu viel, zu wenig oder zwei vertauscht)
+      var near = function (a, b) {
+        if (Math.abs(a.length - b.length) > 1 || a.charAt(0) !== b.charAt(0)) return false;
+        var i = 0, j = 0, miss = 0;
+        if (a.length === b.length) {
+          while (a[i] === b[i] && i < a.length) i++;
+          if (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) return true;
+        }
+        while (i < a.length && j < b.length) {
+          if (a[i] === b[j]) { i++; j++; continue; }
+          if (++miss > 1) return false;
+          if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+        }
+        return miss + (a.length - i) + (b.length - j) <= 1;
+      };
+      // Treffer nach Güte: ganzes Wort, Wortanfang, Wortteil („Fensterputzen“), zuletzt Tippfehler
+      var search = function (text, typing) {
+        var p = plain(text), toks = p.split(" "), best = {};
+        if (!p) return [];
+        words.forEach(function (e) {
+          var s = 0;
+          if (e.w.indexOf(" ") > -1) { if ((" " + p).indexOf(" " + e.w) > -1) s = 90; else if (typing && p.length > 3 && e.w.indexOf(p) === 0) s = 40; }
+          else toks.forEach(function (t) {
+            if (t === e.w) s = Math.max(s, 100);
+            else if (e.w.length >= 4 && t.indexOf(e.w) === 0) s = Math.max(s, 80);
+            else if (e.w.length >= 5 && t.length > e.w.length + 2 && t.slice(-e.w.length) === e.w) s = Math.max(s, 60);
+            else if (t.length >= (typing ? 2 : 4) && e.w.indexOf(t) === 0) s = Math.max(s, 50);
+          });
+          if (s) best[e.key] = Math.max(best[e.key] || 0, s);
+        });
+        if (!Object.keys(best).length) words.forEach(function (e) {
+          if (e.w.length >= 5 && toks.some(function (t) { return t.length >= 5 && near(t, e.w); })) best[e.key] = 30;
+        });
+        return Object.keys(best).map(function (k) { return { key: k, s: best[k] }; }).sort(function (a, b) { return b.s - a.s; });
+      };
+      var kind = function (key) { return key.indexOf("seite:") === 0 ? "seite" : key.indexOf("bereich:") === 0 ? "bereich" : "leistung"; };
+      var nameOf = function (key) {
+        if (kind(key) === "seite") return PAGES[key.slice(6)] || key.slice(6);
+        if (kind(key) === "bereich") return AREA_NAMES[key.slice(8)] + " allgemein";
+        var cb = wizard.querySelector('input[data-key="' + key + '"]');
+        return cb ? cb.value : "";
+      };
+      var areaOf = function (key) { return kind(key) === "bereich" ? key.slice(8) : key.split("-")[0]; };
+      var close = function () { list.hidden = true; list.innerHTML = ""; active = -1; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); };
+
+      var go = function (keys, text) {
+        close();
+        if (keys.length && kind(keys[0]) === "seite") { window.location.href = keys[0].slice(6); return; }
+        var services = keys.filter(function (k) { return kind(k) === "leistung"; });
+        var areas = (services.length ? services : keys).map(areaOf).filter(function (a, i, all) { return all.indexOf(a) === i; });
+        wizard.querySelectorAll('input[name="leistung"]').forEach(function (cb) { cb.checked = false; });
+        $("[data-other]").checked = false; $("#wz-anderes").value = "";
+        // Eigene Worte mitnehmen, wenn sie mehr sagen als die gefundene Leistung
+        var toks = plain(text).split(" ");
+        var keep = services.length
+          ? toks.length > 2 || toks.some(function (t) { return !search(t, false).length; })
+          : !/^(reinigung|putzen|sauber|garten|gartenarbeit|gartenpflege|handwerk|handwerker)$/.test(plain(text));
+        preselect(areas.length === 1 ? areas[0] : "unsicher", null, text && keep ? text.trim() : "");
+        services.forEach(function (k) { wizard.querySelector('input[data-key="' + k + '"]').checked = true; });
+        var note = $("[data-found]"), names = services.map(nameOf);
+        note.textContent = names.length ? "Schon ausgewählt: " + names.join(", ") + "." : text && keep ? "„" + text.trim() + "“ haben wir übernommen. Sie können direkt auf „Weiter“ tippen." : "";
+        note.hidden = !note.textContent;
+        q.blur();
+        steps[2].querySelector("h3").focus({ preventScroll: true });
+        document.getElementById("hilfe").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      };
+      var mark = function (i) {
+        var o = list.children; if (!o.length) return;
+        active = (i + o.length) % o.length;
+        Array.prototype.forEach.call(o, function (li, n) { li.setAttribute("aria-selected", String(n === active)); });
+        q.setAttribute("aria-activedescendant", o[active].id);
+      };
+      q.addEventListener("input", function () {
+        close();
+        var hits = search(q.value, true).slice(0, 4);
+        hits.forEach(function (h, i) {
+          var li = document.createElement("li"), n = document.createElement("span"), a = document.createElement("span");
+          li.id = "finder-o" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+          n.className = "finder-name"; n.textContent = nameOf(h.key);
+          a.className = "finder-area"; a.textContent = kind(h.key) === "seite" ? "Seite" : AREA_NAMES[areaOf(h.key)];
+          li.className = { reinigung: "theme-blue", garten: "theme-green" }[areaOf(h.key)] || "theme-gold";
+          li.appendChild(n); li.appendChild(a); list.appendChild(li);
+          li.addEventListener("mousedown", function (e) { e.preventDefault(); });
+          li.addEventListener("click", function () { go([h.key], q.value); });
+        });
+        if (hits.length) { list.hidden = false; q.setAttribute("aria-expanded", "true"); }
+        list.dataset.keys = hits.map(function (h) { return h.key; }).join("|");
+      });
+      q.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); mark(active < 0 ? -1 : active - 1); }
+        else if (e.key === "Escape") close();
+      });
+      q.addEventListener("blur", close);
+      finder.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (active > -1 && !list.hidden) { go([list.dataset.keys.split("|")[active]], q.value); return; }
+        if (!q.value.trim()) { document.getElementById("hilfe").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
+        var hits = search(q.value, false), top = hits.length ? hits[0].s : 0;
+        var leist = hits.filter(function (h) { return kind(h.key) === "leistung" && h.s >= 50 || top === 30 && h.s === 30 && kind(h.key) === "leistung"; });
+        if (leist.length) go(leist.slice(0, 4).map(function (h) { return h.key; }), q.value);
+        else go(hits.slice(0, 1).map(function (h) { return h.key; }), q.value);
+      });
+    })();
+
     function updateOther() { $("[data-other-field]").hidden = !$("[data-other]").checked; }
     $("[data-other]").addEventListener("change", function () { updateOther(); if (this.checked) $("#wz-anderes").focus(); });
 
@@ -543,7 +661,7 @@
 
     // Navigation
     wizard.querySelectorAll("[data-bereich]").forEach(function (btn) {
-      btn.addEventListener("click", function () { setArea(btn.getAttribute("data-bereich")); show(2); });
+      btn.addEventListener("click", function () { $("[data-found]").hidden = true; setArea(btn.getAttribute("data-bereich")); show(2); });
     });
     wizard.querySelectorAll("[data-next]").forEach(function (btn) {
       btn.addEventListener("click", function () { if (check(state.step)) show(state.step + 1); });
@@ -562,7 +680,7 @@
       }
     });
     $("[data-reset]").addEventListener("click", function () {
-      wizard.reset(); setArea(""); updateOther(); ortStatus(); status.className = "form-status"; status.textContent = "";
+      wizard.reset(); $("[data-found]").hidden = true; setArea(""); updateOther(); ortStatus(); status.className = "form-status"; status.textContent = "";
       wizard.querySelectorAll(".field-error").forEach(function (e) { e.textContent = ""; });
       show(1);
     });
