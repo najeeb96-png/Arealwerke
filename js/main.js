@@ -417,12 +417,23 @@
     var dl = $("#wz-orte");
     orte.forEach(function (o) { var opt = document.createElement("option"); opt.value = o; dl.appendChild(opt); });
     if (waNumber) $("[data-wa]").hidden = false;
+    // Solange kein Web3Forms-Schlüssel eingetragen ist, ist WhatsApp der sichere Weg und steht oben
+    if (!isSet(CFG.web3formsKey)) {
+      var cbBtn = $('[data-send="rueckruf"]'), waBtn = $('[data-send="whatsapp"]');
+      cbBtn.lastChild.textContent = " Per E-Mail senden";
+      var mailIcon = document.querySelector('svg[data-icon="envelope-simple"], svg[data-icon="envelope"]');
+      if (mailIcon) cbBtn.replaceChild(mailIcon.cloneNode(true), cbBtn.querySelector("svg"));
+      if (waNumber) {
+        cbBtn.classList.replace("btn--gold", "btn--ghost"); waBtn.classList.replace("btn--ghost", "btn--gold");
+        $(".wizard-send").insertBefore($("[data-wa]"), cbBtn);
+      }
+    }
 
     function show(step, focus) {
       Object.keys(steps).forEach(function (k) { steps[k].hidden = String(k) !== String(step); });
       state.step = step;
       var n = step === "fertig" ? 4 : step;
-      count.textContent = step === "fertig" ? "Anfrage vorbereitet" : "Schritt " + n + " von 4";
+      count.textContent = step === "fertig" ? "Ihre Anfrage" : "Schritt " + n + " von 4";
       bars.forEach(function (b, i) { b.classList.toggle("is-done", i < n); });
       var panel = steps[step];
       if (animate) gsap.fromTo(panel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", clearProps: "transform,opacity" });
@@ -464,7 +475,12 @@
     function ortStatus() {
       var v = norm(ortInput.value);
       if (!v) { ortHint.textContent = ""; ortHint.className = "ort-hint"; return; }
-      var inside = orte.some(function (o) { return v.indexOf(norm(o)) > -1 || (v.length >= 4 && norm(o).indexOf(v) === 0); });
+      // Postleitzahl zählt zuerst; sonst ganzer Ortsname (nicht „Langen“ in „Langenselbold“) oder dessen Anfang
+      var plz = (v.match(/\b\d{5}\b/) || [])[0], name = v.replace(/\d+/g, " ").replace(/\s+/g, " ").trim();
+      if (!plz && /^\d+$/.test(v)) { ortHint.textContent = ""; ortHint.className = "ort-hint"; return; } // PLZ noch nicht vollständig
+      var inside = plz
+        ? (CFG.einzugsgebietPlz || []).some(function (p) { return plz.indexOf(p) === 0; })
+        : orte.concat(CFG.ortsteile || []).some(function (o) { o = norm(o); return (" " + name + " ").indexOf(" " + o + " ") > -1 || (name.length >= 4 && (o + " ").indexOf(name) === 0); });
       ortHint.textContent = inside ? "Hier sind wir im Einsatz." : "Fragen Sie gern an, wir prüfen das.";
       ortHint.className = "ort-hint " + (inside ? "is-inside" : "is-outside");
     }
@@ -516,6 +532,9 @@
         var dt = document.createElement("dt"), dd = document.createElement("dd");
         dt.textContent = r[0]; dd.textContent = r[1]; dlist.appendChild(dt); dlist.appendChild(dd);
       });
+      // note = der Kunde muss die Nachricht noch selbst absenden
+      $("#wsd").textContent = note ? "Fast geschafft!" : "Danke! Ihre Anfrage ist da.";
+      $("[data-done-lead]").textContent = note ? "Sobald Ihre Nachricht da ist, melden wir uns innerhalb von 24 Stunden an Werktagen." : "Wir melden uns innerhalb von 24 Stunden an Werktagen.";
       $("[data-done-note]").textContent = note || "";
       show("fertig");
     }
@@ -533,6 +552,9 @@
       btn.addEventListener("click", function () { show(Math.max(1, state.step - 1)); });
     });
     wizard.addEventListener("submit", function (e) { e.preventDefault(); });
+    // Fehlermeldung verschwindet, sobald etwas ausgewählt oder geändert wurde
+    steps[2].addEventListener("input", function () { err("ws2-error", ""); });
+    steps[3].addEventListener("input", function (e) { err(e.target === ortInput ? "wz-ort-error" : "wz-wann-error", ""); });
     wizard.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && e.target.matches("input[type=text], input[type=tel]")) {
         e.preventDefault();
@@ -550,8 +572,9 @@
       if (!checkContact(false)) return;
       var text = "Hallo Arealwerk Plus, ich habe eine Anfrage über die Webseite:\n" + summaryText();
       var url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
-      var win = window.open(url, "_blank", "noopener");
-      if (!win) window.location.href = url;
+      // Ohne "noopener"-Parameter: damit liefert window.open immer null und die Seite würde zusätzlich weggeleitet
+      var win = window.open(url, "_blank");
+      if (win) win.opener = null; else window.location.href = url;
       finish("Bitte senden Sie die vorbereitete Nachricht in WhatsApp ab. Fotos können Sie dort direkt anhängen.");
     });
 

@@ -57,6 +57,11 @@ window.SITE_CONFIG = {
   "flyerPfad": "",
   "_flyerPfad": "z. B. \"downloads/flyer.pdf\" – solange leer, sind alle Flyer-Buttons ausgeblendet.",
 
+  "einzugsgebietPlz": ["63110", "63322", "63128", "63150", "63179", "63500", "63512", "63165", "6306", "6307", "6345", "63303", "63225",
+                       "603", "604", "605", "6592", "6593"],
+  "_einzugsgebietPlz": "Postleitzahlen (oder deren Anfang) passend zu einzugsgebiet, für die Anfrage „Wo und wann?“. Bei neuen Orten hier mit ergänzen.",
+  "ortsteile": ["Jügesheim", "Nieder-Roden", "Dudenhofen", "Hainhausen", "Weiskirchen"],
+
   "winterdienst": false,
   "_winterdienst": "true = Winterdienst erscheint im Winter unter „Was gerade ansteht“ (sonst stattdessen Fenster). Erst einschalten, wenn die Kapazität geklärt ist (TODO.md).",
 
