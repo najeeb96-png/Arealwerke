@@ -68,6 +68,14 @@
       return "<tr><th scope='row'>" + r[0] + "</th><td>" + String(r[1]).replace(/^TODO\s*/, "") + "</td></tr>";
     }).join("");
   });
+  // Leiste unten ausblenden, solange in ein Textfeld getippt wird (sonst steht sie über der Tastatur)
+  function isTextField(el) { return !!el && !!el.matches && el.matches('textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"])'); }
+  document.addEventListener("focusin", function (e) { document.documentElement.classList.toggle("is-typing", isTextField(e.target)); });
+  document.addEventListener("focusout", function () {
+    // kurz warten: beim Wechsel ins nächste Feld soll die Leiste nicht aufblitzen
+    setTimeout(function () { if (!isTextField(document.activeElement)) document.documentElement.classList.remove("is-typing"); }, 150);
+  });
+
   // Einzugsgebiet
   document.querySelectorAll("[data-cfg-places]").forEach(function (ul) {
     if (!Array.isArray(CFG.einzugsgebiet)) return;
@@ -568,10 +576,16 @@
         else if (e.key === "Escape") close();
       });
       q.addEventListener("blur", close);
+      // Handy: Wer weiterscrollt, will nicht mehr tippen – Tastatur schließen
+      var startY = null;
+      document.addEventListener("touchstart", function (e) { startY = e.touches[0].clientY; }, { passive: true });
+      document.addEventListener("touchmove", function (e) {
+        if (document.activeElement === q && startY !== null && Math.abs(e.touches[0].clientY - startY) > 12) q.blur();
+      }, { passive: true });
       finder.addEventListener("submit", function (e) {
         e.preventDefault();
         if (active > -1 && !list.hidden) { go([list.dataset.keys.split("|")[active]], q.value); return; }
-        if (!q.value.trim()) { document.getElementById("hilfe").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
+        if (!q.value.trim()) { q.blur(); document.getElementById("hilfe").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; }
         var hits = search(q.value, false), top = hits.length ? hits[0].s : 0;
         var leist = hits.filter(function (h) { return kind(h.key) === "leistung" && h.s >= 50 || top === 30 && h.s === 30 && kind(h.key) === "leistung"; });
         if (leist.length) go(leist.slice(0, 4).map(function (h) { return h.key; }), q.value);

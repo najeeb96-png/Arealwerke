@@ -92,7 +92,7 @@ Alles in `js/config.js` (siehe Abschnitt 0). Nichts davon muss noch in den HTML-
 Einfach die Dateien mit **gleichem Namen** überschreiben. Ist Ihr Logo kein SVG, z. B. `logo.png` hochladen und in den HTML-Dateien `logo.svg` → `logo.png` ersetzen.
 
 ### Fotos
-Zurzeit gibt es noch keine echten Fotos. Die Seite zeigt deshalb ruhige Flächen in den Markenfarben; Vorher/Nachher, Galerie und Ansprechpartner sind ausgeblendet. Welche Dateien gebraucht werden, steht in `TODO.md` („Fotos, die noch fehlen“). Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
+Erste echte Fotos liegen in `images/bereiche/` und `images/referenzen/` (Startseite, `garten/`, `referenzen/`). Vorher/Nachher und Ansprechpartner sind noch ausgeblendet. Welche Dateien gebraucht werden, steht in `TODO.md` („Fotos, die noch fehlen“). Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
 
 So kommen Fotos auf die Seite (das übernimmt Claude, sobald die Dateien im Ordner `images/` liegen):
 - **Hero (Startseite):** `<img class="hero-photo" src="images/hero.jpg" alt="…" width="…" height="…">` als erstes Element in `<section class="hero-full">`. Der dunkle Verlauf für lesbaren Text kommt automatisch.
