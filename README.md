@@ -20,6 +20,7 @@ Alle Firmendaten stehen an **einer** Stelle: `js/config.js`. Jede Seite liest di
 | `web3formsKey` | Formular-Schlüssel; solange `TODO…`, öffnet sich beim Absenden das E-Mail-Programm |
 | `googleBewertungLink`, `calendlyLink`, `flyerPfad` | Buttons/Links erscheinen **erst**, wenn ein echter Wert eingetragen ist |
 | `winterdienst` | `false` = Winterdienst erscheint im Winter nicht unter „Was gerade ansteht“ (stattdessen „Fenster“). Erst auf `true`, wenn die Kapazität geklärt ist |
+| `stichworte` | Suchfeld im Startbild: Stichwort → Leistung (`garten-hecke`), Bereich (`bereich:garten`) oder Seite (`seite:kontakt/`). Neue Wörter einfach in die passende Liste schreiben. Unbekanntes landet als Text unter „Etwas anderes“ in der Anfrage. Eingaben werden nicht gespeichert |
 | `saison` | „Was gerade ansteht“ auf der Startseite: je Jahreszeit drei Vorschläge (`titel`, `bereich`, `leistung` oder `anderes`). Winter = Dez–Feb, Frühling = März–Mai, Sommer = Juni–Aug, Herbst = Sep–Nov |
 | `preise` | Ab-Preis je Leistung (`ab`, `einheit`). Leer = „Preis auf Anfrage“, sonst z. B. „ab 35 € pro Stunde, inkl. MwSt.“ auf den Leistungsseiten |
 | `indexierung` | `false` = Testphase (noindex, nofollow); `true` = Suchmaschinen erlaubt |

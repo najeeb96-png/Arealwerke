@@ -834,11 +834,11 @@ h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word
 .season { margin-top: clamp(2rem, 5vw, 3rem); }
 .season-title { font-size: 1.25rem; margin-bottom: 0.8rem; }
 .season-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-@media (min-width: 760px) { .season-list { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+@media (min-width: 900px) { .season-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
 .season-item { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 56px; padding: 0.7rem 1rem; background: var(--c-card); border: 1px solid transparent; border-radius: var(--radius); font: inherit; text-align: left; color: var(--c-ink); cursor: pointer; transition: border-color 0.2s; }
 .season-item:hover { border-color: var(--accent-fill); }
 .season-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-fill); flex-shrink: 0; }
-.season-name { flex: 1; font-weight: 600; }
+.season-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
 .season-go { font-size: 0.9rem; color: var(--c-ink-soft); }
 
 /* Orte */
@@ -928,3 +928,27 @@ h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word
 .ask-any { margin-top: clamp(2rem, 5vw, 3rem); }
 .ask-any h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .ask-any p { color: var(--c-ink-soft); max-width: 46ch; margin: 0 0 1.1rem; }
+
+/* Suchfeld im Startbild ---------------------------------------------------- */
+.finder { position: relative; max-width: 560px; }
+.finder-box { display: flex; align-items: center; background: var(--c-card); border-radius: 999px; padding: 6px; }
+.finder-box:focus-within { box-shadow: 0 0 0 3px var(--c-gold); }
+.finder-box input { flex: 1; min-width: 0; height: 52px; padding: 0 0.6rem 0 1.3rem; border: 0; background: transparent; color: var(--c-ink); font: inherit; font-size: 1.08rem; }
+.finder-box input:focus, .finder-box input:focus-visible { outline: none; box-shadow: none; }
+.finder-box input::placeholder { color: var(--c-ink-soft); opacity: 1; }
+.finder-go { flex-shrink: 0; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--c-gold); color: var(--c-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+.finder-go:hover { background: var(--c-gold-light); }
+.finder-go svg { width: 24px; height: 24px; }
+.finder-list { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 5; margin: 0; padding: 6px; list-style: none; background: var(--c-card); color: var(--c-ink); border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+.finder-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: 0.5rem 1rem; margin: 0; border-radius: 14px; cursor: pointer; }
+.finder-list li:hover, .finder-list li[aria-selected="true"] { background: var(--c-paper-alt); }
+.finder-name { font-weight: 600; }
+.finder-area { font-size: 0.88rem; color: var(--accent); white-space: nowrap; }
+.finder-alt { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.35rem; color: var(--c-on-night-soft); text-underline-offset: 4px; }
+.finder-alt:hover { color: var(--c-on-night); }
+.wizard-found { color: var(--c-gold-light); margin: 0 0 1rem; }
+@media (max-width: 899px) { .hero-full:has(.finder:not([hidden])) .hero-house { height: min(calc(100% - 31rem), 300px); } .hero-full:has(.finder:not([hidden])) .hero-full-lead { margin-bottom: 1.4rem; } }
+@media (max-width: 899px) and (max-height: 679px) { .hero-full:has(.finder:not([hidden])) .hero-house { display: none; } }
+@media (min-width: 900px) { .finder-list { bottom: auto; top: 72px; } }
+/* Überschriften bekommen den Fokus nur für Vorleseprogramme, ohne sichtbaren Rahmen */
+.wizard h3[tabindex="-1"]:focus, .wizard h3[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
