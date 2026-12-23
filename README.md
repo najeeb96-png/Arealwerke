@@ -137,7 +137,8 @@ Hinweis: Datei-Uploads (Fotos) sind bei Web3Forms je nach Tarif kostenpflichtig 
 
 ### Farben & Schrift
 Ganz oben in `css/style.css` unter „Design-Tokens“: `--c-gold`, `--c-blue` (Reinigung), `--c-green` (Garten), Hintergrundfarben usw.
-Schriften: Inter (Text) und Playfair Display (Überschriften), lokal in `fonts/`.
+Schriften: Archivo (Überschriften), IBM Plex Sans (Text) und IBM Plex Mono (Abschnittsnummern, Labels), lokal in `fonts/`.
+Icons: Phosphor Icons (MIT-Lizenz, Stil „Light“), als Inline-SVG in den Seiten.
 
 ### Karte
 Die OpenStreetMap-Karte (Zentrum Rodgau) wird erst nach Klick geladen (datenschutzfreundlich). Marker/Ausschnitt ändern: auf openstreetmap.org Ort suchen → *Teilen* → *HTML* → den `src`-Link in `data-map-src="…"` einsetzen (`index.html`, `kontakt/index.html`).
@@ -168,7 +169,7 @@ Hinweis: `robots.txt` wirkt nur im Hauptverzeichnis einer Domain – also erst m
 - **SEO:** eigener Titel + Beschreibung je Seite, Open-Graph-Tags, `LocalBusiness`-Schema (JSON-LD) mit allen Leistungsbereichen, FAQ- und Breadcrumb-Schema, `sitemap.xml`, `robots.txt`, 404-Seite.
 - **Barrierefreiheit:** Sprunglink „Zum Inhalt“, Alt-Texte, sichtbare Fokus-Rahmen, Tastaturbedienung (Menü, Lightbox mit Pfeiltasten/Escape, Vorher/Nachher-Regler), hohe Kontraste, `prefers-reduced-motion`.
 - **Mobil:** Mobile-first, Burger-Menü, feste Leiste unten (Anrufen / WhatsApp / Anfrage), Back-to-top.
-- **Icons:** eigene Strich-Icons im Stil von Lucide (inline SVG).
+- **Icons:** Phosphor Icons, Stil „Light“ (MIT-Lizenz), als Inline-SVG.
 
 Lokal ansehen: Ordner öffnen und im Terminal `python3 -m http.server` starten, dann `http://localhost:8000` aufrufen.
 

@@ -31,9 +31,11 @@
     plzOrt: [CFG.plz, CFG.ort].filter(Boolean).join(" "),
     geschaeftsfuehrer: CFG.geschaeftsfuehrer, registergericht: CFG.registergericht, hrb: CFG.hrb, ustId: CFG.ustId
   };
+  // Platzhalter: "TODO [Text]" wird als "[Text]" angezeigt, ein nacktes "TODO" als "[folgt]"
+  function shown(v) { v = String(v); return v === "TODO" ? "[folgt]" : v.replace(/^TODO\s*/, ""); }
   document.querySelectorAll("[data-cfg]").forEach(function (el) {
     var v = TEXT[el.getAttribute("data-cfg")];
-    if (v !== undefined && v !== null) el.textContent = v;
+    if (v !== undefined && v !== null) el.textContent = shown(v);
   });
   // Links: <a data-cfg-href="tel|mail|whatsapp|instagram|google|calendly|flyer">
   var HREF = {
