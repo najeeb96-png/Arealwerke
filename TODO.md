@@ -45,7 +45,8 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung** klären. Winterdienst ist vom Inhaber bestätigt und eingeschaltet.
 - [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
-- [ ] **Karte:** Marker auf die Firmenadresse setzen.
+- [x] **Karte:** Marker sitzt auf der Firmenadresse.
+- [ ] **Google-Eintrag:** Samstagszeit angleichen (Google 12–15, Webseite 12–16 Uhr), Webseite und weitere Kategorien eintragen.
 
 ## Alle `TODO`-Stellen im Code
 

@@ -117,7 +117,7 @@ Vier Schritte zum Antippen: Bereich → Was genau? → Wo und wann? → Kontakt.
 Startseite (Seitenende): Anrufen und WhatsApp. Kontaktseite: Auswahl „Sofort anrufen/WhatsApp“, „Rückruf“, „Anfrage mit Details“ (nur eine Karte gleichzeitig offen). Links wie `kontakt/?bereich=garten#anfrage` öffnen direkt die Detail-Anfrage mit vorgewähltem Bereich; `kontakt/?besichtigung=1#anfrage` öffnet zusätzlich „Besichtigungstermin wünschen“.
 
 ### Kundenstimmen, Kundenlogos, Öffnungszeiten
-Ausgeblendet, bis echte Inhalte vorliegen. Öffnungszeiten in `js/config.js` (`oeffnungszeiten`) eintragen – der Kasten erscheint dann automatisch. Google-Bewertungslink: `googleBewertungLink`.
+Ausgeblendet, bis echte Inhalte vorliegen. Öffnungszeiten in `js/config.js` (`oeffnungszeiten`) eintragen – der Kasten erscheint dann automatisch. Google-Bewertungslink: `googleBewertungLink`. Google-Eintrag: `googleProfil` (Link auf der Kontaktseite und in den Suchmaschinen-Daten). Öffnungszeiten bei Google und hier gleich halten.
 
 ### Formular-Schlüssel (Web3Forms)
 1. Auf [web3forms.com](https://web3forms.com) mit `arealwerkplus@icloud.com` kostenlos einen *Access Key* anfordern.

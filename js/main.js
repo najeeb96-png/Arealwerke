@@ -44,7 +44,7 @@
   // Links: <a data-cfg-href="tel|mail|whatsapp|instagram|google|calendly|flyer">
   var HREF = {
     tel: "tel:" + (CFG.telefonLink || ""), mail: "mailto:" + (CFG.email || ""), whatsapp: WA_LINK,
-    instagram: CFG.instagram, google: CFG.googleBewertungLink, calendly: CFG.calendlyLink, flyer: CFG.flyerPfad
+    instagram: CFG.instagram, google: CFG.googleBewertungLink, googleProfil: CFG.googleProfil, calendly: CFG.calendlyLink, flyer: CFG.flyerPfad
   };
   var REL = { google: true, calendly: true, flyer: true }; // nur anzeigen, wenn echter Wert gesetzt
   document.querySelectorAll("[data-cfg-href]").forEach(function (el) {

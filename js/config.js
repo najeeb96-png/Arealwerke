@@ -53,7 +53,8 @@ window.SITE_CONFIG = {
 
   "web3formsKey": "TODO_WEB3FORMS_ACCESS_KEY",
   "_web3formsKey": "Kostenlos unter https://web3forms.com anfordern. Solange TODO, öffnet sich beim Absenden das E-Mail-Programm.",
-  "googleBewertungLink": "TODO",
+  "googleProfil": "https://www.google.com/maps?cid=5412524080835718790",
+  "googleBewertungLink": "https://search.google.com/local/writereview?placeid=ChIJo7yrJM4VvUcRhu51iPklHUs",
   "calendlyLink": "TODO",
   "flyerPfad": "",
   "_flyerPfad": "z. B. \"downloads/flyer.pdf\" – solange leer, sind alle Flyer-Buttons ausgeblendet.",
