@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798059600">
+<link rel="stylesheet" href="css/style.css?v=1798060800">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -367,7 +367,7 @@
           <button type="button" class="area-pick theme-green" data-bereich="garten" aria-pressed="false">
             <svg class="area-pick-drawing draw-garten" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 104H152"/><path pathLength="1" d="M12 104V70C10 58 22 50 30 56C34 44 50 42 56 52C62 44 76 46 78 58C86 56 92 64 88 74V104"/><path pathLength="1" d="M28 80C32 76 36 76 38 80M54 70C58 66 62 66 64 70M42 92C46 88 50 88 52 92"/><path pathLength="1" d="M126 36L152 8"/><path pathLength="1" d="M126 36L156 22"/><path pathLength="1" d="M126 36L104 50L92 56"/><path pathLength="1" d="M126 36L112 58L106 68"/><path pathLength="1" d="M123 33a4 4 0 1 0 6 6a4 4 0 1 0 -6 -6"/><path pathLength="1" d="M112 106V92M118 106V96M124 106V90"/></svg>
             <span class="area-pick-name">Garten</span>
-            <span class="area-pick-text">Hecke, Rasen, Wege, Laub</span>
+            <span class="area-pick-text">Hecke, Rasen, Laub, Winterdienst</span>
           </button>
           <button type="button" class="area-pick theme-gold" data-bereich="handwerk" aria-pressed="false">
             <svg class="area-pick-drawing draw-handwerk" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 104H152"/><path pathLength="1" d="M26 62H134V104H26Z"/><path pathLength="1" d="M26 76H134"/><path pathLength="1" d="M66 62V52H94V62"/><path pathLength="1" d="M74 72H86V82H74Z"/><path pathLength="1" d="M108 62L124 26"/><path pathLength="1" d="M114 14L138 25L134 34L110 23Z"/><path pathLength="1" d="M46 62L40 40"/><path pathLength="1" d="M36 40H46L44 22H38Z"/></svg>
@@ -397,7 +397,7 @@
           <label class="pick"><input type="checkbox" name="anderes" value="ja" data-other><span>Etwas anderes</span></label>
         </div>
         <div class="field" data-other-field hidden>
-          <label for="wz-anderes">Was dürfen wir für Sie erledigen?</label>
+          <label for="wz-anderes">Was dürfen wir für Sie erledigen? Fragen kostet nichts.</label>
           <input type="text" id="wz-anderes" name="anderes_text" maxlength="140" autocomplete="off">
         </div>
         <p class="field-error" id="ws2-error" aria-live="polite"></p>
@@ -509,6 +509,11 @@
     <div class="season" data-season hidden>
       <h3 class="season-title">Was gerade ansteht</h3>
       <ul class="season-list" role="list" data-season-list></ul>
+    </div>
+    <div class="ask-any">
+      <h3>Nicht dabei, was Sie suchen?</h3>
+      <p>Fragen Sie trotzdem. Rund um Haus und Objekt übernehmen wir vieles, was hier nicht steht.</p>
+      <a class="btn" href="?bereich=unsicher#hilfe">Anliegen beschreiben</a>
     </div>
   </div>
 </section>
@@ -651,9 +656,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798059600"></script>
-<script src="js/vendor/gsap.min.js?v=1798059600" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798059600" defer></script>
-<script src="js/main.js?v=1798059600" defer></script>
+<script src="js/config.js?v=1798060800"></script>
+<script src="js/vendor/gsap.min.js?v=1798060800" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798060800" defer></script>
+<script src="js/main.js?v=1798060800" defer></script>
 </body>
 </html>

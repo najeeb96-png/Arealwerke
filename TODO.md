@@ -41,7 +41,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
 - [ ] **Entrümpelungen:** klären, ob für den Abfalltransport eine Anzeige bzw. Erlaubnis nötig ist (§§ 53, 54 KrWG).
 - [ ] **Stand der UG-Gründung:** „i. G.“ und „Eintragung beantragt“ im Impressum stimmen nur nach dem Notartermin.
-- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären. Winterdienst erscheint im Winter unter „Was gerade ansteht“ erst mit `"winterdienst": true` in `js/config.js` (bis dahin steht dort „Fenster“).
+- [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung** klären. Winterdienst ist vom Inhaber bestätigt und eingeschaltet.
 - [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
 - [ ] **Karte:** Marker auf die Firmenadresse setzen.
@@ -83,11 +83,9 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ### `garten/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 305: TODO: Winterdienst-Kapazität und Einsatzgebiet bestätigen
 
 ### `gewerbe/index.html`
 - [ ] Zeile 50: "TODO"
-- [ ] Zeile 307: TODO: Winterdienst-Kapazität bestätigen
 - [ ] Zeile 307: TODO: Prüfen, ob Kleinunternehmerregelung gilt
 - [ ] Zeile 323: TODO: Laufzeit bestätigen
 - [ ] Zeile 334: TODO: Laufzeit bestätigen

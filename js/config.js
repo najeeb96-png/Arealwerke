@@ -62,7 +62,7 @@ window.SITE_CONFIG = {
   "_einzugsgebietPlz": "Postleitzahlen (oder deren Anfang) passend zu einzugsgebiet, für die Anfrage „Wo und wann?“. Bei neuen Orten hier mit ergänzen.",
   "ortsteile": ["Jügesheim", "Nieder-Roden", "Dudenhofen", "Hainhausen", "Weiskirchen"],
 
-  "winterdienst": false,
+  "winterdienst": true,
   "_winterdienst": "true = Winterdienst erscheint im Winter unter „Was gerade ansteht“ (sonst stattdessen Fenster). Erst einschalten, wenn die Kapazität geklärt ist (TODO.md).",
 
   "saison": {
