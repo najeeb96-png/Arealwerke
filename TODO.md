@@ -14,16 +14,15 @@ Aussagen dazu sind **aus der Seite entfernt**, bis sie bestätigt sind:
 
 ## 📷 Fotos, die noch fehlen
 
-Ohne Fotos zeigt die Seite ruhige Flächen in den Markenfarben; Vorher/Nachher, Galerie und Ansprechpartner sind ausgeblendet.
+Vorhanden: Reinigung, Garten, Galerie auf `referenzen/`. **Einverständnis der Kunden (Garten, Geschäftseingang) und des Mitarbeiters vor dem Livegang schriftlich festhalten.** Vorher/Nachher und Ansprechpartner sind noch ausgeblendet.
 Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
 
 | Datei | Wofür | Format |
 |---|---|---|
 | `images/hero.jpg` (+ `hero.webp`) | Startseite, bildschirmfüllend | quer, mind. 2400 × 1600 px |
-| `images/bereiche/reinigung.webp`, `garten.webp`, `handwerk.webp` | Die drei großen Leistungsflächen | hochkant, 1200 × 1500 px |
+| `images/bereiche/handwerk.webp` | Leistungsfläche Handwerk | hochkant, 1200 × 1500 px |
 | `images/referenzen/vorher.webp`, `nachher.webp` | Großer Vorher/Nachher-Vergleich (Startseite) | 1600 × 1200 px, gleicher Bildausschnitt |
 | `images/team/geschaeftsfuehrer.webp` | Block „Ansprechpartner“ (Startseite) | 900 × 1100 px |
-| `images/referenzen/<bereich>-<projekt>.webp` | Galerie auf `referenzen/` (wird mit den Fotos neu aufgebaut) | 1600 × 1200 px |
 
 ## Ausgeblendet, bis echte Daten vorliegen
 

@@ -959,3 +959,22 @@ h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word
 .wizard h3[tabindex="-1"]:focus, .wizard h3[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 /* Beim Tippen: Leiste unten und „Nach oben“ ausblenden, damit über der Tastatur Platz bleibt */
 .is-typing .mobile-bar, .is-typing .to-top { visibility: hidden; }
+
+/* Echte Fotos --------------------------------------------------------------- */
+.tile:has(.tile-media img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--tile-b) 82%, transparent) 62%, var(--tile-b) 100%); }
+.tile:has(.tile-media img) .tile-body { z-index: 2; }
+.tile:has(.tile-media img) .tile-text { color: var(--c-on-night); }
+@media (max-width: 899px) { .tile:has(.tile-media img) { min-height: 460px; } }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.photo figcaption { margin-top: 0.7rem; font-size: 0.98rem; color: var(--c-ink-soft); }
+.section--dark .photo figcaption { color: var(--c-on-night-soft); }
+.photo--wide { margin-bottom: 2rem; }
+.photo-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1rem; }
+@media (min-width: 600px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.25rem; } }
+.photo-strip { list-style: none; margin: 1.5rem calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 0.5rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-strip li { flex: 0 0 min(78%, 340px); scroll-snap-align: start; }
+@media (min-width: 900px) { .photo-strip { margin-inline: 0; padding-inline: 0; overflow: visible; gap: 1.25rem; } .photo-strip li { flex: 1 1 0; } }
+.photo-more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1rem; color: var(--c-gold-light); font-weight: 600; text-underline-offset: 4px; }
