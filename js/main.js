@@ -598,7 +598,7 @@
       if (!plz && /^\d+$/.test(v)) { ortHint.textContent = ""; ortHint.className = "ort-hint"; return; } // PLZ noch nicht vollständig
       var inside = plz
         ? (CFG.einzugsgebietPlz || []).some(function (p) { return plz.indexOf(p) === 0; })
-        : orte.concat(CFG.ortsteile || []).some(function (o) { o = norm(o); return (" " + name + " ").indexOf(" " + o + " ") > -1 || (name.length >= 4 && (o + " ").indexOf(name) === 0); });
+        : orte.concat(CFG.ortsteile || [], CFG.einzugsgebietOrte || []).some(function (o) { o = norm(o); return (" " + name + " ").indexOf(" " + o + " ") > -1 || (name.length >= 4 && (o + " ").indexOf(name) === 0); });
       ortHint.textContent = inside ? "Hier sind wir im Einsatz." : "Fragen Sie gern an, wir prüfen das.";
       ortHint.className = "ort-hint " + (inside ? "is-inside" : "is-outside");
     }
