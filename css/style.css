@@ -952,3 +952,5 @@ h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word
 @media (min-width: 900px) { .finder-list { bottom: auto; top: 72px; } }
 /* Überschriften bekommen den Fokus nur für Vorleseprogramme, ohne sichtbaren Rahmen */
 .wizard h3[tabindex="-1"]:focus, .wizard h3[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+/* Beim Tippen: Leiste unten und „Nach oben“ ausblenden, damit über der Tastatur Platz bleibt */
+.is-typing .mobile-bar, .is-typing .to-top { visibility: hidden; }
