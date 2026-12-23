@@ -8,20 +8,21 @@ Aussagen dazu sind **aus der Seite entfernt**, bis sie bestätigt sind:
 
 - [ ] **Betriebshaftpflicht:** Besteht sie? Erst dann wieder einfügen: Karte in „Sicherheit & Verlässlichkeit“ (`servicepakete/`), FAQ „Sind Sie versichert?“ samt FAQ-Schema (`kontakt/`), Abschnitt im Impressum, AGB § 8 (1).
 - [ ] **Polizeiliches Führungszeugnis** und **feste Anstellung** der Mitarbeiter: Liegt beides vor? Erst dann wieder „Feste, geprüfte Mitarbeiter“ und „Kein wechselndes Personal“ zeigen.
-- [ ] **Drei Versprechen auf der Startseite – vom Inhaber zu bestätigen:** „Antwort in 24 Stunden“, „Festpreis vor Beginn“, „Nicht zufrieden? Wir bessern nach.“ Passt eines nicht, in `index.html` (Abschnitt „Drei Versprechen“) ändern oder entfernen.
+- [x] **Drei Versprechen auf der Startseite** („Antwort in 24 Stunden“, „Festpreis vor Beginn“, „Nicht zufrieden? Wir bessern nach.“): vom Inhaber am 23.12.2026 bestätigt.
+- [x] **Firmenname:** „Arealwerk Plus“ bleibt (Entscheidung des Inhabers, 23.12.2026).
+- [ ] **Handelsregister- und Umsatzsteuernummer:** beantragt, noch nicht da. Danach `hrb`, `ustId` und `inGruendung` in `js/config.js` anpassen.
 - [ ] **Datenschutz-Entwurf zur neuen Anfrage prüfen lassen:** Abschnitt „Anfrage ‚Wobei können wir helfen?‘“ (unter 4.) und der Absatz zu „Per WhatsApp senden“ (unter 6.) in `datenschutz/` sind Entwürfe.
 - [ ] Erst danach `"indexierung": true` in `js/config.js` setzen und `python3 tools/apply-config.py` ausführen.
 
 ## 📷 Fotos, die noch fehlen
 
-Vorhanden: Reinigung, Garten, Galerie auf `referenzen/`. **Einverständnis der Kunden (Garten, Geschäftseingang) und des Mitarbeiters vor dem Livegang schriftlich festhalten.** Vorher/Nachher und Ansprechpartner sind noch ausgeblendet.
+Vorhanden: Reinigung, Garten, Galerie auf `referenzen/`. **Einverständnis der Kunden (Garten, Geschäftseingang) und des Mitarbeiters vor dem Livegang schriftlich festhalten.** Vorher/Nachher (Keller, Dachzimmer) ist eingebaut, auch hier gilt das Einverständnis. Der Ansprechpartner ist noch ausgeblendet.
 Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
 
 | Datei | Wofür | Format |
 |---|---|---|
 | `images/hero.jpg` (+ `hero.webp`) | Startseite, bildschirmfüllend | quer, mind. 2400 × 1600 px |
 | `images/bereiche/handwerk.webp` | Leistungsfläche Handwerk | hochkant, 1200 × 1500 px |
-| `images/referenzen/vorher.webp`, `nachher.webp` | Großer Vorher/Nachher-Vergleich (Startseite) | 1600 × 1200 px, gleicher Bildausschnitt |
 | `images/team/geschaeftsfuehrer.webp` | Block „Ansprechpartner“ (Startseite) | 900 × 1100 px |
 
 ## Ausgeblendet, bis echte Daten vorliegen
@@ -43,7 +44,8 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung** klären. Winterdienst ist vom Inhaber bestätigt und eingeschaltet.
 - [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
-- [ ] **Karte:** Marker auf die Firmenadresse setzen.
+- [x] **Karte:** Marker sitzt auf der Firmenadresse.
+- [ ] **Google-Eintrag:** Webseite (sobald die Domain läuft) und weitere Kategorien eintragen.
 
 ## Alle `TODO`-Stellen im Code
 

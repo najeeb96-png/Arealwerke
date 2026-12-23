@@ -92,12 +92,12 @@ Alles in `js/config.js` (siehe Abschnitt 0). Nichts davon muss noch in den HTML-
 Einfach die Dateien mit **gleichem Namen** überschreiben. Ist Ihr Logo kein SVG, z. B. `logo.png` hochladen und in den HTML-Dateien `logo.svg` → `logo.png` ersetzen.
 
 ### Fotos
-Erste echte Fotos liegen in `images/bereiche/` und `images/referenzen/` (Startseite, `garten/`, `referenzen/`). Vorher/Nachher und Ansprechpartner sind noch ausgeblendet. Welche Dateien gebraucht werden, steht in `TODO.md` („Fotos, die noch fehlen“). Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
+Erste echte Fotos liegen in `images/bereiche/` und `images/referenzen/` (Startseite, `garten/`, `referenzen/`). Der Ansprechpartner ist noch ausgeblendet. Welche Dateien gebraucht werden, steht in `TODO.md` („Fotos, die noch fehlen“). Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkenntlich machen.
 
 So kommen Fotos auf die Seite (das übernimmt Claude, sobald die Dateien im Ordner `images/` liegen):
 - **Hero (Startseite):** `<img class="hero-photo" src="images/hero.jpg" alt="…" width="…" height="…">` als erstes Element in `<section class="hero-full">`. Der dunkle Verlauf für lesbaren Text kommt automatisch.
 - **Leistungsflächen:** `<img src="images/bereiche/reinigung.webp" alt="…" loading="lazy">` in das jeweilige `<span class="tile-media">`.
-- **Vorher/Nachher:** Dateien `images/referenzen/vorher.webp` und `nachher.webp` ablegen und beim Abschnitt `#vorher-nachher` das Attribut `hidden` entfernen. Der Vergleich folgt dann beim Scrollen und ist zusätzlich per Regler bedienbar.
+- **Vorher/Nachher:** Paare als `images/referenzen/<name>-vorher.webp` und `-nachher.webp` (1000 × 1250 px, gleicher Ausschnitt), Baustein `<figure class="ba ba--tall">` aus `referenzen/` kopieren und eigene `id` vergeben.
 - **Ansprechpartner:** Name in `js/config.js` (`geschaeftsfuehrer`), Foto als `images/team/geschaeftsfuehrer.webp`, dann `hidden` bei `#ansprechpartner` entfernen.
 
 Bilder als **WebP** (z. B. mit [squoosh.app](https://squoosh.app)), immer mit `width`, `height`, `alt` und – außer im Hero – `loading="lazy"`.
@@ -117,7 +117,7 @@ Vier Schritte zum Antippen: Bereich → Was genau? → Wo und wann? → Kontakt.
 Startseite (Seitenende): Anrufen und WhatsApp. Kontaktseite: Auswahl „Sofort anrufen/WhatsApp“, „Rückruf“, „Anfrage mit Details“ (nur eine Karte gleichzeitig offen). Links wie `kontakt/?bereich=garten#anfrage` öffnen direkt die Detail-Anfrage mit vorgewähltem Bereich; `kontakt/?besichtigung=1#anfrage` öffnet zusätzlich „Besichtigungstermin wünschen“.
 
 ### Kundenstimmen, Kundenlogos, Öffnungszeiten
-Ausgeblendet, bis echte Inhalte vorliegen. Öffnungszeiten in `js/config.js` (`oeffnungszeiten`) eintragen – der Kasten erscheint dann automatisch. Google-Bewertungslink: `googleBewertungLink`.
+Ausgeblendet, bis echte Inhalte vorliegen. Öffnungszeiten in `js/config.js` (`oeffnungszeiten`) eintragen – der Kasten erscheint dann automatisch. Google-Bewertungslink: `googleBewertungLink`. Google-Eintrag: `googleProfil` (Link auf der Kontaktseite und in den Suchmaschinen-Daten). Öffnungszeiten bei Google und hier gleich halten.
 
 ### Formular-Schlüssel (Web3Forms)
 1. Auf [web3forms.com](https://web3forms.com) mit `arealwerkplus@icloud.com` kostenlos einen *Access Key* anfordern.

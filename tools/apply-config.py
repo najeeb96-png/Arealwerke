@@ -48,7 +48,8 @@ for dp, dn, fn in os.walk(ROOT):
             try: data = json.loads(m.group(1))
             except Exception: return m.group(0)
             data["name"] = firma_txt; data["legalName"] = CFG["firma"]; data["telephone"] = CFG["telefonLink"]; data["email"] = CFG["email"]
-            data["sameAs"] = [CFG["instagram"]]; data["url"] = base
+            data["sameAs"] = [CFG["instagram"]] + ([CFG["googleProfil"]] if is_set(CFG.get("googleProfil", "")) else [])
+            data["geo"] = {"@type": "GeoCoordinates", "latitude": 50.02635, "longitude": 8.89859}; data["url"] = base
             data["address"] = {"@type": "PostalAddress", "streetAddress": CFG["strasse"] if is_set(CFG["strasse"]) else "TODO",
                                "postalCode": CFG["plz"], "addressLocality": CFG["ort"], "addressRegion": CFG["bundesland"], "addressCountry": "DE"}
             data["areaServed"] = [{"@type": "City", "name": o} for o in CFG["einzugsgebiet"]]
@@ -71,6 +72,8 @@ for dp, dn, fn in os.walk(ROOT):
         # 3c) Öffnungszeiten-Kasten nur zeigen, wenn alle Zeiten eingetragen sind
         hours_set = all(is_set(t) for _, t in CFG["oeffnungszeiten"])
         s = re.sub(r'<div class="card" data-cfg-hours-wrap(?: hidden)?>', '<div class="card" data-cfg-hours-wrap' + ('' if hours_set else ' hidden') + '>', s)
+        zeilen = "".join(f"<tr><th scope='row'>{d}</th><td>{z}</td></tr>" for d, z in CFG["oeffnungszeiten"]).replace(" & ", " &amp; ")
+        s = re.sub(r'(<tbody data-cfg-hours>).*?(</tbody>)', lambda m: m.group(1) + zeilen + m.group(2), s, flags=re.S)
         # 3d) Preise je Leistung: leer = „Preis auf Anfrage“, sonst „ab X € Einheit, inkl. MwSt.“
         def preis(m):
             p = CFG.get("preise", {}).get(m.group(2), {})

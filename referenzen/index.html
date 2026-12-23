@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=1798068000">
+<link rel="stylesheet" href="../css/style.css?v=1798072000">
 
 <script type="application/ld+json" data-ld="firma">
 {
@@ -43,7 +43,8 @@
   "telephone": "+4915114964367",
   "email": "arealwerkplus@icloud.com",
   "sameAs": [
-    "https://www.instagram.com/arealwerke_plus"
+    "https://www.instagram.com/arealwerke_plus",
+    "https://www.google.com/maps?cid=5412524080835718790"
   ],
   "address": {
     "@type": "PostalAddress",
@@ -290,8 +291,13 @@
   },
   "openingHours": [
     "Mo-Fr 10:00-17:00",
-    "Sa 12:00-16:00"
-  ]
+    "Sa 12:00-15:00"
+  ],
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 50.02635,
+    "longitude": 8.89859
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -324,6 +330,43 @@
     
     <p class="lead">Wir sind neu gestartet. Hier sehen Sie Bilder von unseren ersten Einsätzen. Weitere finden Sie auf Instagram.</p>
     <div class="btn-row mt-1"><a class="btn btn--gold" href="https://www.instagram.com/arealwerke_plus" data-cfg-href="instagram" target="_blank" rel="noopener">Zu Instagram</a></div>
+  </div>
+</section>
+<section class="section" aria-labelledby="ref-raeumung">
+  <div class="container">
+    <h2 id="ref-raeumung">Entrümpelung: vorher und nachher</h2>
+    <div class="ba-grid">
+    <figure class="ba ba--tall">
+      <div class="ba-frame">
+        <img src="../images/referenzen/keller-vorher.webp" alt="Vorher: Vorratskeller mit vollen Regalen, Kabeln, Gläsern und Kartons" width="1000" height="1250" loading="lazy" decoding="async">
+        <img class="ba-after" src="../images/referenzen/keller-nachher.webp" alt="Nachher: Derselbe Vorratskeller leer geräumt, nur das Holzregal steht noch" width="1000" height="1250" loading="lazy" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-label ba-label--before" aria-hidden="true">Vorher</span>
+        <span class="ba-label ba-label--after" aria-hidden="true">Nachher</span>
+        <label class="visually-hidden" for="ba-keller">Vorher/Nachher-Vergleich Vorratskeller entrümpelt: Regler verschieben</label>
+        <input type="range" id="ba-keller" min="0" max="100" value="50">
+      </div>
+      <figcaption>Vorratskeller entrümpelt</figcaption>
+    </figure>
+    <figure class="ba ba--tall">
+      <div class="ba-frame">
+        <img src="../images/referenzen/dachzimmer-vorher.webp" alt="Vorher: Dachzimmer mit alten Möbelteilen und Stapeln von Papier" width="1000" height="1250" loading="lazy" decoding="async">
+        <img class="ba-after" src="../images/referenzen/dachzimmer-nachher.webp" alt="Nachher: Dasselbe Dachzimmer leer geräumt, mit freiem Blick zur Balkontür" width="1000" height="1250" loading="lazy" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-label ba-label--before" aria-hidden="true">Vorher</span>
+        <span class="ba-label ba-label--after" aria-hidden="true">Nachher</span>
+        <label class="visually-hidden" for="ba-dach">Vorher/Nachher-Vergleich Dachzimmer leer geräumt: Regler verschieben</label>
+        <input type="range" id="ba-dach" min="0" max="100" value="50">
+      </div>
+      <figcaption>Dachzimmer leer geräumt</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="ref-hecke">
+  <div class="container">
+    <h2 id="ref-hecke">Heckenschnitt</h2>
+    <figure class="photo"><img src="../images/referenzen/garten-hecke.webp" alt="Frisch geschnittene, lange Hecke am Gehweg, daran lehnt ein Besen" width="1600" height="1200" decoding="async"><figcaption>Lange Hecke am Gehweg, frisch geschnitten</figcaption></figure>
   </div>
 </section>
 <section class="section" aria-labelledby="ref-garten">
@@ -424,9 +467,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="../js/config.js?v=1798068000"></script>
-<script src="../js/vendor/gsap.min.js?v=1798068000" defer></script>
-<script src="../js/vendor/ScrollTrigger.min.js?v=1798068000" defer></script>
-<script src="../js/main.js?v=1798068000" defer></script>
+<script src="../js/config.js?v=1798072000"></script>
+<script src="../js/vendor/gsap.min.js?v=1798072000" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js?v=1798072000" defer></script>
+<script src="../js/main.js?v=1798072000" defer></script>
 </body>
 </html>

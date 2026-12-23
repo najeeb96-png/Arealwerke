@@ -44,7 +44,7 @@
   // Links: <a data-cfg-href="tel|mail|whatsapp|instagram|google|calendly|flyer">
   var HREF = {
     tel: "tel:" + (CFG.telefonLink || ""), mail: "mailto:" + (CFG.email || ""), whatsapp: WA_LINK,
-    instagram: CFG.instagram, google: CFG.googleBewertungLink, calendly: CFG.calendlyLink, flyer: CFG.flyerPfad
+    instagram: CFG.instagram, google: CFG.googleBewertungLink, googleProfil: CFG.googleProfil, calendly: CFG.calendlyLink, flyer: CFG.flyerPfad
   };
   var REL = { google: true, calendly: true, flyer: true }; // nur anzeigen, wenn echter Wert gesetzt
   document.querySelectorAll("[data-cfg-href]").forEach(function (el) {
@@ -190,6 +190,17 @@
     }
     range.addEventListener("input", update);
     update();
+    // Ziehen mit Finger oder Maus: nur waagerecht, senkrecht scrollt die Seite weiter
+    var from = null, dragging = false;
+    function toX(x) { var b = frame.getBoundingClientRect(); range.value = Math.max(0, Math.min(100, Math.round((x - b.left) / b.width * 100))); update(); }
+    frame.addEventListener("pointerdown", function (e) { from = e.clientX; dragging = false; });
+    frame.addEventListener("pointermove", function (e) {
+      if (from === null || (!dragging && Math.abs(e.clientX - from) < 6)) return;
+      if (!dragging) { dragging = true; frame.setPointerCapture(e.pointerId); frame.dispatchEvent(new Event("ba-drag")); }
+      toX(e.clientX);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) { frame.addEventListener(ev, function () { from = null; }); });
+    frame.addEventListener("click", function (e) { if (e.detail) toX(e.clientX); });
 
     // Großer Vergleich auf der Startseite: folgt beim Scrollen, bis der Regler bedient wird
     if (animate && frame.closest("[data-ba-scroll]") && !frame.closest("[hidden]")) {
@@ -197,9 +208,9 @@
         trigger: frame, start: "top 80%", end: "bottom 30%", scrub: 0.6,
         onUpdate: function (self) { range.value = Math.round(90 - self.progress * 80); update(); }
       });
-      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
-        range.addEventListener(ev, function () { st.kill(); }, { once: true });
-      });
+      range.addEventListener("keydown", function () { st.kill(); }, { once: true });
+      frame.addEventListener("click", function () { st.kill(); }, { once: true });
+      frame.addEventListener("ba-drag", function () { st.kill(); }, { once: true });
     }
   });
 
