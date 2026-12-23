@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798071000">
+<link rel="stylesheet" href="css/style.css?v=1798072000">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -569,22 +569,25 @@
   </div>
 </section>
 
-<!-- 5. Vorher/Nachher: ausgeblendet, bis echte Fotos vorliegen.
-     Dateien: images/referenzen/vorher.webp und nachher.webp (1600 × 1200). Dann „hidden“ entfernen. -->
-<section class="section section--dark" id="vorher-nachher" aria-labelledby="ba-title" hidden>
-  <div class="container">
-    <h2 id="ba-title" class="statement reveal">Der Unterschied ist sichtbar.</h2>
-    <figure class="ba ba--large" data-ba-scroll>
+<!-- 5. Vorher/Nachher: echtes Bildpaar, folgt beim Scrollen und lässt sich ziehen -->
+<section class="section" id="vorher-nachher" aria-labelledby="ba-title">
+  <div class="container ba-split">
+    <div>
+      <h2 id="ba-title" class="statement reveal">Der Unterschied ist sichtbar.</h2>
+      <p class="ba-intro">Vorher voll, nachher frei. Ziehen Sie den Regler.</p>
+      <a class="btn" href="?bereich=handwerk&amp;leistung=handwerk-entruempelung#hilfe">Entrümpelung anfragen</a>
+    </div>
+    <figure class="ba ba--tall" data-ba-scroll>
       <div class="ba-frame">
-        <img src="images/referenzen/vorher.webp" alt="Vorher" width="1600" height="1200" loading="lazy" decoding="async">
-        <img class="ba-after" src="images/referenzen/nachher.webp" alt="Nachher" width="1600" height="1200" loading="lazy" decoding="async">
+        <img src="images/referenzen/keller-vorher.webp" alt="Vorher: Vorratskeller mit vollen Regalen, Kabeln, Gläsern und Kartons" width="1000" height="1250" loading="lazy" decoding="async">
+        <img class="ba-after" src="images/referenzen/keller-nachher.webp" alt="Nachher: Derselbe Vorratskeller leer geräumt, nur das Holzregal steht noch" width="1000" height="1250" loading="lazy" decoding="async">
         <span class="ba-line" aria-hidden="true"></span>
         <span class="ba-label ba-label--before" aria-hidden="true">Vorher</span>
         <span class="ba-label ba-label--after" aria-hidden="true">Nachher</span>
-        <label class="visually-hidden" for="ba-home">Vorher/Nachher-Vergleich: Regler verschieben</label>
+        <label class="visually-hidden" for="ba-home">Vorher/Nachher-Vergleich Vorratskeller entrümpelt: Regler verschieben</label>
         <input type="range" id="ba-home" min="0" max="100" value="50">
       </div>
-      <figcaption></figcaption>
+      <figcaption>Vorratskeller entrümpelt</figcaption>
     </figure>
   </div>
 </section>
@@ -707,9 +710,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798071000"></script>
-<script src="js/vendor/gsap.min.js?v=1798071000" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798071000" defer></script>
-<script src="js/main.js?v=1798071000" defer></script>
+<script src="js/config.js?v=1798072000"></script>
+<script src="js/vendor/gsap.min.js?v=1798072000" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798072000" defer></script>
+<script src="js/main.js?v=1798072000" defer></script>
 </body>
 </html>
