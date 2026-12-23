@@ -111,7 +111,7 @@ Bilder als **WebP** (z. B. mit [squoosh.app](https://squoosh.app)), immer mit `w
 Vier Schritte zum Antippen: Bereich → Was genau? → Wo und wann? → Kontakt. Senden per WhatsApp (fertiger Text, Fotos dort anhängbar; nur wenn `whatsappNummer` gesetzt ist) oder „Rückruf anfordern“ (Web3Forms, ohne Schlüssel E-Mail-Programm). Nichts wird gespeichert oder in die Adresszeile geschrieben. Ohne JavaScript erscheint stattdessen ein einfaches Rückruf-Formular.
 - Hero-Button, „Anfrage“ im Menü und in der unteren Leiste führen dorthin. Von den Leistungsseiten mit Vorauswahl: `?bereich=reinigung#hilfe` (auch `garten`, `handwerk`).
 - Die Punkte je Bereich stehen in `index.html` (Abschnitt „Anfrage zum Antippen“), die Logik in `js/main.js` (Abschnitt 9).
-- Orte für den Hinweis „Hier sind wir im Einsatz.“ kommen aus `einzugsgebiet`; andere Orte bekommen „Fragen Sie gern an, wir prüfen das.“
+- Orte für den Hinweis „Hier sind wir im Einsatz.“ kommen aus `einzugsgebiet`, `einzugsgebietOrte` und `einzugsgebietPlz` (rund 50 km Luftlinie um Rodgau); andere Orte bekommen „Fragen Sie gern an, wir prüfen das.“
 
 ### Kontakt
 Startseite (Seitenende): Anrufen und WhatsApp. Kontaktseite: Auswahl „Sofort anrufen/WhatsApp“, „Rückruf“, „Anfrage mit Details“ (nur eine Karte gleichzeitig offen). Links wie `kontakt/?bereich=garten#anfrage` öffnen direkt die Detail-Anfrage mit vorgewähltem Bereich; `kontakt/?besichtigung=1#anfrage` öffnet zusätzlich „Besichtigungstermin wünschen“.

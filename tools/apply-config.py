@@ -83,6 +83,7 @@ for dp, dn, fn in os.walk(ROOT):
         if orte:
             satz = ", ".join(orte[:-1]) + " und " + orte[-1] if len(orte) > 1 else orte[0]
             s = re.sub(r'(<span data-cfg-places-text>)[^<]*(</span>)', lambda m: m.group(1) + satz + m.group(2), s)
+            s = re.sub(r'(<ul class="places" data-cfg-places>).*?(</ul>)', lambda m: m.group(1) + "".join(f"<li>{o}</li>" for o in orte) + m.group(2), s)
         # 4) Fallback-Texte
         text = {"firmaKurz": CFG["firma"], "telefonAnzeige": CFG["telefonAnzeige"], "email": CFG["email"], "strasse": CFG["strasse"].replace("TODO ", ""),
                 "plzOrt": f'{CFG["plz"]} {CFG["ort"]}', "bundesland": CFG["bundesland"], "region": CFG["region"], "instagramHandle": CFG["instagramHandle"],
