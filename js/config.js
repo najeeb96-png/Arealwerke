@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
 
   "oeffnungszeiten": [
     ["Mo – Fr", "10:00 – 17:00 Uhr"],
-    ["Sa", "12:00 – 16:00 Uhr"],
+    ["Sa", "12:00 – 15:00 Uhr"],
     ["So & Feiertage", "geschlossen"]
   ],
 
