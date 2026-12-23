@@ -7,12 +7,11 @@
    1. Grundlagen (JS-Klasse, Jahr im Footer)
    2. Header & Navigation (Burger-Menü, Untermenü, Escape)
    3. Back-to-top
-   4. Einblend-Animationen
-   5. Referenzen: Filter + Lightbox
-   6. Vorher/Nachher-Slider
-   7. Karte mit Klick-zum-Laden, Preis-Umschalter, Danke-Seite
-   8. Kontakt-Auswahl (Akkordeon)
-   9. Formulare (Web3Forms + mailto-Fallback)
+   4. Animationen (GSAP + ScrollTrigger, ruhig; aus bei „Bewegung reduzieren“)
+   5. Vorher/Nachher-Slider (Regler + Scrollen)
+   6. Karte mit Klick-zum-Laden, Danke-Seite
+   7. Kontakt-Auswahl (Akkordeon)
+   8. Formulare (Web3Forms + mailto-Fallback)
    ========================================================================== */
 (function () {
   "use strict";
@@ -37,6 +36,10 @@
     var v = TEXT[el.getAttribute("data-cfg")];
     if (v !== undefined && v !== null) el.textContent = shown(v);
   });
+  // Optionale Zeilen (z. B. Straße im Footer): nur zeigen, wenn der Wert eingetragen ist
+  document.querySelectorAll("[data-cfg-optional]").forEach(function (el) {
+    el.hidden = !isSet(CFG[el.getAttribute("data-cfg-optional")]);
+  });
   // Links: <a data-cfg-href="tel|mail|whatsapp|instagram|google|calendly|flyer">
   var HREF = {
     tel: "tel:" + (CFG.telefonLink || ""), mail: "mailto:" + (CFG.email || ""), whatsapp: WA_LINK,
@@ -55,7 +58,9 @@
   document.querySelectorAll("[data-ig]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
   document.querySelectorAll("[data-ig-show]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
   document.querySelectorAll("[data-ig-hide]").forEach(function (el) { el.hidden = !!CFG.inGruendung; });
-  // Öffnungszeiten
+  // Öffnungszeiten: Kasten erst zeigen, wenn alle Zeiten eingetragen sind
+  var hoursSet = Array.isArray(CFG.oeffnungszeiten) && CFG.oeffnungszeiten.every(function (r) { return isSet(r[1]); });
+  document.querySelectorAll("[data-cfg-hours-wrap]").forEach(function (el) { el.hidden = !hoursSet; });
   document.querySelectorAll("[data-cfg-hours]").forEach(function (tbl) {
     if (!Array.isArray(CFG.oeffnungszeiten)) return;
     tbl.innerHTML = CFG.oeffnungszeiten.map(function (r) {
@@ -135,91 +140,24 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* 4. Einblend-Animationen ---------------------------------------------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  /* 5. Referenzen: Filter + Lightbox ------------------------------------- */
-  document.querySelectorAll("[data-gallery]").forEach(function (wrap) {
-    var buttons = wrap.querySelectorAll(".filter-btn");
-    var items = wrap.querySelectorAll(".gallery > li");
-    var status = wrap.querySelector("[data-filter-status]");
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var f = btn.getAttribute("data-filter");
-        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-        var count = 0;
-        items.forEach(function (li) {
-          var show = f === "alle" || li.getAttribute("data-category") === f;
-          li.hidden = !show;
-          if (show) count++;
-        });
-        if (status) status.textContent = count + " Projekte angezeigt";
-      });
-    });
-  });
-
-  var lightbox = document.getElementById("lightbox");
-  if (lightbox) {
-    var lbImg = lightbox.querySelector("img");
-    var lbCap = lightbox.querySelector("figcaption");
-    var current = [], index = 0, lastFocus = null;
-    lightbox.hidden = true; // Steuerelemente nur im geöffneten Zustand im Dokumentfluss
-
-    function show(i) {
-      index = (i + current.length) % current.length;
-      var btn = current[index];
-      var im = btn.querySelector("img");
-      lbImg.src = btn.getAttribute("data-full") || im.src;
-      lbImg.alt = im.alt;
-      lbCap.textContent = btn.getAttribute("data-caption") || im.alt;
-    }
-    function openLb(btn) {
-      var gallery = btn.closest(".gallery");
-      current = Array.prototype.filter.call(gallery.querySelectorAll(".gallery-item"), function (b) { return !b.closest("li").hidden; });
-      lastFocus = btn;
-      show(current.indexOf(btn));
-      lightbox.hidden = false;
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      lightbox.querySelector(".lb-close").focus();
-    }
-    function closeLb() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightbox.hidden = true;
-      document.body.style.overflow = "";
-      if (lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll(".gallery-item").forEach(function (btn) { btn.addEventListener("click", function () { openLb(btn); }); });
-    lightbox.querySelector(".lb-close").addEventListener("click", closeLb);
-    lightbox.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
-    lightbox.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
-    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLb(); });
-    document.addEventListener("keydown", function (e) {
-      if (lightbox.hidden) return;
-      if (e.key === "Escape") closeLb();
-      if (e.key === "ArrowLeft") show(index - 1);
-      if (e.key === "ArrowRight") show(index + 1);
-      if (e.key === "Tab") {
-        var f = lightbox.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+  /* 4. Animationen ------------------------------------------------------ */
+  // Inhalte sind ohne JavaScript immer sichtbar: GSAP setzt den Startzustand
+  // erst hier. Bei „Bewegung reduzieren“ oder ohne GSAP gibt es keine Animation.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  var animate = !!(gsap && ScrollTrigger) && !reduceMotion;
+  if (animate) {
+    gsap.registerPlugin(ScrollTrigger);
+    var heroParts = document.querySelectorAll(".hero-anim");
+    if (heroParts.length) gsap.from(heroParts, { y: 24, opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.12, clearProps: "transform,opacity" });
+    gsap.utils.toArray(".reveal").forEach(function (el) {
+      if (el.closest("[hidden]")) return;
+      gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power2.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
   }
 
-  /* 6. Vorher/Nachher-Slider --------------------------------------------- */
+  /* 5. Vorher/Nachher-Slider --------------------------------------------- */
   document.querySelectorAll(".ba-frame").forEach(function (frame) {
     var range = frame.querySelector("input[type='range']");
     if (!range) return;
@@ -229,9 +167,20 @@
     }
     range.addEventListener("input", update);
     update();
+
+    // Großer Vergleich auf der Startseite: folgt beim Scrollen, bis der Regler bedient wird
+    if (animate && frame.closest("[data-ba-scroll]") && !frame.closest("[hidden]")) {
+      var st = ScrollTrigger.create({
+        trigger: frame, start: "top 80%", end: "bottom 30%", scrub: 0.6,
+        onUpdate: function (self) { range.value = Math.round(90 - self.progress * 80); update(); }
+      });
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        range.addEventListener(ev, function () { st.kill(); }, { once: true });
+      });
+    }
   });
 
-  /* 7. Karte, Preis-Umschalter, Danke-Seite ------------------------------ */
+  /* 6. Karte, Danke-Seite ----------------------------------------------- */
   // Karte (OpenStreetMap) erst nach Klick laden – vorher keine Daten an Dritte.
   document.querySelectorAll("[data-map-src]").forEach(function (box) {
     var btn = box.querySelector("button");
@@ -247,26 +196,6 @@
     });
   });
 
-  // Preise: data-brutto (Privat, inkl. MwSt.) / data-netto (Gewerbe, zzgl. MwSt.)
-  function setPriceMode(scope, mode) {
-    scope.querySelectorAll("[data-price], [data-price-note]").forEach(function (el) {
-      var v = el.getAttribute(mode === "gewerbe" ? "data-netto" : "data-brutto");
-      if (v === null) return;
-      var small = el.querySelector("small");
-      el.textContent = v + (small ? " " : "");
-      if (small) el.appendChild(small);
-    });
-    scope.querySelectorAll(".price-toggle-btn").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-price-mode") === mode));
-    });
-  }
-  document.querySelectorAll("[data-price-scope]").forEach(function (scope) {
-    scope.querySelectorAll(".price-toggle-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () { setPriceMode(scope, btn.getAttribute("data-price-mode")); });
-    });
-    setPriceMode(scope, scope.getAttribute("data-price-scope") || "privat");
-  });
-
   // Danke-Seite: Hinweistext je nach Formular (?typ=rueckruf|besichtigung|vertrag)
   var params = new URLSearchParams(window.location.search);
   var typ = params.get("typ");
@@ -275,7 +204,7 @@
     if (typ === "rueckruf") document.querySelectorAll("[data-typ='default']").forEach(function (el) { el.hidden = true; });
   }
 
-  /* 8. Kontakt-Auswahl (Akkordeon) --------------------------------------- */
+  /* 7. Kontakt-Auswahl (Akkordeon) --------------------------------------- */
   var BEREICHE = { reinigung: "Reinigung", garten: "Garten- & Grünflächenpflege", handwerk: "Handwerkerservice", vertrag: "Servicepaket / Wartungsvertrag" };
   var bereich = params.get("bereich");
 
@@ -332,7 +261,7 @@
     cb.addEventListener("change", upd); upd();
   });
 
-  /* 9. Formulare --------------------------------------------------------- */
+  /* 8. Formulare --------------------------------------------------------- */
   // Versand über Web3Forms. Ist der Zugangsschlüssel noch "TODO…", öffnet sich
   // stattdessen das E-Mail-Programm des Besuchers mit allen Angaben (mailto).
   var MAX_FILE_MB = 5;

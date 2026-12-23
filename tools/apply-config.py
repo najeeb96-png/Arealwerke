@@ -54,6 +54,14 @@ for dp, dn, fn in os.walk(ROOT):
         else:
             s = re.sub(r'<span data-ig>', '<span data-ig hidden>', s)
             s = re.sub(r'<div data-ig-show>', '<div data-ig-show hidden>', s); s = re.sub(r'<div data-ig-hide hidden>', '<div data-ig-hide>', s)
+        # 3b) Optionale Zeilen (z. B. Straße im Footer) nur zeigen, wenn eingetragen
+        def opt(m):
+            key = m.group(1)
+            return f'<span data-cfg-optional="{key}"' + ('' if is_set(CFG.get(key, "")) else ' hidden') + '>'
+        s = re.sub(r'<span data-cfg-optional="([a-zA-Z]+)"(?: hidden)?>', opt, s)
+        # 3c) Öffnungszeiten-Kasten nur zeigen, wenn alle Zeiten eingetragen sind
+        hours_set = all(is_set(t) for _, t in CFG["oeffnungszeiten"])
+        s = re.sub(r'<div class="card" data-cfg-hours-wrap(?: hidden)?>', '<div class="card" data-cfg-hours-wrap' + ('' if hours_set else ' hidden') + '>', s)
         # 4) Fallback-Texte
         text = {"firmaKurz": CFG["firma"], "telefonAnzeige": CFG["telefonAnzeige"], "email": CFG["email"], "strasse": CFG["strasse"].replace("TODO ", ""),
                 "plzOrt": f'{CFG["plz"]} {CFG["ort"]}', "bundesland": CFG["bundesland"], "region": CFG["region"], "instagramHandle": CFG["instagramHandle"],
