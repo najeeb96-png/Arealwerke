@@ -23,6 +23,15 @@ base = CFG["baseUrl"].rstrip("/") + "/"
 firma_txt = CFG["firma"] + (" i. G." if CFG.get("inGruendung") else "")
 changed = 0
 
+def opening_hours(rows):
+    """„Mo – Fr“ + „10:00 – 17:00 Uhr“ → „Mo-Fr 10:00-17:00“ (Schema.org); geschlossene Tage entfallen."""
+    out = []
+    for tage, zeit in rows:
+        z = re.findall(r"\d{1,2}:\d{2}", zeit); d = re.findall(r"\b(Mo|Di|Mi|Do|Fr|Sa|So)\b", tage)
+        en = {"Di": "Tu", "Mi": "We", "Do": "Th", "So": "Su"}
+        if len(z) == 2 and d: out.append("-".join(en.get(x, x) for x in d) + " " + "-".join(z))
+    return out
+
 for dp, dn, fn in os.walk(ROOT):
     dn[:] = [d for d in dn if not d.startswith(".") and d not in ("tools", "fonts", "images")]
     for f in fn:
@@ -43,7 +52,7 @@ for dp, dn, fn in os.walk(ROOT):
             data["address"] = {"@type": "PostalAddress", "streetAddress": CFG["strasse"] if is_set(CFG["strasse"]) else "TODO",
                                "postalCode": CFG["plz"], "addressLocality": CFG["ort"], "addressRegion": CFG["bundesland"], "addressCountry": "DE"}
             data["areaServed"] = [{"@type": "City", "name": o} for o in CFG["einzugsgebiet"]]
-            if all(is_set(t) for _, t in CFG["oeffnungszeiten"]): data["openingHours"] = [f"{d}: {t}" for d, t in CFG["oeffnungszeiten"]]
+            if all(is_set(t) for _, t in CFG["oeffnungszeiten"]): data["openingHours"] = opening_hours(CFG["oeffnungszeiten"])
             else: data.pop("openingHours", None)
             return '<script type="application/ld+json" data-ld="firma">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
         s = re.sub(r'<script type="application/ld\+json" data-ld="firma">\s*(\{.*?\})\s*</script>', ld, s, flags=re.S)

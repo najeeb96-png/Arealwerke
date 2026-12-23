@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798058000">
+<link rel="stylesheet" href="css/style.css?v=1798059600">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@
   ],
   "@id": "https://najeeb96-png.github.io/Arealwerke/#firma",
   "name": "Arealwerk Plus UG (haftungsbeschränkt) i. G.",
-  "alternateName": "AREALWERK PLUS Dienstleistungen",
+  "alternateName": "AREALWERK PLUS Haus- & Objektservice",
   "legalName": "Arealwerk Plus UG (haftungsbeschränkt)",
   "slogan": "Qualität, die überzeugt.",
   "url": "https://najeeb96-png.github.io/Arealwerke/",
@@ -46,7 +46,7 @@
   ],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "TODO",
+    "streetAddress": "Philipp-Reis-Straße 17",
     "postalCode": "63110",
     "addressLocality": "Rodgau",
     "addressRegion": "Hessen",
@@ -247,6 +247,13 @@
               "@type": "Service",
               "name": "Hausmeisterservice"
             }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Entrümpelungen"
+            }
           }
         ]
       },
@@ -259,7 +266,11 @@
         "url": "https://najeeb96-png.github.io/Arealwerke/servicepakete/"
       }
     ]
-  }
+  },
+  "openingHours": [
+    "Mo-Fr 10:00-17:00",
+    "Sa 12:00-16:00"
+  ]
 }
 </script>
 </head>
@@ -268,9 +279,9 @@
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="./" aria-label="AREALWERK PLUS Dienstleistungen – zur Startseite">
-      <img src="images/logo-mark.svg" alt="" width="44" height="44">
-      <span class="brand-text"><span class="brand-name">AREALWERK PLUS</span><span class="brand-sub">Dienstleistungen</span></span>
+    <a class="brand" href="./" aria-label="AREALWERK PLUS Haus- &amp; Objektservice – zur Startseite">
+      <img src="images/logo-mark.svg" alt="" width="60" height="32">
+      <span class="brand-text"><span class="brand-name">AREALWERK PLUS</span><span class="brand-sub">Haus- &amp; Objektservice</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen"><span class="nav-toggle-bars"></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
@@ -361,7 +372,7 @@
           <button type="button" class="area-pick theme-gold" data-bereich="handwerk" aria-pressed="false">
             <svg class="area-pick-drawing draw-handwerk" viewBox="0 0 160 120" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 104H152"/><path pathLength="1" d="M26 62H134V104H26Z"/><path pathLength="1" d="M26 76H134"/><path pathLength="1" d="M66 62V52H94V62"/><path pathLength="1" d="M74 72H86V82H74Z"/><path pathLength="1" d="M108 62L124 26"/><path pathLength="1" d="M114 14L138 25L134 34L110 23Z"/><path pathLength="1" d="M46 62L40 40"/><path pathLength="1" d="M36 40H46L44 22H38Z"/></svg>
             <span class="area-pick-name">Handwerk</span>
-            <span class="area-pick-text">Reparatur, Montage, Hausmeister</span>
+            <span class="area-pick-text">Hausmeister, Montage, Entrümpelung</span>
           </button>
         </div>
         <button type="button" class="text-button" data-bereich="unsicher">Ich bin nicht sicher</button>
@@ -380,7 +391,7 @@
           </fieldset>
           <fieldset class="pick-group" data-gruppe="handwerk">
             <legend>Handwerk</legend>
-            <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Kleinreparatur" data-key="handwerk-reparatur"><span>Kleinreparatur</span></label><label class="pick"><input type="checkbox" name="leistung" value="Montage" data-key="handwerk-montage"><span>Montage</span></label><label class="pick"><input type="checkbox" name="leistung" value="Instandhaltung" data-key="handwerk-instandhaltung"><span>Instandhaltung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Hausmeisterservice" data-key="handwerk-hausmeister"><span>Hausmeisterservice</span></label></div>
+            <div class="picks"><label class="pick"><input type="checkbox" name="leistung" value="Kleinreparatur" data-key="handwerk-reparatur"><span>Kleinreparatur</span></label><label class="pick"><input type="checkbox" name="leistung" value="Montage" data-key="handwerk-montage"><span>Montage</span></label><label class="pick"><input type="checkbox" name="leistung" value="Entrümpelung" data-key="handwerk-entruempelung"><span>Entrümpelung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Instandhaltung" data-key="handwerk-instandhaltung"><span>Instandhaltung</span></label><label class="pick"><input type="checkbox" name="leistung" value="Hausmeisterservice" data-key="handwerk-hausmeister"><span>Hausmeisterservice</span></label></div>
           </fieldset>
         <div class="picks picks--other">
           <label class="pick"><input type="checkbox" name="anderes" value="ja" data-other><span>Etwas anderes</span></label>
@@ -488,7 +499,7 @@
           <span class="tile-media" aria-hidden="true"><svg class="tile-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="wrench"><path d="M223.05,70.5a4,4,0,0,0-6.42-1.44l-41.82,38.6L153,103l-4.68-21.79,38.6-41.82a4,4,0,0,0-1.44-6.43A68,68,0,0,0,98.94,126L36.4,180l-.21.2a28,28,0,0,0,39.6,39.6l.2-.21,54-62.54A68,68,0,0,0,228,96,67.51,67.51,0,0,0,223.05,70.5ZM160,156a60,60,0,0,1-29-7.47,4,4,0,0,0-5,.89L70,214.25A20,20,0,0,1,41.75,186l64.82-56a4,4,0,0,0,.89-5,60,60,0,0,1,69.46-86.59L141.05,77.29a4,4,0,0,0-1,3.55l5.66,26.35a4,4,0,0,0,3.07,3.07l26.35,5.66a4,4,0,0,0,3.55-1l38.87-35.87A60.05,60.05,0,0,1,160,156Z"/></svg></span>
           <span class="tile-body">
             <span class="tile-title">Handwerkerservice</span>
-            <span class="tile-text">Kleinreparaturen, Montage und Instandhaltung – schnell erledigt und sauber hinterlassen.</span>
+            <span class="tile-text">Hausmeisterservice, Montage, Entrümpelungen und Kleinreparaturen – sauber hinterlassen.</span>
             <span class="tile-link">Mehr erfahren <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span>
           </span>
         </a>
@@ -544,8 +555,8 @@
   <div class="container person">
     <img class="person-img" src="images/team/geschaeftsfuehrer.webp" alt="Ihr Ansprechpartner" width="900" height="1100" loading="lazy" decoding="async">
     <div>
-      <h2 id="person-title" class="statement"><span data-cfg="geschaeftsfuehrer">[Vorname Nachname]</span></h2>
-      <p class="lead">Geschäftsführer – Ihr fester Ansprechpartner für alle drei Bereiche.</p>
+      <h2 id="person-title" class="statement"><span data-cfg="geschaeftsfuehrer">David Holzknecht, Yeimes Terziqi</span></h2>
+      <p class="lead">Geschäftsführer – Ihre Ansprechpartner für alle drei Bereiche.</p>
     </div>
   </div>
 </section>
@@ -575,9 +586,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="./" aria-label="AREALWERK PLUS Dienstleistungen – zur Startseite">
-          <img src="images/logo-mark.svg" alt="" width="44" height="44">
-          <span class="brand-text"><span class="brand-name">AREALWERK PLUS</span><span class="brand-sub">Dienstleistungen</span></span>
+        <a class="brand" href="./" aria-label="AREALWERK PLUS Haus- &amp; Objektservice – zur Startseite">
+          <img src="images/logo-mark.svg" alt="" width="60" height="32">
+          <span class="brand-text"><span class="brand-name">AREALWERK PLUS</span><span class="brand-sub">Haus- &amp; Objektservice</span></span>
         </a>
         <p>Reinigung, Garten- &amp; Grünflächenpflege und Handwerkerservice in <span data-cfg="region">Rodgau, Kreis Offenbach und Rhein-Main-Gebiet</span> – alles aus einer Hand. <em>Qualität, die überzeugt.</em></p>
         <ul class="social" aria-label="Soziale Medien und Kontakt">
@@ -610,7 +621,7 @@
         <h2>Kontakt</h2>
         <address>
           <strong><span data-cfg="firmaKurz">Arealwerk Plus UG (haftungsbeschränkt)</span><span data-ig> i. G.</span></strong><br>
-          <span data-cfg-optional="strasse" hidden><span data-cfg="strasse">[Straße Hausnummer]</span><br></span>
+          <span data-cfg-optional="strasse"><span data-cfg="strasse">Philipp-Reis-Straße 17</span><br></span>
           <span data-cfg="plzOrt">63110 Rodgau</span>, <span data-cfg="bundesland">Hessen</span>
         </address>
         <ul>
@@ -640,9 +651,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798058000"></script>
-<script src="js/vendor/gsap.min.js?v=1798058000" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798058000" defer></script>
-<script src="js/main.js?v=1798058000" defer></script>
+<script src="js/config.js?v=1798059600"></script>
+<script src="js/vendor/gsap.min.js?v=1798059600" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798059600" defer></script>
+<script src="js/main.js?v=1798059600" defer></script>
 </body>
 </html>

@@ -30,9 +30,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **Preise:** überall „Preis auf Anfrage“. Ab-Preise je Leistung in `js/config.js` unter `preise` eintragen (z. B. `"ab": "35"`), dann `python3 tools/apply-config.py` – die Leistungsseiten zeigen dann „ab 35 € pro Stunde, inkl. MwSt.“. Paketpreise folgen separat.
 - [ ] **Kündigungsfrist** der Verträge (zurzeit: „die Frist steht im Vertrag“) und **Umfang der Kleinreparaturen** im Premium-Paket.
 - [ ] **Rezensionen**, **Kundenlogos** („Vertrauen uns“), **Google-Bewertungsbutton** (`googleBewertungLink`).
-- [ ] **Öffnungszeiten** (`oeffnungszeiten` in `js/config.js`) – der Kasten erscheint automatisch, sobald alle Zeiten eingetragen sind.
-- [ ] **Ansprechpartner:** Name (`geschaeftsfuehrer`) + Foto, 2–3 persönliche Sätze; Abschnitt `#ansprechpartner` auf der Startseite einblenden.
-- [ ] **Straße** (`strasse`) – erscheint dann automatisch im Footer.
+- [ ] **Ansprechpartner:** Namen sind eingetragen (David Holzknecht, Yeimes Terziqi). Es fehlen Foto und 2–3 persönliche Sätze; danach Abschnitt `#ansprechpartner` auf der Startseite einblenden.
 - [ ] **Gründungsgeschichte** auf `ueber-uns/` in eigenen Worten.
 
 ## Weitere Punkte
@@ -41,6 +39,8 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer (`hrb`), USt-IdNr. (`ustId`).
 - [ ] **Datenschutz & AGB rechtlich prüfen lassen**; im Impressum fehlende Pflichtangaben ergänzen.
 - [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
+- [ ] **Entrümpelungen:** klären, ob für den Abfalltransport eine Anzeige bzw. Erlaubnis nötig ist (§§ 53, 54 KrWG).
+- [ ] **Stand der UG-Gründung:** „i. G.“ und „Eintragung beantragt“ im Impressum stimmen nur nach dem Notartermin.
 - [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung**, **Winterdienst-Kapazität** klären. Winterdienst erscheint im Winter unter „Was gerade ansteht“ erst mit `"winterdienst": true` in `js/config.js` (bis dahin steht dort „Fenster“).
 - [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.
@@ -79,7 +79,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] Zeile 132: TODO: Angaben prüfen
 
 ### `favicon.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
 
 ### `garten/index.html`
 - [ ] Zeile 50: "TODO"
@@ -101,10 +101,10 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 - [ ] Zeile 307: TODO: Partnerbetriebe benennen; Abgrenzung zu zulassungspflichtigem Handwerk rechtlich prüfen (Handwerkskammer Frankfurt-Rhein-Main)
 
 ### `images/logo-mark.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm). Durch das Original-Logo ersetzen (gleicher Dateiname).
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
 
 ### `images/logo.svg`
-- [ ] Zeile 2: TODO: Vorläufiges Logo (AR-Monogramm + Schriftzug). Durch das Original-Logo ersetzen (gleicher Dateiname).
+- [x] Original-Logo (AP) eingebaut, aus der Bilddatei vektorisiert
 
 ### `impressum/index.html`
 - [ ] Zeile 79: TODO: Formulierung rechtlich prüfen
@@ -119,14 +119,9 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ### `js/config.js`
 - [ ] Zeile 11: "TODO"
-- [ ] Zeile 26: "TODO [Vorname Nachname]"
 - [ ] Zeile 28: "TODO"
 - [ ] Zeile 29: "TODO"
-- [ ] Zeile 31: "TODO [Straße Hausnummer]"
 - [ ] Zeile 43: TODO: prüfen, ob die Mobilnummer für WhatsApp genutzt wird."
-- [ ] Zeile 48: "TODO [Zeiten folgen]"
-- [ ] Zeile 49: "TODO [Zeiten folgen]"
-- [ ] Zeile 50: "TODO [Zeiten folgen]"
 - [ ] Zeile 53: "TODO_WEB3FORMS_ACCESS_KEY"
 - [ ] Zeile 55: "TODO"
 - [ ] Zeile 56: "TODO"

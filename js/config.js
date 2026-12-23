@@ -17,18 +17,18 @@
    ========================================================================== */
 window.SITE_CONFIG = {
   "firma": "Arealwerk Plus UG (haftungsbeschränkt)",
-  "marke": "AREALWERK PLUS Dienstleistungen",
+  "marke": "AREALWERK PLUS Haus- & Objektservice",
   "slogan": "Qualität, die überzeugt.",
 
   "inGruendung": true,
   "_inGruendung": "true = Zusatz „i. G.“ anzeigen, Impressum: „Eintragung beantragt“ + Haftungshinweis. Nach HR-Eintragung auf false setzen.",
 
-  "geschaeftsfuehrer": "TODO [Vorname Nachname]",
+  "geschaeftsfuehrer": "David Holzknecht, Yeimes Terziqi",
   "registergericht": "Amtsgericht Offenbach am Main",
   "hrb": "TODO",
   "ustId": "TODO",
 
-  "strasse": "TODO [Straße Hausnummer]",
+  "strasse": "Philipp-Reis-Straße 17",
   "plz": "63110",
   "ort": "Rodgau",
   "bundesland": "Hessen",
@@ -45,9 +45,9 @@ window.SITE_CONFIG = {
   "instagramHandle": "@arealwerke_plus",
 
   "oeffnungszeiten": [
-    ["Mo – Fr", "TODO [Zeiten folgen]"],
-    ["Sa", "TODO [Zeiten folgen]"],
-    ["So & Feiertage", "TODO [Zeiten folgen]"]
+    ["Mo – Fr", "10:00 – 17:00 Uhr"],
+    ["Sa", "12:00 – 16:00 Uhr"],
+    ["So & Feiertage", "geschlossen"]
   ],
 
   "web3formsKey": "TODO_WEB3FORMS_ACCESS_KEY",
@@ -99,6 +99,7 @@ window.SITE_CONFIG = {
     "handwerk-reparatur":     { "ab": "", "einheit": "pro Stunde" },
     "handwerk-montage":       { "ab": "", "einheit": "pro Einsatz" },
     "handwerk-instandhaltung":{ "ab": "", "einheit": "pro Monat" },
+    "handwerk-entruempelung": { "ab": "", "einheit": "pro m³" },
     "handwerk-hausmeister":   { "ab": "", "einheit": "pro Monat" },
     "handwerk-sanitaer":      { "ab": "", "einheit": "pro Einsatz" },
     "handwerk-heizung":       { "ab": "", "einheit": "pro Einsatz" },
