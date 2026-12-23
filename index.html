@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1798050604">
+<link rel="stylesheet" href="css/style.css?v=1798051200">
 <script type="application/ld+json" data-ld="firma">
 {
   "@context": "https://schema.org",
@@ -284,9 +284,15 @@
 <!-- 1. Hero: eine Aussage, ein Hauptbutton.
      Sobald images/hero.jpg vorliegt: <img class="hero-photo" …> als erstes Kind von .hero-full einfügen (siehe README). -->
 <section class="hero-full" aria-labelledby="hero-title">
+  <!-- Zeichnung statt Foto: Fenster = Reinigung (blau), Baum/Hecke = Garten (grün), Tür/Dach = Handwerk (gold). Entfällt, sobald .hero-photo eingesetzt ist. -->
+  <svg class="hero-house" viewBox="0 0 520 380" fill="none" aria-hidden="true" focusable="false">
+    <g class="hh-gold"><path pathLength="1" d="M10 350H510"/><path pathLength="1" d="M96 186L256 62L416 186"/><path pathLength="1" d="M122 168V350M390 168V350"/><path pathLength="1" d="M334 122V74H364V146"/><path pathLength="1" d="M226 350V250H286V350M274 302V310"/><path pathLength="1" d="M212 350V342H300V350"/></g>
+    <g class="hh-blue"><path pathLength="1" d="M150 226H200V282H150ZM175 226V282M150 254H200"/><path pathLength="1" d="M312 226H362V282H312ZM337 226V282M312 254H362"/><path pathLength="1" d="M231 142H281V192H231ZM256 142V192M231 167H281"/></g>
+    <g class="hh-green"><path pathLength="1" d="M456 350V262M456 304L476 284M456 262C424 262 416 232 430 214C424 184 446 166 458 168C482 168 494 192 484 214C498 238 484 262 456 262Z"/><path pathLength="1" d="M24 350V322C24 306 44 306 48 316C54 302 76 304 78 318C86 310 104 314 104 328V350"/><path pathLength="1" d="M314 350V330C318 318 334 318 338 328C344 316 362 318 364 330V350"/></g>
+  </svg>
   <div class="container hero-full-inner">
     <p class="kicker hero-anim">Rodgau · Kreis Offenbach · Rhein-Main</p>
-    <h1 id="hero-title" class="hero-anim">Alles rund ums Haus. Ein Ansprechpartner.</h1>
+    <h1 id="hero-title" class="hero-anim"><span>Alles rund ums Haus.</span> <span>Ein Ansprechpartner.</span></h1>
     <p class="hero-full-lead hero-anim">Reinigung, Garten und Handwerk für Privathaushalte, Vermieter und Gewerbe – aus Rodgau, für die Region.</p>
     <div class="hero-anim"><a class="btn btn--gold btn--large" href="#kontakt">Unverbindlich anfragen</a></div>
   </div>
@@ -295,7 +301,7 @@
 <!-- 2. Drei Leistungen -->
 <section class="section" id="leistungen" aria-labelledby="leistungen-title">
   <div class="container">
-    <h2 id="leistungen-title" class="statement reveal">Drei Bereiche. Ein Team, das sich kümmert.</h2>
+    <h2 id="leistungen-title" class="statement reveal"><span>Drei Bereiche.</span> <span>Ein Team, das sich kümmert.</span></h2>
     <ul class="tiles" role="list">
       <li>
         <a class="tile theme-blue" href="reinigung/">
@@ -498,9 +504,9 @@
 </nav>
 
 <button class="to-top" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" data-icon="arrow-up"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg></button>
-<script src="js/config.js?v=1798050604"></script>
-<script src="js/vendor/gsap.min.js?v=1798050604" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=1798050604" defer></script>
-<script src="js/main.js?v=1798050604" defer></script>
+<script src="js/config.js?v=1798051200"></script>
+<script src="js/vendor/gsap.min.js?v=1798051200" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1798051200" defer></script>
+<script src="js/main.js?v=1798051200" defer></script>
 </body>
 </html>

@@ -150,6 +150,8 @@
     gsap.registerPlugin(ScrollTrigger);
     var heroParts = document.querySelectorAll(".hero-anim");
     if (heroParts.length) gsap.from(heroParts, { y: 24, opacity: 0, duration: 0.9, ease: "power2.out", stagger: 0.12, clearProps: "transform,opacity" });
+    var houseLines = document.querySelectorAll(".hero-house path");
+    if (houseLines.length) gsap.from(houseLines, { strokeDashoffset: 1, duration: 1.8, ease: "power1.inOut", stagger: 0.08 });
     gsap.utils.toArray(".reveal").forEach(function (el) {
       if (el.closest("[hidden]")) return;
       gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power2.out", clearProps: "transform,opacity",
