@@ -35,7 +35,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 ## Weitere Punkte
 
-- [x] **Web3Forms-Schlüssel** (`web3formsKey`) eingetragen. Foto-Upload braucht einen Bezahltarif, deshalb Hinweis auf WhatsApp. Bei Web3Forms noch: Löschfrist verkürzen (Standard drei Jahre) und AVV (DPA) abschließen.
+- [x] **Web3Forms-Schlüssel** (`web3formsKey`) eingetragen. Foto-Upload braucht einen Bezahltarif, deshalb Hinweis auf WhatsApp. Bei Web3Forms noch: AVV (DPA) abschließen. Löschfrist steht auf 30 Tage.
 - [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer (`hrb`), USt-IdNr. (`ustId`).
 - [ ] **Datenschutz & AGB rechtlich prüfen lassen**; im Impressum fehlende Pflichtangaben ergänzen.
 - [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
