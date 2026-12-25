@@ -51,8 +51,8 @@ window.SITE_CONFIG = {
     ["So & Feiertage", "geschlossen"]
   ],
 
-  "web3formsKey": "TODO_WEB3FORMS_ACCESS_KEY",
-  "_web3formsKey": "Kostenlos unter https://web3forms.com anfordern. Solange TODO, öffnet sich beim Absenden das E-Mail-Programm.",
+  "web3formsKey": "41d77f98-5004-4a2f-a1ad-950525dd3ef9",
+  "_web3formsKey": "Öffentlicher Schlüssel von https://web3forms.com (kostenloser Tarif, keine Datei-Uploads). Steht hier TODO, öffnet sich beim Absenden das E-Mail-Programm.",
   "googleProfil": "https://www.google.com/maps?cid=5412524080835718790",
   "googleBewertungLink": "https://search.google.com/local/writereview?placeid=ChIJo7yrJM4VvUcRhu51iPklHUs",
   "calendlyLink": "TODO",
