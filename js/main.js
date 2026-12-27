@@ -665,7 +665,7 @@
       var wann = wizard.querySelector('input[name="wann"]:checked');
       return [
         ["Bereich", AREA_NAMES[state.bereich] || ""], ["Was", leist.join(", ")], ["Ort", ortInput.value.trim()],
-        ["Wann", wann ? wann.value : ""], ["Name", $("#wz-name").value.trim()], ["Telefon", $("#wz-tel").value.trim()]
+        ["Wann", wann ? wann.value : ""], ["Nachricht", $("#wz-nachricht").value.trim()], ["Name", $("#wz-name").value.trim()], ["Telefon", $("#wz-tel").value.trim()]
       ].filter(function (r) { return r[1]; });
     }
     function summaryText() { return summary().map(function (r) { return r[0] + ": " + r[1]; }).join("\n"); }
