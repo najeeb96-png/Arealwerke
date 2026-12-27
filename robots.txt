@@ -3,4 +3,4 @@
 User-agent: *
 Disallow: /
 
-Sitemap: https://najeeb96-png.github.io/Arealwerke/sitemap.xml
+Sitemap: https://arealwerkplus.de/sitemap.xml

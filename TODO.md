@@ -51,7 +51,7 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 
 
 ### `404.html`
-- [ ] Zeile 5: TODO: Bei eigener Domain base href auf "/" ändern
+- [x] Zeile 5: TODO: Bei eigener Domain base href auf "/" ändern
 
 ### `agb/index.html`
 - [ ] Zeile 61: TODO: AGB vollständig prüfen lassen und Datum eintragen

@@ -179,5 +179,5 @@ window.SITE_CONFIG = {
 
   "indexierung": false,
   "_indexierung": "false = Testphase (noindex, nofollow). Für den Start auf true setzen und tools/apply-config.py ausführen.",
-  "baseUrl": "https://najeeb96-png.github.io/Arealwerke/"
+  "baseUrl": "https://arealwerkplus.de/"
 };

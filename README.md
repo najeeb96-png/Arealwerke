@@ -34,7 +34,7 @@ python3 tools/apply-config.py
 
 Das Skript überträgt die Konfiguration in diese statischen Dateien (nur Python 3 nötig, keine Pakete). Wer es nicht ausführen kann: Die Seite funktioniert trotzdem – nur die Umschaltung von noindex auf index muss dann per Suchen & Ersetzen in allen HTML-Dateien und in `robots.txt` erfolgen.
 
-Live (GitHub Pages): **https://najeeb96-png.github.io/Arealwerke/**
+Live (GitHub Pages): **https://arealwerkplus.de/**
 
 > Alle offenen Platzhalter stehen in **[TODO.md](TODO.md)** (mit Datei und Zeile). Im Code sind sie einheitlich mit `TODO` markiert.
 
@@ -42,7 +42,7 @@ Live (GitHub Pages): **https://najeeb96-png.github.io/Arealwerke/**
 
 ## 1. Veröffentlichung (GitHub Pages)
 
-Pages ist eingerichtet (Settings → Pages → Source: **GitHub Actions**). Der Workflow `.github/workflows/pages.yml` veröffentlicht jede Änderung auf `main` nach etwa einer Minute unter `https://najeeb96-png.github.io/Arealwerke/`. Es wird nichts gebaut; Dateien und Ordner, die mit einem Punkt beginnen (z. B. `.claude/`), werden nicht veröffentlicht.
+Pages ist eingerichtet (Settings → Pages → Source: **GitHub Actions**). Der Workflow `.github/workflows/pages.yml` veröffentlicht jede Änderung auf `main` nach etwa einer Minute unter `https://arealwerkplus.de/`. Es wird nichts gebaut; Dateien und Ordner, die mit einem Punkt beginnen (z. B. `.claude/`), werden nicht veröffentlicht.
 
 **Arbeitsweise:** Änderungen auf einem eigenen Branch, dann Pull Request – nie direkt auf `main` pushen (siehe `CLAUDE.md`).
 
@@ -137,19 +137,17 @@ Die OpenStreetMap-Karte (Zentrum Rodgau) wird erst nach Klick geladen (datenschu
 
 ---
 
-## 4. Eigene Domain verbinden (z. B. `www.arealwerkplus.de`)
+## 4. Domain
 
-1. **Domain kaufen** (z. B. bei IONOS, Strato, INWX, Namecheap).
-2. Bei GitHub: **Settings → Pages → Custom domain** → `www.arealwerkplus.de` eintragen → **Save**. (GitHub legt dabei eine Datei `CNAME` im Repository an.)
-3. Beim Domain-Anbieter im **DNS** eintragen:
+Hauptadresse: **arealwerkplus.de** (ohne www), registriert bei netcup (Kunde: Najeeb Ahmad). Zweite Domain: `arealwerk-plus.de`, soll auf die Hauptadresse weiterleiten.
+
+1. GitHub: **Settings → Pages → Custom domain** → `arealwerkplus.de`. Da per Workflow veröffentlicht wird, ist keine Datei `CNAME` nötig.
+2. netcup, Kundenbereich → Domains → `arealwerkplus.de` → DNS:
+   - `@` → vier **A-Einträge**: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `www` → **CNAME** → `najeeb96-png.github.io`
-   - für die Domain ohne www (`@`) vier **A-Records**: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-4. Warten (bis zu 24 h), dann bei GitHub **Enforce HTTPS** aktivieren.
-5. **Adressen in der Webseite anpassen:**
-   - in `js/config.js` `baseUrl` auf `https://www.arealwerkplus.de/` setzen und `python3 tools/apply-config.py` ausführen (robots.txt, sitemap.xml, Schema.org)
-   - per Suchen & Ersetzen in allen HTML-Dateien: `https://najeeb96-png.github.io/Arealwerke/` → `https://www.arealwerkplus.de/` (Canonical, Open Graph, Formular-`redirect`)
-   - in `404.html`: `<base href="/Arealwerke/">` → `<base href="/">`
-6. Optional: Seite in der [Google Search Console](https://search.google.com/search-console) anmelden und `sitemap.xml` einreichen; Google Unternehmensprofil anlegen.
+3. Sobald GitHub es anbietet (bis zu 24 h): **Enforce HTTPS** aktivieren.
+4. Adresse in der Webseite: `baseUrl` in `js/config.js` (danach `python3 tools/apply-config.py`) sowie Canonical, Open Graph und Formular-`redirect` in den HTML-Dateien.
+5. Zum Start: `indexierung` auf `true`, Google Search Console, Webseite im Google-Unternehmensprofil eintragen.
 
 Hinweis: `robots.txt` wirkt nur im Hauptverzeichnis einer Domain – also erst mit eigener Domain.
 
