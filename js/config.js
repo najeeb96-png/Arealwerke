@@ -16,16 +16,14 @@
      das Skript überträgt diese Konfiguration in die statischen Dateien.
    ========================================================================== */
 window.SITE_CONFIG = {
-  "firma": "Arealwerk Plus UG (haftungsbeschränkt)",
+  "firma": "Arealwerk Plus GbR",
   "marke": "AREALWERK PLUS Haus- & Objektservice",
   "slogan": "Qualität, die überzeugt.",
 
-  "inGruendung": true,
-  "_inGruendung": "true = Zusatz „i. G.“ anzeigen, Impressum: „Eintragung beantragt“ + Haftungshinweis. Nach HR-Eintragung auf false setzen.",
+  "inGruendung": false,
+  "_inGruendung": "Nur für eine Kapitalgesellschaft in Gründung: true = Zusatz „i. G.“ im Namen. Bei der GbR immer false.",
 
   "geschaeftsfuehrer": "David Holzknecht, Yeimes Terziqi",
-  "registergericht": "Amtsgericht Offenbach am Main",
-  "hrb": "TODO",
   "ustId": "TODO",
 
   "strasse": "Philipp-Reis-Straße 17",
@@ -42,8 +40,8 @@ window.SITE_CONFIG = {
   "email": "arealwerkplus@icloud.com",
   "whatsappNummer": "4915114964367",
   "_whatsappNummer": "Ländervorwahl ohne + und ohne führende 0. TODO: prüfen, ob die Mobilnummer für WhatsApp genutzt wird.",
-  "instagram": "https://www.instagram.com/arealwerke_plus",
-  "instagramHandle": "@arealwerke_plus",
+  "instagram": "https://www.instagram.com/arealwerk_plus",
+  "instagramHandle": "@arealwerk_plus",
 
   "oeffnungszeiten": [
     ["Mo – Fr", "10:00 – 17:00 Uhr"],
@@ -132,7 +130,7 @@ window.SITE_CONFIG = {
     "seite:kontakt/#faq": ["preis", "kosten", "bezahlen", "rechnung"],
     "seite:servicepakete/": ["vertrag", "wartungsvertrag", "servicepaket", "paket"],
     "seite:gewerbe/": ["hausverwaltung", "gewerbe", "firma"],
-    "seite:ueber-uns/": ["über uns", "geschäftsführer", "team"],
+    "seite:ueber-uns/": ["über uns", "gesellschafter", "inhaber", "team"],
     "seite:kontakt/": ["kontakt", "telefon", "öffnungszeiten", "adresse", "e-mail", "bewerbung", "job"]
   },
 

@@ -90,7 +90,7 @@ for dp, dn, fn in os.walk(ROOT):
         # 4) Fallback-Texte
         text = {"firmaKurz": CFG["firma"], "telefonAnzeige": CFG["telefonAnzeige"], "email": CFG["email"], "strasse": CFG["strasse"].replace("TODO ", ""),
                 "plzOrt": f'{CFG["plz"]} {CFG["ort"]}', "bundesland": CFG["bundesland"], "region": CFG["region"], "instagramHandle": CFG["instagramHandle"],
-                "geschaeftsfuehrer": CFG["geschaeftsfuehrer"].replace("TODO ", ""), "registergericht": CFG["registergericht"], "hrb": CFG["hrb"], "ustId": CFG["ustId"]}
+                "geschaeftsfuehrer": CFG["geschaeftsfuehrer"].replace("TODO ", ""), "ustId": CFG["ustId"]}
         for k, v in text.items():
             s = re.sub(rf'(<(?:span|strong|h3) data-cfg="{k}"[^>]*>)[^<]*(</)', lambda m: m.group(1) + v + m.group(2), s)
         s = re.sub(r'href="tel:[^"]*" data-cfg-href="tel"', f'href="tel:{CFG["telefonLink"]}" data-cfg-href="tel"', s)

@@ -10,7 +10,7 @@ Aussagen dazu sind **aus der Seite entfernt**, bis sie bestätigt sind:
 - [ ] **Polizeiliches Führungszeugnis** und **feste Anstellung** der Mitarbeiter: Liegt beides vor? Erst dann wieder „Feste, geprüfte Mitarbeiter“ und „Kein wechselndes Personal“ zeigen.
 - [x] **Drei Versprechen auf der Startseite** („Antwort innerhalb von 24 Stunden“, „Festpreis vor Beginn“, „Nicht zufrieden? Wir bessern nach.“): vom Inhaber am 23.12.2026 bestätigt.
 - [x] **Firmenname:** „Arealwerk Plus“ bleibt (Entscheidung des Inhabers, 23.12.2026).
-- [ ] **Handelsregister- und Umsatzsteuernummer:** beantragt, noch nicht da. Danach `hrb`, `ustId` und `inGruendung` in `js/config.js` anpassen.
+- [ ] **Umsatzsteuer:** USt-IdNr. in `js/config.js` (`ustId`) eintragen, sobald vorhanden; sonst Abschnitt im Impressum entfernen.
 - [ ] **Datenschutz-Entwurf zur neuen Anfrage prüfen lassen:** Abschnitt „Anfrage ‚Wobei können wir helfen?‘“ (unter 4.) und der Absatz zu „Per WhatsApp senden“ (unter 6.) in `datenschutz/` sind Entwürfe.
 - [ ] Erst danach `"indexierung": true` in `js/config.js` setzen und `python3 tools/apply-config.py` ausführen.
 
@@ -36,11 +36,10 @@ Fotos nur mit Einverständnis der Kunden, Kennzeichen und Firmenschilder unkennt
 ## Weitere Punkte
 
 - [x] **Web3Forms-Schlüssel** (`web3formsKey`) eingetragen. Foto-Upload braucht einen Bezahltarif, deshalb Hinweis auf WhatsApp. Bei Web3Forms noch: AVV (DPA) abschließen. Löschfrist steht auf 30 Tage.
-- [ ] **„i. G.“ ausschalten** nach HR-Eintragung: `"inGruendung": false` + HRB-Nummer (`hrb`), USt-IdNr. (`ustId`).
 - [ ] **Datenschutz & AGB rechtlich prüfen lassen**; im Impressum fehlende Pflichtangaben ergänzen.
 - [ ] **Handwerk:** Partnerbetriebe benennen; Abgrenzung mit der Handwerkskammer Frankfurt-Rhein-Main klären.
 - [ ] **Entrümpelungen:** klären, ob für den Abfalltransport eine Anzeige bzw. Erlaubnis nötig ist (§§ 53, 54 KrWG).
-- [ ] **Stand der UG-Gründung:** „i. G.“ und „Eintragung beantragt“ im Impressum stimmen nur nach dem Notartermin.
+- [ ] **Rechtsform:** seit 29.12.2026 GbR (Angabe des Inhabers). Bei späterer UG Name, Impressum, Datenschutz und AGB wieder anpassen.
 - [ ] **SEPA-Lastschrift**, **Kleinunternehmerregelung** klären. Winterdienst ist vom Inhaber bestätigt und eingeschaltet.
 - [ ] **„Was gerade ansteht“:** Vorschläge je Jahreszeit stehen in `js/config.js` unter `saison` – bei Bedarf anpassen.
 - [ ] **WhatsApp-Nummer** prüfen (`whatsappNummer`), **Calendly** (`calendlyLink`) und **Flyer** (`flyerPfad`) – Buttons erscheinen erst mit echtem Wert.

@@ -29,7 +29,7 @@
     telefonAnzeige: CFG.telefonAnzeige, email: CFG.email, instagramHandle: CFG.instagramHandle,
     strasse: CFG.strasse, plz: CFG.plz, ort: CFG.ort, bundesland: CFG.bundesland, region: CFG.region,
     plzOrt: [CFG.plz, CFG.ort].filter(Boolean).join(" "),
-    geschaeftsfuehrer: CFG.geschaeftsfuehrer, registergericht: CFG.registergericht, hrb: CFG.hrb, ustId: CFG.ustId
+    geschaeftsfuehrer: CFG.geschaeftsfuehrer, ustId: CFG.ustId
   };
   // Platzhalter: "TODO [Text]" wird als "[Text]" angezeigt, ein nacktes "TODO" als "[folgt]"
   function shown(v) { v = String(v); return v === "TODO" ? "[folgt]" : v.replace(/^TODO\s*/, ""); }
@@ -55,10 +55,6 @@
     if (v) el.setAttribute("href", v);
     (el.closest("[data-cfg-wrap]") || el).hidden = false;
   });
-  // „i. G.“-Schalter
-  document.querySelectorAll("[data-ig]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
-  document.querySelectorAll("[data-ig-show]").forEach(function (el) { el.hidden = !CFG.inGruendung; });
-  document.querySelectorAll("[data-ig-hide]").forEach(function (el) { el.hidden = !!CFG.inGruendung; });
   // Öffnungszeiten: Kasten erst zeigen, wenn alle Zeiten eingetragen sind
   var hoursSet = Array.isArray(CFG.oeffnungszeiten) && CFG.oeffnungszeiten.every(function (r) { return isSet(r[1]); });
   document.querySelectorAll("[data-cfg-hours-wrap]").forEach(function (el) { el.hidden = !hoursSet; });
