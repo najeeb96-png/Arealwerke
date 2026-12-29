@@ -1,4 +1,4 @@
-# robots.txt – Arealwerk Plus UG (haftungsbeschränkt)
+# robots.txt – Arealwerk Plus GbR
 # Erzeugt von tools/apply-config.py aus js/config.js (indexierung = false).
 User-agent: *
 Disallow: /

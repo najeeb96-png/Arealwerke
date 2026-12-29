@@ -1,7 +1,7 @@
-# Arealwerk Plus UG (haftungsbeschränkt) – Webseite
+# Arealwerk Plus GbR – Webseite
 
 Statische Firmenwebseite (reines HTML, CSS, JavaScript – kein Framework, keine Build-Tools) für
-**Arealwerk Plus UG (haftungsbeschränkt)**, Rodgau · Marke „AREALWERK PLUS Dienstleistungen“ · *„Qualität, die überzeugt.“*
+**Arealwerk Plus GbR**, Rodgau · Marke „AREALWERK PLUS Dienstleistungen“ · *„Qualität, die überzeugt.“*
 
 > **Testversion:** Alle Seiten tragen `noindex` und `robots.txt` sperrt Suchmaschinen. Zum Start in `js/config.js` `"indexierung": true` setzen und `python3 tools/apply-config.py` ausführen.
 
@@ -12,8 +12,8 @@ Alle Firmendaten stehen an **einer** Stelle: `js/config.js`. Jede Seite liest di
 | Schlüssel | Bedeutung |
 |---|---|
 | `firma`, `marke`, `slogan` | Volle Firmierung (Footer, Impressum, Schema.org), Marke (Hero/Logo), Claim |
-| `inGruendung` | `true` = Zusatz „i. G.“ überall, Impressum zeigt „Eintragung beantragt“ + Haftungshinweis. Nach HR-Eintragung `false` |
-| `geschaeftsfuehrer`, `registergericht`, `hrb`, `ustId` | Impressum / AGB / Datenschutz |
+| `inGruendung` | Bei der GbR immer `false`. `true` = Zusatz „i. G.“ (nur für eine spätere UG/GmbH in Gründung) |
+| `geschaeftsfuehrer` (= Gesellschafter der GbR), `ustId` | Impressum / AGB / Datenschutz |
 | `strasse`, `plz`, `ort`, `bundesland`, `region`, `einzugsgebiet` | Adresse, Region in Texten, Ortsliste |
 | `telefonAnzeige`, `telefonLink`, `email`, `whatsappNummer`, `instagram` | Alle Kontaktlinks und -buttons |
 | `oeffnungszeiten` | Tabelle „Erreichbarkeit“ |
